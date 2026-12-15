@@ -282,6 +282,20 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     #if DEBUG
     private var essaiFait = false
 
+    /// Un rendez-vous au format de flux.php (ac_ics), pour l'essai de l'ajout à Calendrier sans le serveur.
+    private static let icsEssai = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Agenda de Caluire-et-Cuire (demo)//FR", "BEGIN:VEVENT",
+        "UID:essai-1@caluire-et-sortir.fr", "DTSTAMP:20261215T150429Z",
+        "DTSTART:20261220T173000Z", "DTEND:20261220T190000Z",
+        #"SUMMARY:Rendez-vous d’essai de l’appli iPhone\, avec un titre assez lon"#, " g pour être replié",
+        #"LOCATION:Lieu d’essai\, Caluire-et-Cuire"#,
+        #"DESCRIPTION:Fiche d’essai : accents\, virgules\, points-virgules \; et un"#,
+        #" e ligne assez longue pour que le serveur la replie en plusieurs morceaux.\"#,
+        #" n\nPlus d’informations : https://caluire-et-sortir.fr/\nSource : essai\,"#,
+        "  relevé le 15/12/2026 à 10h00",
+        "URL:https://caluire-et-sortir.fr/", "CATEGORIES:Culture", "END:VEVENT", "END:VCALENDAR",
+    ].joined(separator: "\r\n") + "\r\n"
+
     /// Essais du simulateur, une fois la page affichée : -essai agenda:<id> ouvre l'ajout à Calendrier d'un rendez-vous,
     /// -essai partage la feuille de partage. Absent des versions envoyées à Apple.
     private func essai() {
@@ -293,6 +307,15 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 self.diagnosticReseau(id: id)
                 self.web?.load(URLRequest(url: url))
+            }
+        } else if consigne == "agenda-local" {
+            // un rendez-vous écrit comme flux.php l'écrit (lignes repliées, échappements), sans passer par le serveur
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                if let rdv = Ics.premierRendezVous(Self.icsEssai) {
+                    Appli.journal.log("agenda local : \(rdv.titre, privacy: .public) | \(rdv.debut, privacy: .public) -> \(rdv.fin, privacy: .public) | journée \(rdv.journee) | \(rdv.lieu ?? "-", privacy: .public) | \(rdv.notes ?? "-", privacy: .public) | \(rdv.url?.absoluteString ?? "-", privacy: .public)")
+                }
+                let ouverte = AjoutAgenda.partage.presenter(ics: Self.icsEssai, depuis: self)
+                Appli.journal.log("agenda local : fiche d'ajout \(ouverte ? "ouverte" : "non ouverte", privacy: .public)")
             }
         } else if consigne == "partage" {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {

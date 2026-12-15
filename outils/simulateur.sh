@@ -66,13 +66,24 @@ except Exception:
     liste = []
 ids = [str(e["id"]) for e in liste if isinstance(e, dict) and e.get("id") and e.get("debut") and e.get("titre")]
 print(ids[0] if ids else "")') || ID=""
+# le serveur vu de cette machine : les pages PHP répondent-elles à une machine de GitHub ?
+{
+  for u in evenements.json "api.php?quoi=cle" "flux.php?id=$ID"; do
+    for ua in "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1" curl/8; do
+      printf '%s [%s] : ' "$u" "${ua:0:20}"
+      curl -s -o /dev/null -w '%{http_code}\n' --max-time 20 -A "$ua" "https://caluire-et-sortir.fr/$u" || echo "échec (code $?)"
+    done
+  done
+} | tee "$SORTIE/reseau.txt"
+
+# l'ajout à Calendrier par le serveur (journal seulement), puis sans le serveur, avec une capture de la fiche remplie
 if [ -n "$ID" ]; then
   ouvrir -essai "agenda:$ID"
   sleep 20
-  capture "$n-ajout-agenda"
-else
-  echo "evenements.json illisible depuis la machine d'essai : pas d'essai de l'ajout à Calendrier"
 fi
+ouvrir -essai agenda-local
+sleep 20
+capture "$n-ajout-agenda"
 n=$((n + 1))
 
 ouvrir -essai partage

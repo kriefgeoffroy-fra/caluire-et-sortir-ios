@@ -179,9 +179,19 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         """
         web?.callAsyncJavaScript(code, arguments: ["adresse": url.absoluteString], in: nil, in: .page) { [weak self] resultat in
             guard let self = self else { return }
-            if case .success(let valeur) = resultat, let ics = valeur as? String,
-               AjoutAgenda.partage.presenter(ics: ics, depuis: self) {
-                return
+            switch resultat {
+            case .success(let valeur):
+                guard let ics = valeur as? String else {
+                    Appli.journal.error("agenda : réponse inattendue \(String(describing: valeur), privacy: .public)")
+                    break
+                }
+                if AjoutAgenda.partage.presenter(ics: ics, depuis: self) {
+                    Appli.journal.log("agenda : fiche d'ajout ouverte")
+                    return
+                }
+                Appli.journal.error("agenda : rendez-vous illisible (\(ics.count) caractères) \(String(ics.prefix(300)), privacy: .public)")
+            case .failure(let erreur):
+                Appli.journal.error("agenda : lecture impossible \(String(describing: erreur), privacy: .public)")
             }
             self.signaler("Ce rendez-vous n’a pas pu être ajouté à l’agenda. Vérifiez la connexion, puis réessayez.")
         }

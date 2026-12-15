@@ -106,18 +106,19 @@ print(ids[0] if ids else "")') || ID=""
   done
 } | tee "$SORTIE/reseau.txt"
 
-# l'ajout à Calendrier par le serveur (journal seulement), puis sans le serveur, avec une capture de la fiche remplie
+# l'ajout à Calendrier par le serveur (journal seulement), puis sans le serveur, avec une capture de la fiche remplie ;
+# la fiche de Calendrier et la feuille de partage s'affichent dans un autre processus d'iOS, plus lent à se remplir
 if [ -n "$ID" ]; then
   ouvrir -essai "agenda:$ID"
   attendre "réseau :" 90 2
 fi
 ouvrir -essai agenda-local
-attendre "fiche d'ajout" 120 4
+attendre "fiche d'ajout" 120 12
 capture "$n-ajout-agenda"
 n=$((n + 1))
 
 ouvrir -essai partage
-attendre "feuille demandée" 120 4
+attendre "feuille demandée" 120 10
 capture "$n-partage"
 n=$((n + 1))
 

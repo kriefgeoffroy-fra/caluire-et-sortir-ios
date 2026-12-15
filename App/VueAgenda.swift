@@ -13,7 +13,7 @@ enum Appli {
 
 /// L'écran unique : la page de caluire-et-sortir.fr en plein écran.
 /// La page se met à jour comme le site ; l'appli ajoute autour ce que le navigateur ne fait pas sur iPhone.
-final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
+final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
     private var web: WKWebView?
     /// Le même écran que le lancement d'iOS, tant que la page n'est pas affichée.
     private let voile = UIView()
@@ -21,6 +21,8 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
     /// Pas de réseau à la première ouverture.
     private let panne = UIView()
     private var pageAffichee = false
+    /// Les rendez-vous téléchargés pour Calendrier, et le fichier où chacun arrive.
+    private var telechargements: [ObjectIdentifier: URL] = [:]
 
     var prete: Bool { web != nil }
 
@@ -108,8 +110,13 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         case "https", "http":
             if Navigation.estDuSite(url) {
                 if url.path == "/flux.php" {
-                    decisionHandler(.cancel)
-                    agenda(url)
+                    if Self.estUnRendezVous(url) {
+                        // comme dans le navigateur : le rendez-vous se télécharge, puis s'ouvre dans Calendrier
+                        decisionHandler(.download)
+                    } else {
+                        decisionHandler(.cancel)
+                        abonnerAgenda(url)
+                    }
                 } else {
                     decisionHandler(.allow)
                 }
@@ -137,7 +144,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         guard let url = navigationAction.request.url else { return nil }
         let schema = url.scheme?.lowercased() ?? ""
         if Navigation.estDuSite(url) {
-            if url.path == "/flux.php" { agenda(url) } else { webView.load(URLRequest(url: url)) }
+            webView.load(URLRequest(url: url))
         } else if schema == "https" || schema == "http" {
             ouvrirAilleurs(url)
         } else if schema != "javascript" {
@@ -160,41 +167,59 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         presenter(safari)
     }
 
-    /// « Agenda » sur une fiche : flux.php?id=... donne le rendez-vous au format des calendriers, que l'iPhone propose
-    /// d'ajouter. Sans id, c'est l'abonnement à l'agenda : il part dans Calendrier.
-    private func agenda(_ url: URL) {
-        let composants = URLComponents(url: url, resolvingAgainstBaseURL: false)
-        let rendezVous = composants?.queryItems?.contains(where: { $0.name == "id" }) ?? false
-        guard rendezVous else {
-            var abonnement = composants
-            abonnement?.scheme = "webcal"
-            if let webcal = abonnement?.url { UIApplication.shared.open(webcal) }
-            return
+    /// « Agenda » sur une fiche : flux.php?id=... donne le rendez-vous au format des calendriers. Sans id, c'est
+    /// l'abonnement à l'agenda.
+    private static func estUnRendezVous(_ url: URL) -> Bool {
+        URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains(where: { $0.name == "id" }) ?? false
+    }
+
+    /// L'abonnement à tout l'agenda part dans Calendrier, qui le met à jour seul.
+    private func abonnerAgenda(_ url: URL) {
+        var abonnement = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        abonnement?.scheme = "webcal"
+        if let webcal = abonnement?.url { UIApplication.shared.open(webcal) }
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = self
+    }
+
+    func download(_ download: WKDownload,
+                  decideDestinationUsing response: URLResponse,
+                  suggestedFilename: String,
+                  completionHandler: @escaping (URL?) -> Void) {
+        if let reponse = response as? HTTPURLResponse, reponse.statusCode != 200 {
+            Appli.journal.error("agenda : le serveur a répondu \(reponse.statusCode)")
         }
-        // lu par la page elle-même : mêmes cookies, même passage du pare-feu de l'hébergeur
-        let code = """
-        const reponse = await fetch(adresse, { cache: 'no-store', credentials: 'same-origin' });
-        if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
-        return await reponse.text();
-        """
-        web?.callAsyncJavaScript(code, arguments: ["adresse": url.absoluteString], in: nil, in: .page) { [weak self] resultat in
-            guard let self = self else { return }
-            switch resultat {
-            case .success(let valeur):
-                guard let ics = valeur as? String else {
-                    Appli.journal.error("agenda : réponse inattendue \(String(describing: valeur), privacy: .public)")
-                    break
-                }
-                if AjoutAgenda.partage.presenter(ics: ics, depuis: self) {
-                    Appli.journal.log("agenda : fiche d'ajout ouverte")
-                    return
-                }
-                Appli.journal.error("agenda : rendez-vous illisible (\(ics.count) caractères) \(String(ics.prefix(300)), privacy: .public)")
-            case .failure(let erreur):
-                Appli.journal.error("agenda : lecture impossible \(String(describing: erreur), privacy: .public)")
+        let fichier = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".ics")
+        telechargements[ObjectIdentifier(download)] = fichier
+        completionHandler(fichier)
+    }
+
+    /// Le rendez-vous est arrivé : la fiche d'ajout de Calendrier s'ouvre, déjà remplie.
+    func downloadDidFinish(_ download: WKDownload) {
+        guard let fichier = telechargements.removeValue(forKey: ObjectIdentifier(download)) else { return }
+        defer { try? FileManager.default.removeItem(at: fichier) }
+        if let ics = try? String(contentsOf: fichier, encoding: .utf8) {
+            if AjoutAgenda.partage.presenter(ics: ics, depuis: self) {
+                Appli.journal.log("agenda : fiche d'ajout ouverte")
+                return
             }
-            self.signaler("Ce rendez-vous n’a pas pu être ajouté à l’agenda. Vérifiez la connexion, puis réessayez.")
+            Appli.journal.error("agenda : rendez-vous illisible \(String(ics.prefix(300)), privacy: .public)")
         }
+        signaler("Ce rendez-vous n’a pas pu être ajouté à l’agenda. Vérifiez la connexion, puis réessayez.")
+    }
+
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        if let fichier = telechargements.removeValue(forKey: ObjectIdentifier(download)) {
+            try? FileManager.default.removeItem(at: fichier)
+        }
+        Appli.journal.error("agenda : téléchargement impossible \(String(describing: error), privacy: .public)")
+        signaler("Ce rendez-vous n’a pas pu être ajouté à l’agenda. Vérifiez la connexion, puis réessayez.")
     }
 
     /// Le partage de l'iPhone, pour « Inviter un ami » quand la page n'a pas navigator.share.
@@ -265,12 +290,35 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         if consigne.hasPrefix("agenda:"),
            let id = String(consigne.dropFirst(7)).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
            let url = URL(string: "https://caluire-et-sortir.fr/flux.php?id=" + id) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { self.agenda(url) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                self.diagnosticReseau(id: id)
+                self.web?.load(URLRequest(url: url))
+            }
         } else if consigne == "partage" {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 self.partager(texte: "On y va ?", adresse: Navigation.racine.absoluteString, titre: "Caluire-et-Sortir") { fait in
                     Appli.journal.log("essai du partage : \(fait ? "partagé" : "fermé", privacy: .public)")
                 }
+            }
+        }
+    }
+
+    /// Ce que la page obtient du serveur par fetch, adresse par adresse.
+    private func diagnosticReseau(id: String) {
+        let code = """
+        const essais = {};
+        for (const [nom, u, o] of [['json', 'evenements.json', { cache: 'no-store' }],
+            ['interets', 'api.php?quoi=interets', { cache: 'no-cache' }], ['cle', 'api.php?quoi=cle', { cache: 'no-store' }],
+            ['flux', 'flux.php?id=' + id, { cache: 'no-store' }], ['flux-simple', 'flux.php?id=' + id, {}]]) {
+          try { const r = await fetch(u, o); essais[nom] = r.status + ' ' + (r.headers.get('content-type') || ''); }
+          catch (e) { essais[nom] = String(e); }
+        }
+        return JSON.stringify(essais);
+        """
+        web?.callAsyncJavaScript(code, arguments: ["id": id], in: nil, in: .page) { resultat in
+            switch resultat {
+            case .success(let valeur): Appli.journal.log("réseau : \(String(describing: valeur), privacy: .public)")
+            case .failure(let erreur): Appli.journal.error("réseau : \(String(describing: erreur), privacy: .public)")
             }
         }
     }

@@ -1,0 +1,129 @@
+/*
+ * Caluire-et-Sortir dans l'appli iPhone : ce que la page attend d'un navigateur, branché sur l'iPhone.
+ * Injecté par VueAgenda.swift au début de chaque chargement de la page principale du site, avant ses scripts.
+ *
+ * - Notifications : la page s'abonne comme dans un navigateur (Notification, PushManager), sans changer son code.
+ *   L'abonnement porte l'adresse « apns:<environnement>:<jeton> » : api.php reconnaît ces adresses et envoie par Apple.
+ * - navigator.standalone vaut true : la page se sait installée et ne propose pas de l'installer.
+ * - navigator.share et navigator.vibrate, s'ils manquent : le partage et le retour haptique de l'iPhone.
+ * L'appli remplace __PERMISSION__ (default, granted ou denied) et __VERSION__ avant l'injection.
+ */
+(function () {
+  'use strict';
+  if (window.__caluireNatif) return;
+  var canal = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.natif;
+  if (!canal) return;
+
+  function appel(action, donnees) {
+    var message = { action: action };
+    if (donnees) {
+      for (var k in donnees) {
+        if (Object.prototype.hasOwnProperty.call(donnees, k)) message[k] = donnees[k];
+      }
+    }
+    return canal.postMessage(message);
+  }
+
+  var etat = { permission: '__PERMISSION__', cle: null };
+
+  window.__caluireNatif = {
+    plateforme: 'ios',
+    version: '__VERSION__',
+    // l'appli revient au premier plan : les notifications ont pu changer dans les Réglages
+    permission: function (p) { etat.permission = p; }
+  };
+  try { document.documentElement.classList.add('appli-ios'); } catch (e) { /* rien */ }
+
+  // l'appli tient lieu d'installation
+  try {
+    Object.defineProperty(navigator, 'standalone', { get: function () { return true; }, configurable: true });
+  } catch (e) { /* rien */ }
+
+  /* ---------- Notification ---------- */
+  function Notification() { throw new TypeError('Illegal constructor'); }
+  Object.defineProperty(Notification, 'permission', { get: function () { return etat.permission; }, enumerable: true });
+  Notification.requestPermission = function (rappel) {
+    return appel('notifications.autoriser').then(function (r) {
+      etat.permission = (r && r.permission) || 'default';
+      if (typeof rappel === 'function') rappel(etat.permission);
+      return etat.permission;
+    });
+  };
+  try {
+    Object.defineProperty(window, 'Notification', { value: Notification, configurable: true, writable: true });
+  } catch (e) { window.Notification = Notification; }
+
+  /* ---------- PushManager ---------- */
+  function PushManager() { throw new TypeError('Illegal constructor'); }
+  PushManager.supportedContentEncodings = ['aes128gcm'];
+  try {
+    Object.defineProperty(window, 'PushManager', { value: PushManager, configurable: true, writable: true });
+  } catch (e) { window.PushManager = PushManager; }
+
+  function abonnement(r) {
+    if (!r || !r.endpoint) return null;
+    var endpoint = r.endpoint;
+    return {
+      endpoint: endpoint,
+      expirationTime: null,
+      options: { userVisibleOnly: true, applicationServerKey: etat.cle },
+      getKey: function () { return null; },
+      toJSON: function () { return { endpoint: endpoint, expirationTime: null, keys: {} }; },
+      unsubscribe: function () { return appel('notifications.oublier').then(function () { return true; }); }
+    };
+  }
+
+  // Apple a changé le jeton depuis le dernier passage : le serveur reprend l'abonné sous sa nouvelle adresse.
+  // Sans réseau, l'ancienne adresse reste notée dans l'appli et repart au passage suivant.
+  function renouveler(r) {
+    if (!r || !r.endpoint || !r.ancien) return Promise.resolve(r);
+    return fetch('api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ quoi: 'renouveler', ancien: r.ancien, abonnement: { endpoint: r.endpoint, expirationTime: null, keys: {} } })
+    }).then(function (rep) { return rep.json(); })
+      .then(function (j) { if (j) return appel('notifications.renouvele'); })
+      .catch(function () { /* au prochain passage */ })
+      .then(function () { return r; });
+  }
+
+  var gestionnaire = {
+    getSubscription: function () {
+      return appel('notifications.jeton', { demander: false }).then(renouveler).then(abonnement);
+    },
+    subscribe: function (options) {
+      if (etat.permission !== 'granted') {
+        return Promise.reject(new DOMException('Les notifications ne sont pas autorisées.', 'NotAllowedError'));
+      }
+      etat.cle = (options && options.applicationServerKey) || null;
+      return appel('notifications.jeton', { demander: true }).then(renouveler).then(function (r) {
+        if (!r || !r.endpoint) throw new DOMException((r && r.erreur) || 'Abonnement impossible.', 'AbortError');
+        return abonnement(r);
+      });
+    },
+    permissionState: function () {
+      return Promise.resolve(etat.permission === 'default' ? 'prompt' : etat.permission);
+    }
+  };
+  if (window.ServiceWorkerRegistration && window.ServiceWorkerRegistration.prototype) {
+    try {
+      Object.defineProperty(window.ServiceWorkerRegistration.prototype, 'pushManager', {
+        get: function () { return gestionnaire; }, configurable: true
+      });
+    } catch (e) { /* rien */ }
+  }
+
+  /* ---------- partage et vibration ---------- */
+  if (!navigator.share) {
+    navigator.share = function (d) {
+      d = d || {};
+      return appel('partager', { titre: String(d.title || ''), texte: String(d.text || ''), url: String(d.url || '') })
+        .then(function (r) { if (!r || !r.partage) throw new DOMException('Partage annulé.', 'AbortError'); });
+    };
+    if (!navigator.canShare) navigator.canShare = function () { return true; };
+  }
+  if (!navigator.vibrate) {
+    navigator.vibrate = function () { appel('vibrer').catch(function () { /* rien */ }); return true; };
+  }
+})();

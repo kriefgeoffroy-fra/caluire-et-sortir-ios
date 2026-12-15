@@ -1,0 +1,400 @@
+import UIKit
+import WebKit
+import SafariServices
+import os
+
+enum Appli {
+    static var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+    }
+    /// Journal lu par les essais du simulateur (sous-système de l'appli).
+    static let journal = Logger(subsystem: "fr.caluireetsortir.app", category: "appli")
+}
+
+/// L'écran unique : la page de caluire-et-sortir.fr en plein écran.
+/// La page se met à jour comme le site ; l'appli ajoute autour ce que le navigateur ne fait pas sur iPhone.
+final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
+    private var web: WKWebView?
+    /// Le même écran que le lancement d'iOS, tant que la page n'est pas affichée.
+    private let voile = UIView()
+    private let roue = UIActivityIndicatorView(style: .medium)
+    /// Pas de réseau à la première ouverture.
+    private let panne = UIView()
+    private var pageAffichee = false
+
+    var prete: Bool { web != nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor(named: "FondPage")
+        preparerVoile()
+        preparerPanne()
+        Navigation.vue = self
+        Notifications.partage.permission { [weak self] etat in self?.demarrer(permission: etat) }
+    }
+
+    // MARK: la page
+
+    private func demarrer(permission: String) {
+        let configuration = WKWebViewConfiguration()
+        // le site est déclaré dans Info.plist (WKAppBoundDomains) : c'est ce qui ouvre le service worker à la page
+        configuration.limitsNavigationsToAppBoundDomains = true
+        configuration.applicationNameForUserAgent = "Mobile/15E148 CaluireEtSortir-iOS/\(Appli.version)"
+        configuration.allowsInlineMediaPlayback = true
+        configuration.dataDetectorTypes = []
+        let contenu = configuration.userContentController
+        contenu.addScriptMessageHandler(PontNatif(vue: self), contentWorld: .page, name: "natif")
+        contenu.addUserScript(WKUserScript(source: PontNatif.script(permission: permission),
+                                           injectionTime: .atDocumentStart,
+                                           forMainFrameOnly: true,
+                                           in: .page))
+
+        let web = WKWebView(frame: view.bounds, configuration: configuration)
+        web.navigationDelegate = self
+        web.uiDelegate = self
+        web.isOpaque = false
+        web.backgroundColor = .clear
+        web.scrollView.backgroundColor = .clear
+        // la page gère elle-même l'encoche et la barre du bas (viewport-fit=cover, env(safe-area-inset-*))
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.allowsLinkPreview = false
+        #if DEBUG
+        web.isInspectable = true
+        #endif
+        web.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(web, at: 0)
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.topAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        self.web = web
+        let depart = Navigation.enAttente ?? Navigation.racine
+        Navigation.enAttente = nil
+        web.load(URLRequest(url: depart))
+    }
+
+    /// Une adresse du site (notification touchée, lien, widget) : la page la sait lire (?e=, ?onglet=).
+    func charger(_ url: URL) {
+        guard let web = web else {
+            Navigation.enAttente = url
+            return
+        }
+        web.load(URLRequest(url: url))
+    }
+
+    func permissionChangee(_ etat: String) {
+        web?.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.permission(\(litteral(etat)))")
+    }
+
+    // MARK: ce qui se passe quand on touche un lien
+
+    func webView(_ webView: WKWebView,
+                 decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = navigationAction.request.url else {
+            decisionHandler(.cancel)
+            return
+        }
+        switch url.scheme?.lowercased() ?? "" {
+        case "https", "http":
+            if Navigation.estDuSite(url) {
+                if url.path == "/flux.php" {
+                    decisionHandler(.cancel)
+                    agenda(url)
+                } else {
+                    decisionHandler(.allow)
+                }
+            } else if navigationAction.targetFrame?.isMainFrame ?? true {
+                decisionHandler(.cancel)
+                ouvrirAilleurs(url)
+            } else {
+                decisionHandler(.allow)
+            }
+        case "about", "blob", "data":
+            decisionHandler(.allow)
+        case "tel", "mailto", "sms", "facetime", "maps", "webcal":
+            decisionHandler(.cancel)
+            UIApplication.shared.open(url)
+        default:
+            decisionHandler(.cancel)
+        }
+    }
+
+    /// Les liens qui ouvrent un nouvel onglet (target="_blank").
+    func webView(_ webView: WKWebView,
+                 createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction,
+                 windowFeatures: WKWindowFeatures) -> WKWebView? {
+        guard let url = navigationAction.request.url else { return nil }
+        let schema = url.scheme?.lowercased() ?? ""
+        if Navigation.estDuSite(url) {
+            if url.path == "/flux.php" { agenda(url) } else { webView.load(URLRequest(url: url)) }
+        } else if schema == "https" || schema == "http" {
+            ouvrirAilleurs(url)
+        } else if schema != "javascript" {
+            UIApplication.shared.open(url)
+        }
+        return nil
+    }
+
+    /// Un autre site s'ouvre par-dessus l'appli (Safari intégré) ; une carte ou un itinéraire, dans l'appli de cartes.
+    private func ouvrirAilleurs(_ url: URL) {
+        let hote = url.host?.lowercased() ?? ""
+        if hote == "maps.apple.com" || hote == "maps.google.com"
+            || (hote.hasSuffix("google.com") && url.path.hasPrefix("/maps")) {
+            UIApplication.shared.open(url)
+            return
+        }
+        let safari = SFSafariViewController(url: url)
+        safari.preferredControlTintColor = UIColor(named: "AccentColor")
+        safari.dismissButtonStyle = .close
+        presenter(safari)
+    }
+
+    /// « Agenda » sur une fiche : flux.php?id=... donne le rendez-vous au format des calendriers, que l'iPhone propose
+    /// d'ajouter. Sans id, c'est l'abonnement à l'agenda : il part dans Calendrier.
+    private func agenda(_ url: URL) {
+        let composants = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        let rendezVous = composants?.queryItems?.contains(where: { $0.name == "id" }) ?? false
+        guard rendezVous else {
+            var abonnement = composants
+            abonnement?.scheme = "webcal"
+            if let webcal = abonnement?.url { UIApplication.shared.open(webcal) }
+            return
+        }
+        // lu par la page elle-même : mêmes cookies, même passage du pare-feu de l'hébergeur
+        let code = """
+        const reponse = await fetch(adresse, { cache: 'no-store', credentials: 'same-origin' });
+        if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
+        return await reponse.text();
+        """
+        web?.callAsyncJavaScript(code, arguments: ["adresse": url.absoluteString], in: nil, in: .page) { [weak self] resultat in
+            guard let self = self else { return }
+            if case .success(let valeur) = resultat, let ics = valeur as? String,
+               AjoutAgenda.partage.presenter(ics: ics, depuis: self) {
+                return
+            }
+            self.signaler("Ce rendez-vous n’a pas pu être ajouté à l’agenda. Vérifiez la connexion, puis réessayez.")
+        }
+    }
+
+    /// Le partage de l'iPhone, pour « Inviter un ami » quand la page n'a pas navigator.share.
+    func partager(texte: String, adresse: String, titre: String, fini: @escaping (Bool) -> Void) {
+        var elements: [Any] = []
+        if !texte.isEmpty { elements.append(texte) }
+        if !adresse.isEmpty, let url = URL(string: adresse) { elements.append(url) }
+        if elements.isEmpty, !titre.isEmpty { elements.append(titre) }
+        guard !elements.isEmpty else {
+            fini(false)
+            return
+        }
+        var repondu = false
+        let feuille = UIActivityViewController(activityItems: elements, applicationActivities: nil)
+        feuille.completionWithItemsHandler = { _, fait, _, _ in
+            guard !repondu else { return }
+            repondu = true
+            fini(fait)
+        }
+        feuille.popoverPresentationController?.sourceView = view
+        presenter(feuille, sinon: {
+            repondu = true
+            fini(false)
+        })
+    }
+
+    // MARK: alertes de la page (alert, confirm)
+
+    func webView(_ webView: WKWebView,
+                 runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo,
+                 completionHandler: @escaping () -> Void) {
+        let alerte = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        alerte.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+        presenter(alerte, sinon: completionHandler)
+    }
+
+    func webView(_ webView: WKWebView,
+                 runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo,
+                 completionHandler: @escaping (Bool) -> Void) {
+        let alerte = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        alerte.addAction(UIAlertAction(title: "Annuler", style: .cancel) { _ in completionHandler(false) })
+        alerte.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+        presenter(alerte, sinon: { completionHandler(false) })
+    }
+
+    // MARK: chargement, panne
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        pageAffichee = true
+        panne.isHidden = true
+        leverVoile()
+        diagnostic(webView)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        echec(error)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        echec(error)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
+    }
+
+    private func echec(_ erreur: Error) {
+        let e = erreur as NSError
+        // navigation arrêtée par l'appli (lien ouvert ailleurs, agenda) : rien à signaler
+        if e.domain == NSURLErrorDomain && e.code == NSURLErrorCancelled { return }
+        if e.domain == "WebKitErrorDomain" && e.code == 102 { return }
+        Appli.journal.error("page non chargée : \(e.domain, privacy: .public) \(e.code)")
+        if !pageAffichee {
+            leverVoile()
+            panne.isHidden = false
+        }
+    }
+
+    private func reessayer() {
+        panne.isHidden = true
+        voile.alpha = 1
+        voile.isHidden = false
+        roue.startAnimating()
+        guard let web = web else { return }
+        if web.url == nil { web.load(URLRequest(url: Navigation.racine)) } else { web.reload() }
+    }
+
+    /// Ce que la page voit de l'appli, dans le journal (lu par les essais du simulateur).
+    private func diagnostic(_ web: WKWebView) {
+        let code = """
+        JSON.stringify({ titre: document.title, sw: 'serviceWorker' in navigator,
+          controle: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+          push: 'PushManager' in window, pont: !!window.__caluireNatif, partage: typeof navigator.share,
+          permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true })
+        """
+        web.evaluateJavaScript(code) { resultat, _ in
+            Appli.journal.log("page : \(String(describing: resultat ?? "?"), privacy: .public)")
+        }
+    }
+
+    // MARK: écrans de l'appli
+
+    private func preparerVoile() {
+        voile.backgroundColor = UIColor(named: "FondLancement")
+        voile.translatesAutoresizingMaskIntoConstraints = false
+        let image = UIImageView(image: UIImage(named: "Lancement"))
+        image.translatesAutoresizingMaskIntoConstraints = false
+        roue.color = .white
+        roue.hidesWhenStopped = true
+        roue.translatesAutoresizingMaskIntoConstraints = false
+        voile.addSubview(image)
+        voile.addSubview(roue)
+        view.addSubview(voile)
+        NSLayoutConstraint.activate([
+            voile.topAnchor.constraint(equalTo: view.topAnchor),
+            voile.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            voile.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            voile.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            image.centerXAnchor.constraint(equalTo: voile.centerXAnchor),
+            image.centerYAnchor.constraint(equalTo: voile.centerYAnchor),
+            roue.centerXAnchor.constraint(equalTo: voile.centerXAnchor),
+            roue.topAnchor.constraint(equalTo: image.bottomAnchor, constant: 28),
+        ])
+        // la page tarde : une roue sous l'icône
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+            guard let self = self, !self.voile.isHidden else { return }
+            self.roue.startAnimating()
+        }
+    }
+
+    private func leverVoile() {
+        guard !voile.isHidden else { return }
+        roue.stopAnimating()
+        UIView.animate(withDuration: 0.35, delay: 0, options: [.curveEaseOut], animations: {
+            self.voile.alpha = 0
+        }, completion: { _ in
+            self.voile.isHidden = true
+        })
+    }
+
+    private func preparerPanne() {
+        panne.isHidden = true
+        panne.backgroundColor = UIColor(named: "FondPage")
+        panne.translatesAutoresizingMaskIntoConstraints = false
+
+        let symbole = UIImageView(image: UIImage(systemName: "wifi.slash"))
+        symbole.tintColor = .secondaryLabel
+        symbole.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 44, weight: .regular)
+
+        let titre = UILabel()
+        titre.text = "Pas de connexion"
+        let corps = UIFont.preferredFont(forTextStyle: .title2)
+        titre.font = UIFont(descriptor: corps.fontDescriptor.withSymbolicTraits(.traitBold) ?? corps.fontDescriptor, size: 0)
+        titre.adjustsFontForContentSizeCategory = true
+        titre.textAlignment = .center
+
+        let texte = UILabel()
+        texte.text = "Caluire-et-Sortir a besoin d’Internet pour afficher l’agenda la première fois."
+        texte.font = UIFont.preferredFont(forTextStyle: .body)
+        texte.adjustsFontForContentSizeCategory = true
+        texte.textColor = .secondaryLabel
+        texte.numberOfLines = 0
+        texte.textAlignment = .center
+
+        var style = UIButton.Configuration.filled()
+        style.title = "Réessayer"
+        style.cornerStyle = .capsule
+        style.baseBackgroundColor = UIColor(named: "AccentColor")
+        let bouton = UIButton(configuration: style, primaryAction: UIAction { [weak self] _ in self?.reessayer() })
+
+        let pile = UIStackView(arrangedSubviews: [symbole, titre, texte, bouton])
+        pile.axis = .vertical
+        pile.alignment = .center
+        pile.spacing = 14
+        pile.setCustomSpacing(26, after: texte)
+        pile.translatesAutoresizingMaskIntoConstraints = false
+        panne.addSubview(pile)
+        view.addSubview(panne)
+        NSLayoutConstraint.activate([
+            panne.topAnchor.constraint(equalTo: view.topAnchor),
+            panne.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            panne.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            panne.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            pile.centerYAnchor.constraint(equalTo: panne.centerYAnchor),
+            pile.leadingAnchor.constraint(equalTo: panne.layoutMarginsGuide.leadingAnchor, constant: 16),
+            pile.trailingAnchor.constraint(equalTo: panne.layoutMarginsGuide.trailingAnchor, constant: -16),
+        ])
+    }
+
+    private func signaler(_ message: String) {
+        let alerte = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        alerte.addAction(UIAlertAction(title: "OK", style: .default))
+        presenter(alerte)
+    }
+
+    // MARK: outils
+
+    /// Présente par-dessus ce qui est déjà ouvert (feuille, Safari intégré...). Faux si rien ne peut s'afficher.
+    @discardableResult
+    static func presenterDessus(_ controleur: UIViewController, depuis base: UIViewController) -> Bool {
+        var haut = base
+        while let suivant = haut.presentedViewController { haut = suivant }
+        guard !haut.isBeingDismissed, haut.viewIfLoaded?.window != nil else { return false }
+        haut.present(controleur, animated: true)
+        return true
+    }
+
+    private func presenter(_ controleur: UIViewController, sinon: (() -> Void)? = nil) {
+        if !Self.presenterDessus(controleur, depuis: self) { sinon?() }
+    }
+
+    /// Une chaîne JavaScript sûre.
+    private func litteral(_ texte: String) -> String {
+        guard let donnees = try? JSONSerialization.data(withJSONObject: [texte]),
+              let tableau = String(data: donnees, encoding: .utf8) else { return "\"\"" }
+        return String(tableau.dropFirst().dropLast())
+    }
+}

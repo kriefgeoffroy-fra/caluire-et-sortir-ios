@@ -7,6 +7,12 @@ name: Appli iPhone (simulateur)
 
 on:
   workflow_dispatch:
+    inputs:
+      machine:
+        description: "Mac de GitHub (les Mac Apple Silicon manquent parfois : macos-15-intel prend alors le relais)"
+        type: choice
+        options: [macos-latest, macos-15-intel, macos-15]
+        default: macos-latest
   push:
     branches: [main]
     paths:
@@ -24,8 +30,8 @@ concurrency:
 
 jobs:
   simulateur:
-    runs-on: macos-latest
-    timeout-minutes: 40
+    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    timeout-minutes: 50
     env:
       XCODEGEN_VERSION: '2.49.1'
       XCODEGEN_SHA256: '85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b'

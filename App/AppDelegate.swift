@@ -11,6 +11,12 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         // avant la fin du lancement : une notification touchée appli fermée arrive par ce délégué
         UNUserNotificationCenter.current().delegate = self
         Notifications.partage.relancerSiAutorise()
+        #if DEBUG
+        // essai du simulateur : -essai jeton demande un jeton à Apple sans autorisation (le journal dit s'il arrive)
+        if UserDefaults.standard.string(forKey: "essai") == "jeton" {
+            application.registerForRemoteNotifications()
+        }
+        #endif
         return true
     }
 

@@ -69,9 +69,16 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
             web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
-        self.web = web
-        let depart = Navigation.enAttente ?? Navigation.racine
+        var depart = Navigation.enAttente ?? Navigation.racine
         Navigation.enAttente = nil
+        #if DEBUG
+        // essais du simulateur : lancée avec -adresse /?onglet=agenda, l'appli s'ouvre sur cette adresse du site
+        if let essai = UserDefaults.standard.string(forKey: "adresse"),
+           let url = URL(string: essai, relativeTo: Navigation.racine)?.absoluteURL, Navigation.estDuSite(url) {
+            depart = url
+        }
+        #endif
+        self.web = web
         web.load(URLRequest(url: depart))
     }
 
@@ -232,7 +239,32 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate {
         panne.isHidden = true
         leverVoile()
         diagnostic(webView)
+        #if DEBUG
+        essai()
+        #endif
     }
+
+    #if DEBUG
+    private var essaiFait = false
+
+    /// Essais du simulateur, une fois la page affichée : -essai agenda:<id> ouvre l'ajout à Calendrier d'un rendez-vous,
+    /// -essai partage la feuille de partage. Absent des versions envoyées à Apple.
+    private func essai() {
+        guard !essaiFait, let consigne = UserDefaults.standard.string(forKey: "essai") else { return }
+        essaiFait = true
+        if consigne.hasPrefix("agenda:"),
+           let id = String(consigne.dropFirst(7)).addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
+           let url = URL(string: "https://caluire-et-sortir.fr/flux.php?id=" + id) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { self.agenda(url) }
+        } else if consigne == "partage" {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                self.partager(texte: "On y va ?", adresse: Navigation.racine.absoluteString, titre: "Caluire-et-Sortir") { fait in
+                    Appli.journal.log("essai du partage : \(fait ? "partagé" : "fermé", privacy: .public)")
+                }
+            }
+        }
+    }
+    #endif
 
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         echec(error)

@@ -79,6 +79,7 @@ final class Notifications {
     }
 
     func jetonRecu(_ donnees: Data) {
+        Appli.journal.log("jeton d'Apple reçu (\(donnees.count) octets)")
         let jeton = donnees.map { String(format: "%02x", $0) }.joined()
         let defauts = UserDefaults.standard
         if let ancien = defauts.string(forKey: cleJeton), ancien != jeton {

@@ -322,6 +322,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
                 self.partager(texte: "On y va ?", adresse: Navigation.racine.absoluteString, titre: "Caluire-et-Sortir") { fait in
                     Appli.journal.log("essai du partage : \(fait ? "partagé" : "fermé", privacy: .public)")
                 }
+                Appli.journal.log("essai du partage : feuille demandée")
             }
         }
     }

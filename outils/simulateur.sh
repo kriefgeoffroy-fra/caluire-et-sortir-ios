@@ -31,6 +31,17 @@ if [ -z "$UDID" ]; then
 fi
 echo "Simulateur : $(xcrun simctl list devices | grep "$UDID" | head -1)"
 
+# l'iPhone en français (feuille de partage, fiche de Calendrier, dates), réglé avant son démarrage
+prefs="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Preferences/.GlobalPreferences.plist"
+xcrun simctl shutdown "$UDID" 2>/dev/null || true
+mkdir -p "$(dirname "$prefs")"
+[ -f "$prefs" ] || printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+  '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
+  '<plist version="1.0"><dict/></plist>' > "$prefs"
+for cle in AppleLanguages AppleLocale; do plutil -remove "$cle" "$prefs" 2>/dev/null || true; done
+plutil -insert AppleLanguages -json '["fr-FR"]' "$prefs"
+plutil -insert AppleLocale -string fr_FR "$prefs"
+
 xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b
 # barre d'état propre pour les captures de l'App Store
@@ -38,21 +49,40 @@ xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMo
   --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
 xcrun simctl install "$UDID" "$APPLI"
 
-ouvrir() { # arguments de l'appli
+PID=0
+ouvrir() { # arguments de l'appli ; PID : le processus lancé
+  local sortie
   xcrun simctl terminate "$UDID" "$PAQUET" 2>/dev/null || true
   sleep 1
-  xcrun simctl launch "$UDID" "$PAQUET" "$@"
+  sortie=$(xcrun simctl launch "$UDID" "$PAQUET" "$@")
+  echo "$sortie"
+  PID=$(printf '%s\n' "$sortie" | sed -nE 's/.*: ([0-9]+)$/\1/p' | tail -1)
+  PID=${PID:-0}
+}
+# attend qu'une ligne du journal de l'appli lancée contienne le motif (au plus $2 secondes), puis laisse $3 secondes
+# à l'affichage : un Mac lent met plus de 30 secondes à charger la page, une pause fixe capturait un écran vide
+attendre() {
+  local motif="$1" fin=$((SECONDS + ${2:-120}))
+  while [ "$SECONDS" -lt "$fin" ]; do
+    if xcrun simctl spawn "$UDID" log show --last 5m --style compact \
+         --predicate "subsystem == \"$PAQUET\" AND processID == $PID" 2>/dev/null | grep -qF -- "$motif"; then
+      sleep "${3:-5}"
+      return 0
+    fi
+    sleep 3
+  done
+  echo "::warning::« $motif » absent du journal au bout de ${2:-120} s (processus $PID)"
 }
 capture() { xcrun simctl io "$UDID" screenshot "$SORTIE/$1.png"; }
 
 ouvrir
-sleep 25
+attendre "page :"
 capture 1-accueil
 
 n=2
 for onglet in agenda resultats lieux rappels; do
   ouvrir -adresse "/?onglet=$onglet"
-  sleep 14
+  attendre "page :"
   capture "$n-$onglet"
   n=$((n + 1))
 done
@@ -79,28 +109,28 @@ print(ids[0] if ids else "")') || ID=""
 # l'ajout à Calendrier par le serveur (journal seulement), puis sans le serveur, avec une capture de la fiche remplie
 if [ -n "$ID" ]; then
   ouvrir -essai "agenda:$ID"
-  sleep 20
+  attendre "réseau :" 90 2
 fi
 ouvrir -essai agenda-local
-sleep 20
+attendre "fiche d'ajout" 120 4
 capture "$n-ajout-agenda"
 n=$((n + 1))
 
 ouvrir -essai partage
-sleep 20
+attendre "feuille demandée" 120 4
 capture "$n-partage"
 n=$((n + 1))
 
 # un jeton d'Apple (le simulateur n'en obtient pas toujours : le journal le dit)
 ouvrir -essai jeton
-sleep 15
+attendre "page :" 120 10
 
 xcrun simctl ui "$UDID" appearance dark || true
 ouvrir
-sleep 20
+attendre "page :"
 capture "$n-accueil-sombre"
 
-xcrun simctl spawn "$UDID" log show --last 20m --style compact \
+xcrun simctl spawn "$UDID" log show --last 40m --style compact \
   --predicate 'subsystem == "fr.caluireetsortir.app"' > "$SORTIE/journal.txt" || true
 echo "--- journal de l'appli ---"
 cat "$SORTIE/journal.txt"

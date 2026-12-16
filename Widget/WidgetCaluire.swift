@@ -1,0 +1,54 @@
+import SwiftUI
+import WidgetKit
+
+/// Le widget de Caluire-et-Sortir sur l'écran d'accueil (demande de Geoffroy du 16/12/2026) : les rendez-vous du jour à
+/// Caluire, puis les rappels de la personne. Il redemande ses données à chaque frise (une par heure au plus, au gré
+/// d'iOS) ou quand l'appli le demande (une cloche touchée, l'appli quittée) ; entre deux, la frise change seule à la fin
+/// de chaque rendez-vous, à 17 h (« Ce soir ») et à minuit. Données et règles : DonneesWidget ; dessin : VuesWidget.
+struct EntreeWidget: TimelineEntry {
+    let date: Date
+    let contenu: DonneesWidget.Contenu
+}
+
+struct FournisseurWidget: TimelineProvider {
+    func placeholder(in context: Context) -> EntreeWidget {
+        EntreeWidget(date: Date(), contenu: DonneesWidget.exemple())
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (EntreeWidget) -> Void) {
+        let maintenant = Date()
+        let rien = DonneesWidget.enCache.0 == nil
+        completion(EntreeWidget(date: maintenant, contenu: rien ? DonneesWidget.exemple(a: maintenant) : DonneesWidget.contenuEnCache(a: maintenant)))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<EntreeWidget>) -> Void) {
+        Task {
+            await DonneesWidget.telecharger()
+            let maintenant = Date()
+            let entrees = DonneesWidget.moments(depuis: maintenant).map { EntreeWidget(date: $0, contenu: DonneesWidget.contenuEnCache(a: $0)) }
+            completion(Timeline(entries: entrees, policy: .after(maintenant.addingTimeInterval(3600))))
+        }
+    }
+}
+
+struct VueEntreeWidget: View {
+    @Environment(\.widgetFamily) private var famille
+    let entree: EntreeWidget
+
+    var body: some View {
+        VueWidget(contenu: entree.contenu, famille: famille)
+            .containerBackground(for: .widget) { CouleursWidget.fond }
+    }
+}
+
+@main
+struct WidgetCaluire: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "fr.caluireetsortir.widget", provider: FournisseurWidget()) { entree in
+            VueEntreeWidget(entree: entree)
+        }
+        .configurationDisplayName("Caluire-et-Sortir")
+        .description("Les rendez-vous du jour et vos rappels.")
+        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+    }
+}

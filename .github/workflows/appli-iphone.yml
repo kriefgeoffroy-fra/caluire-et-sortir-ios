@@ -1,7 +1,7 @@
 # L'appli iPhone de Caluire-et-Sortir, fabriquée pour le simulateur : un Mac de GitHub (gratuit pour un dépôt public)
-# fait le projet avec XcodeGen, construit l'appli, l'ouvre dans un iPhone 6,9 pouces, prend une capture par onglet
-# et relève le journal de l'appli. Captures et journaux partent sur la branche « captures » (dernier passage seulement),
-# même quand une étape échoue.
+# fait le projet avec XcodeGen, construit l'appli et son widget, l'ouvre dans un iPhone 6,9 pouces, prend une capture
+# par onglet, relève les aperçus du widget et le journal de l'appli. Captures et journaux partent sur la branche
+# « captures » (dernier passage seulement), même quand une étape échoue.
 # Rien de signé ici : la fabrication pour TestFlight et l'App Store se fait ailleurs, avec les clés d'Apple.
 name: Appli iPhone (simulateur)
 
@@ -17,6 +17,7 @@ on:
     branches: [main]
     paths:
       - 'App/**'
+      - 'Widget/**'
       - 'project.yml'
       - 'outils/**'
       - '.github/workflows/appli-iphone.yml'

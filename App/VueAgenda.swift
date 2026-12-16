@@ -297,7 +297,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     ].joined(separator: "\r\n") + "\r\n"
 
     /// Essais du simulateur, une fois la page affichée : -essai agenda:<id> ouvre l'ajout à Calendrier d'un rendez-vous,
-    /// -essai partage la feuille de partage. Absent des versions envoyées à Apple.
+    /// -essai partage la feuille de partage, -essai widget dessine les aperçus du widget. Absent des versions envoyées à Apple.
     private func essai() {
         guard !essaiFait, let consigne = UserDefaults.standard.string(forKey: "essai") else { return }
         essaiFait = true
@@ -317,6 +317,10 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
                 let ouverte = AjoutAgenda.partage.presenter(ics: Self.icsEssai, depuis: self)
                 Appli.journal.log("agenda local : fiche d'ajout \(ouverte ? "ouverte" : "non ouverte", privacy: .public)")
             }
+        } else if consigne == "widget" {
+            #if DEBUG
+            Task { await ApercuWidget.ecrire() }
+            #endif
         } else if consigne == "partage" {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 self.partager(texte: "On y va ?", adresse: Navigation.racine.absoluteString, titre: "Caluire-et-Sortir") { fait in

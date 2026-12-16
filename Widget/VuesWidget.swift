@@ -136,11 +136,14 @@ struct LigneWidget: View {
 
     var body: some View {
         if ligne.genre == .message {
+            // aligné à gauche : un lien (Link) centre sinon les phrases sur deux lignes
             Text(ligne.titre)
                 .font(.system(size: 13))
                 .foregroundStyle(CouleursWidget.texte2)
+                .multilineTextAlignment(.leading)
                 .lineLimit(compacte ? 3 : 2)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 3)
         } else {
             HStack(alignment: .center, spacing: 8) {

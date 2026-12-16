@@ -178,7 +178,7 @@ enum DonneesWidget {
     }
 
     /// Ce que montre le widget à ce moment-là : à heure fixe, ce qui n'est pas fini aujourd'hui (sinon demain), puis la
-    /// journée entière ; les rappels des jours suivants. Rien d'autre que les données gardées : une entrée de la frise du
+    /// journée entière ; puis les autres rappels pas encore finis. Rien d'autre que les données gardées : une entrée de la frise du
     /// widget se calcule d'avance, pour 17 h (« Ce soir ») ou pour minuit.
     static func contenu(a maintenant: Date, public pub: Public?, rappels rap: Rappels?, echec: Bool) -> Contenu {
         let auj = jour(maintenant), demain = jour(maintenant.addingTimeInterval(86400)), t = instant(maintenant)
@@ -218,13 +218,17 @@ enum DonneesWidget {
             lignes.append(l)
         }
 
+        // « Vos rappels » : ce qui n'est pas fini et pas déjà dans la liste du jour (une séance du Méliès, par exemple)
+        let montres = Set((horaires + longs).map(\.id))
         var rappels: [Ligne] = []
         if rap?.lie != true {
             rappels.append(message("Activez les notifications dans l’appli pour voir vos rappels ici.", "/?onglet=rappels"))
         } else {
-            for e in rap?.rappels ?? [] where pasFini(e) && String(e.debut.prefix(10)) > j {
+            for e in rap?.rappels ?? [] where pasFini(e) && !montres.contains(e.id) {
                 var l = ligne(e, rappels: [])
-                l.quand = dateCourte(String(e.debut.prefix(10)))
+                // un rappel commencé avant aujourd'hui (plusieurs jours) porte la date du jour
+                let debut = String(e.debut.prefix(10))
+                l.quand = dateCourte(debut < auj ? auj : debut)
                 if e.debut.count >= 16 { l.bas = heure(e.debut) }
                 rappels.append(l)
             }

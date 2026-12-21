@@ -1,6 +1,7 @@
 # Projet Xcode de l'appli iPhone de Caluire-et-Sortir, fabriqué par XcodeGen (xcodegen generate) : le projet
 # lui-même (CaluireEtSortir.xcodeproj) ne se garde pas, il se refait à chaque fabrication.
-# L'équipe Apple (DEVELOPMENT_TEAM) se donne à la fabrication signée, pas ici.
+# L'équipe Apple (DEVELOPMENT_TEAM) et les profils App Store (PROFIL_APPLI, PROFIL_WIDGET, un par cible) se donnent à la
+# fabrication signée, pas ici.
 # Deux cibles : l'appli, et son widget de l'écran d'accueil (extension WidgetKit, dossier Widget), qui partagent le
 # groupe d'applis group.fr.caluireetsortir.app ; l'appli compile aussi les données et le dessin du widget (numéro du
 # widget, aperçus des essais du simulateur).
@@ -39,6 +40,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: App/CaluireEtSortir.entitlements
         CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(PROFIL_APPLI)"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SUPPORTS_MACCATALYST: NO
@@ -57,6 +59,7 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: Widget/CaluireEtSortirWidget.entitlements
         CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(PROFIL_WIDGET)"
         SKIP_INSTALL: YES
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO

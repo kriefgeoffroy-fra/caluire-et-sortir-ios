@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Essai de l'appli dans le simulateur d'un iPhone 6,9 pouces (la taille des captures de l'App Store) :
 # installation, une capture par onglet, l'ajout d'un rendez-vous à Calendrier, la feuille de partage, la demande d'un
-# jeton à Apple, le mode sombre, puis le journal de l'appli (ce que la page voit du pont).
+# jeton à Apple, les aperçus du widget de l'écran d'accueil, le mode sombre, puis le journal de l'appli (ce que la page
+# voit du pont).
 # Chaque écran est une ouverture de l'appli avec ses arguments d'essai (-adresse, -essai), compris par les versions
 # d'essai seulement : une adresse caluireetsortir:// lancée de l'extérieur ferait apparaître une confirmation d'iOS.
 # Usage : outils/simulateur.sh <dossier de l'appli .app> <dossier des captures>
@@ -120,6 +121,22 @@ n=$((n + 1))
 ouvrir -essai partage
 attendre "feuille demandée" 120 10
 capture "$n-partage"
+n=$((n + 1))
+
+# le widget de l'écran d'accueil : iOS ne laisse pas le poser depuis la ligne de commande ; l'appli le dessine elle-même
+# (petit, moyen, grand ; clair et sombre) avec les données en ligne, puis on relève les images dans ses Documents
+ouvrir -essai widget
+attendre "widget : aperçus" 120 2
+DONNEES=$(xcrun simctl get_app_container "$UDID" "$PAQUET" data 2>/dev/null || true)
+if [ -n "$DONNEES" ] && ls "$DONNEES"/Documents/widget-*.png >/dev/null 2>&1; then
+  cp "$DONNEES"/Documents/widget-*.png "$SORTIE"/
+else
+  echo "::warning::aperçus du widget absents"
+fi
+# l'onglet Widget de la page, qui n'existe que dans les applis
+ouvrir -adresse "/?onglet=widget"
+attendre "page :"
+capture "$n-widget"
 n=$((n + 1))
 
 # un jeton d'Apple (le simulateur n'en obtient pas toujours : le journal le dit)

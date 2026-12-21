@@ -1,4 +1,5 @@
 import UIKit
+import WidgetKit
 
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -27,6 +28,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     /// Retour dans l'appli : les notifications ont pu être coupées ou rallumées dans les Réglages.
     func sceneWillEnterForeground(_ scene: UIScene) {
         Notifications.partage.permission { etat in Navigation.vue?.permissionChangee(etat) }
+    }
+
+    /// L'appli quittée : le widget de l'écran d'accueil se refait (rappels posés ou retirés, rendez-vous du jour).
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func suivre(_ activite: NSUserActivity) {

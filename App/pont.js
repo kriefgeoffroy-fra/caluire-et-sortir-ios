@@ -6,7 +6,9 @@
  *   L'abonnement porte l'adresse « apns:<environnement>:<jeton> » : api.php reconnaît ces adresses et envoie par Apple.
  * - navigator.standalone vaut true : la page se sait installée et ne propose pas de l'installer.
  * - navigator.share et navigator.vibrate, s'ils manquent : le partage et le retour haptique de l'iPhone.
- * L'appli remplace __PERMISSION__ (default, granted ou denied) et __VERSION__ avant l'injection.
+ * - Le widget de l'écran d'accueil : son numéro (la page le relie à l'abonnement aux notifications, pour qu'il affiche
+ *   les rappels), et widgetChange(), que la page appelle quand les rappels changent : le widget se refait.
+ * L'appli remplace __PERMISSION__ (default, granted ou denied), __VERSION__ et __WIDGET__ avant l'injection.
  */
 (function () {
   'use strict';
@@ -29,6 +31,8 @@
   window.__caluireNatif = {
     plateforme: 'ios',
     version: '__VERSION__',
+    widget: '__WIDGET__',
+    widgetChange: function () { appel('widget.recharger').catch(function () { /* rien */ }); },
     // l'appli revient au premier plan : les notifications ont pu changer dans les Réglages
     permission: function (p) { etat.permission = p; }
   };

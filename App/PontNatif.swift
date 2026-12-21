@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import WidgetKit
 import os
 
 /// Le pont entre la page et l'iPhone : un seul canal, « natif », que pont.js appelle et qui répond par une promesse.
@@ -22,6 +23,7 @@ final class PontNatif: NSObject, WKScriptMessageHandlerWithReply {
         return source
             .replacingOccurrences(of: "__PERMISSION__", with: permission)
             .replacingOccurrences(of: "__VERSION__", with: Appli.version)
+            .replacingOccurrences(of: "__WIDGET__", with: DonneesWidget.numero())
     }
 
     func userContentController(_ userContentController: WKUserContentController,
@@ -58,6 +60,10 @@ final class PontNatif: NSObject, WKScriptMessageHandlerWithReply {
                          titre: corps["titre"] as? String ?? "") { fait in replyHandler(["partage": fait], nil) }
         case "vibrer":
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            replyHandler(["ok": true], nil)
+        case "widget.recharger":
+            // une cloche touchée ou retirée : le widget redemande ses rappels
+            WidgetCenter.shared.reloadAllTimelines()
             replyHandler(["ok": true], nil)
         default:
             replyHandler(nil, "Action inconnue")

@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "icone-widget.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

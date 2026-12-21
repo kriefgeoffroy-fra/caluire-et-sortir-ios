@@ -1,6 +1,9 @@
 # Projet Xcode de l'appli iPhone de Caluire-et-Sortir, fabriqué par XcodeGen (xcodegen generate) : le projet
 # lui-même (CaluireEtSortir.xcodeproj) ne se garde pas, il se refait à chaque fabrication.
 # L'équipe Apple (DEVELOPMENT_TEAM) se donne à la fabrication signée, pas ici.
+# Deux cibles : l'appli, et son widget de l'écran d'accueil (extension WidgetKit, dossier Widget), qui partagent le
+# groupe d'applis group.fr.caluireetsortir.app ; l'appli compile aussi les données et le dessin du widget (numéro du
+# widget, aperçus des essais du simulateur).
 name: CaluireEtSortir
 options:
   bundleIdPrefix: fr.caluireetsortir
@@ -24,6 +27,10 @@ targets:
           - pont.js
       - path: App/pont.js
         buildPhase: resources
+      - path: Widget/DonneesWidget.swift
+      - path: Widget/VuesWidget.swift
+    dependencies:
+      - target: CaluireEtSortirWidget
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.caluireetsortir.app
@@ -34,6 +41,23 @@ targets:
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+  CaluireEtSortirWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.caluireetsortir.app.widget
+        PRODUCT_NAME: CaluireEtSortirWidget
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Widget/CaluireEtSortirWidget.entitlements
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
         SUPPORTS_MACCATALYST: NO
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO

@@ -1,9 +1,11 @@
 // Essai de App/pont.js hors de l'iPhone, avec Node : un faux canal natif (WKWebView), puis le parcours de la page
-// (autorisation, abonnement, memeCle, jeton changé par Apple, partage, désabonnement, refus).
+// (autorisation, abonnement, memeCle, jeton changé par Apple, partage, désabonnement, refus, widget).
 // Usage : node outils/essai-pont.js App/pont.js
 const fs = require('fs');
 const vm = require('vm');
-const source = fs.readFileSync(process.argv[2], 'utf8').replaceAll('__PERMISSION__', 'default').replaceAll('__VERSION__', '1.0');
+const NUMERO = '0123456789abcdef'.repeat(2);
+const source = fs.readFileSync(process.argv[2], 'utf8').replaceAll('__PERMISSION__', 'default').replaceAll('__VERSION__', '1.0')
+  .replaceAll('__WIDGET__', NUMERO);
 const journal = [];
 let jeton = null, ancien = null;
 const reponses = {
@@ -19,6 +21,7 @@ const reponses = {
   'notifications.oublier': () => { jeton = null; return { ok: true }; },
   'partager': m => ({ partage: m.texte.length > 0 }),
   'vibrer': () => ({ ok: true }),
+  'widget.recharger': () => ({ ok: true }),
 };
 function ServiceWorkerRegistration() {}
 const appels = [];
@@ -74,6 +77,13 @@ const assert = require('assert');
   w.__caluireNatif.permission('denied');
   await assert.rejects(reg.pushManager.subscribe({}), e => e.name === 'NotAllowedError');
   assert.throws(() => new w.Notification('x'), TypeError);
+  // le widget : le numéro que la page relie à l'abonnement, et l'appel quand les rappels changent
+  assert.strictEqual(w.__caluireNatif.plateforme, 'ios');
+  assert.ok(/^[0-9a-f]{32}$/.test(w.__caluireNatif.widget) && w.__caluireNatif.widget === NUMERO, 'numéro du widget');
+  const avant = journal.filter(x => x === 'widget.recharger').length;
+  w.__caluireNatif.widgetChange();
+  await Promise.resolve();
+  assert.strictEqual(journal.filter(x => x === 'widget.recharger').length, avant + 1, 'widget.recharger');
   // une seconde injection (page rechargée dans le même document) ne refait rien
   vm.runInContext(source, contexte);
   console.log('pont.js : tous les essais passent ;', journal.length, 'appels au canal natif');

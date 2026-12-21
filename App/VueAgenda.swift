@@ -43,6 +43,9 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         configuration.limitsNavigationsToAppBoundDomains = true
         configuration.applicationNameForUserAgent = "Mobile/15E148 CaluireEtSortir-iOS/\(Appli.version)"
         configuration.allowsInlineMediaPlayback = true
+        // Le cri de l'AS Caluire Volley se joue à la toute première ouverture, sans toucher l'écran, comme dans l'appli
+        // Android (retour de la bêta du 21/12/2026 : sur iPhone, il restait muet). À poser avant de créer la vue.
+        configuration.mediaTypesRequiringUserActionForPlayback = []
         configuration.dataDetectorTypes = []
         let contenu = configuration.userContentController
         contenu.addScriptMessageHandler(PontNatif(vue: self), contentWorld: .page, name: "natif")

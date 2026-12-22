@@ -10,11 +10,12 @@ enum Appli {
     /// Journal lu par les essais du simulateur (sous-système de l'appli).
     static let journal = Logger(subsystem: "fr.caluireetsortir.app", category: "appli")
     /// La taille du texte réglée sur l'iPhone (Réglages, « Taille du texte »), en pourcentage de la taille ordinaire :
-    /// 100 au réglage d'origine. Safari ne la donne pas aux pages ; l'appli la passe à la sienne (pont.js), qui est
-    /// écrite pour suivre de 80 à 200 % : au-delà, les plus grandes tailles d'accessibilité s'arrêtent au double.
+    /// 100 au réglage d'origine. Safari ne la donne pas aux pages ; l'appli la passe à la sienne (pont.js). De 100 à
+    /// 200 : la page est écrite pour suivre jusqu'au double, où s'arrêtent les plus grandes tailles d'accessibilité ;
+    /// un réglage plus petit que l'ordinaire ne rapetisse rien (sous 16 px, l'iPhone zoomerait sur les champs de saisie).
     static var tailleTexte: Int {
         let echelle = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100)
-        return Int(min(max(echelle, 80), 200).rounded())
+        return Int(min(max(echelle, 100), 200).rounded())
     }
 }
 

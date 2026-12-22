@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Essai de l'appli dans le simulateur d'un iPhone 6,9 pouces (la taille des captures de l'App Store) :
 # installation, une capture par onglet, l'ajout d'un rendez-vous à Calendrier, la feuille de partage, la demande d'un
-# jeton à Apple, les aperçus du widget de l'écran d'accueil, le mode sombre, puis le journal de l'appli (ce que la page
-# voit du pont).
+# jeton à Apple, les aperçus du widget de l'écran d'accueil, la taille du texte de l'iPhone passée à la page, le mode
+# sombre, puis le journal de l'appli (ce que la page voit du pont).
 # Chaque écran est une ouverture de l'appli avec ses arguments d'essai (-adresse, -essai), compris par les versions
 # d'essai seulement : une adresse caluireetsortir:// lancée de l'extérieur ferait apparaître une confirmation d'iOS.
 # Usage : outils/simulateur.sh <dossier de l'appli .app> <dossier des captures>
@@ -143,6 +143,34 @@ n=$((n + 1))
 ouvrir -essai jeton
 attendre "page :" 120 10
 
+# La taille du texte réglée sur l'iPhone, que l'appli passe à la page : au plus grand réglage ordinaire, puis au plus
+# grand réglage d'accessibilité, où la page s'arrête au double. La taille lue est celle de la racine de la page, en px
+# (16 au réglage d'origine), écrite au journal par l'appli.
+texte_de_la_page() {
+  xcrun simctl spawn "$UDID" log show --last 5m --style compact \
+    --predicate "subsystem == \"$PAQUET\" AND processID == $PID" 2>/dev/null \
+    | grep -F 'page :' | tail -1 | sed -nE 's/.*texte[^0-9]*([0-9.]+)px.*/\1/p'
+}
+ECHEC_TEXTE=0
+for reglage in extra-extra-extra-large:18:26 accessibility-extra-extra-extra-large:31:33; do
+  IFS=: read -r taille mini maxi <<< "$reglage"
+  if xcrun simctl ui "$UDID" content_size "$taille"; then
+    ouvrir -adresse "/?onglet=agenda"
+    attendre "page :"
+    capture "$n-texte-$taille"
+    n=$((n + 1))
+    lu=$(texte_de_la_page || true)
+    echo "Taille du texte « $taille » : la racine de la page mesure ${lu:-?} px"
+    if ! python3 -c "import sys; sys.exit(0 if $mini <= float('${lu:-0}') <= $maxi else 1)"; then
+      echo "::error::Taille du texte « $taille » : ${lu:-?} px lus dans la page, entre $mini et $maxi attendus."
+      ECHEC_TEXTE=1
+    fi
+  else
+    echo "::warning::ce simulateur ne sait pas régler la taille du texte ($taille)"
+  fi
+done
+xcrun simctl ui "$UDID" content_size large || true
+
 xcrun simctl ui "$UDID" appearance dark || true
 ouvrir
 attendre "page :"
@@ -152,3 +180,7 @@ xcrun simctl spawn "$UDID" log show --last 40m --style compact \
   --predicate 'subsystem == "fr.caluireetsortir.app"' > "$SORTIE/journal.txt" || true
 echo "--- journal de l'appli ---"
 cat "$SORTIE/journal.txt"
+if [ "$ECHEC_TEXTE" -ne 0 ]; then
+  echo "::error::La page n'a pas suivi la taille du texte de l'iPhone (voir plus haut)."
+  exit 1
+fi

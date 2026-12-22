@@ -9,6 +9,13 @@ enum Appli {
     }
     /// Journal lu par les essais du simulateur (sous-système de l'appli).
     static let journal = Logger(subsystem: "fr.caluireetsortir.app", category: "appli")
+    /// La taille du texte réglée sur l'iPhone (Réglages, « Taille du texte »), en pourcentage de la taille ordinaire :
+    /// 100 au réglage d'origine. Safari ne la donne pas aux pages ; l'appli la passe à la sienne (pont.js), qui est
+    /// écrite pour suivre de 80 à 200 % : au-delà, les plus grandes tailles d'accessibilité s'arrêtent au double.
+    static var tailleTexte: Int {
+        let echelle = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100)
+        return Int(min(max(echelle, 80), 200).rounded())
+    }
 }
 
 /// L'écran unique : la page de caluire-et-sortir.fr en plein écran.
@@ -23,6 +30,8 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     private var pageAffichee = false
     /// Les rendez-vous téléchargés pour Calendrier, et le fichier où chacun arrive.
     private var telechargements: [ObjectIdentifier: URL] = [:]
+    /// L'état des notifications donné à la page à son chargement (pont.js).
+    private var permission = "default"
 
     var prete: Bool { web != nil }
 
@@ -32,12 +41,15 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         preparerVoile()
         preparerPanne()
         Navigation.vue = self
+        NotificationCenter.default.addObserver(self, selector: #selector(tailleTexteChangee),
+                                               name: UIContentSizeCategory.didChangeNotification, object: nil)
         Notifications.partage.permission { [weak self] etat in self?.demarrer(permission: etat) }
     }
 
     // MARK: la page
 
     private func demarrer(permission: String) {
+        self.permission = permission
         let configuration = WKWebViewConfiguration()
         // le site est déclaré dans Info.plist (WKAppBoundDomains) : c'est ce qui ouvre le service worker à la page
         configuration.limitsNavigationsToAppBoundDomains = true
@@ -49,10 +61,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         configuration.dataDetectorTypes = []
         let contenu = configuration.userContentController
         contenu.addScriptMessageHandler(PontNatif(vue: self), contentWorld: .page, name: "natif")
-        contenu.addUserScript(WKUserScript(source: PontNatif.script(permission: permission),
-                                           injectionTime: .atDocumentStart,
-                                           forMainFrameOnly: true,
-                                           in: .page))
+        poserPont(contenu)
 
         let web = WKWebView(frame: view.bounds, configuration: configuration)
         web.navigationDelegate = self
@@ -96,8 +105,30 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         web.load(URLRequest(url: url))
     }
 
+    /// pont.js porte l'état des notifications et la taille du texte du moment. Il se repose quand l'un des deux change :
+    /// la page ouverte est prévenue tout de suite, et la suivante (lien, notification, widget) part des bonnes valeurs.
+    private func poserPont(_ contenu: WKUserContentController) {
+        contenu.removeAllUserScripts()
+        contenu.addUserScript(WKUserScript(source: PontNatif.script(permission: permission),
+                                           injectionTime: .atDocumentStart,
+                                           forMainFrameOnly: true,
+                                           in: .page))
+    }
+
     func permissionChangee(_ etat: String) {
-        web?.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.permission(\(litteral(etat)))")
+        guard let web = web else { return }
+        if etat != permission {
+            permission = etat
+            poserPont(web.configuration.userContentController)
+        }
+        web.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.permission(\(litteral(etat)))")
+    }
+
+    /// La taille du texte a changé dans les Réglages de l'iPhone.
+    @objc private func tailleTexteChangee() {
+        guard let web = web else { return }
+        poserPont(web.configuration.userContentController)
+        web.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.texte && window.__caluireNatif.texte(\(Appli.tailleTexte))")
     }
 
     // MARK: ce qui se passe quand on touche un lien
@@ -394,7 +425,8 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         JSON.stringify({ titre: document.title, sw: 'serviceWorker' in navigator,
           controle: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
           push: 'PushManager' in window, pont: !!window.__caluireNatif, partage: typeof navigator.share,
-          permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true })
+          permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true,
+          texte: getComputedStyle(document.documentElement).fontSize })
         """
         web.evaluateJavaScript(code) { resultat, _ in
             Appli.journal.log("page : \(String(describing: resultat ?? "?"), privacy: .public)")

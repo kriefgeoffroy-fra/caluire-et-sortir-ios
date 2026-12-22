@@ -8,7 +8,10 @@
  * - navigator.share et navigator.vibrate, s'ils manquent : le partage et le retour haptique de l'iPhone.
  * - Le widget de l'écran d'accueil : son numéro (la page le relie à l'abonnement aux notifications, pour qu'il affiche
  *   les rappels), et widgetChange(), que la page appelle quand les rappels changent : le widget se refait.
- * L'appli remplace __PERMISSION__ (default, granted ou denied), __VERSION__ et __WIDGET__ avant l'injection.
+ * - La taille du texte réglée sur l'iPhone (Réglages, « Taille du texte ») : Safari ne la donne pas aux pages. L'appli
+ *   la passe ici en pourcentage de la taille ordinaire, posée sur la racine de la page, dont les tailles sont en rem.
+ * L'appli remplace __PERMISSION__ (default, granted ou denied), __VERSION__, __WIDGET__ et __TEXTE__ (100 au réglage
+ * d'origine) avant l'injection.
  */
 (function () {
   'use strict';
@@ -28,15 +31,34 @@
 
   var etat = { permission: '__PERMISSION__', cle: null };
 
+  // La taille du texte : un pourcentage sur la racine, et la page relit sa mise en page (elle écoute « resize »).
+  // Si le moteur applique un jour lui-même le réglage (balise text-scale de la page), la racine ne mesure plus 16 px à
+  // l'arrivée : l'appli n'y touche pas, pour ne pas agrandir deux fois.
+  var texte = { pose: false };
+  function tailleTexte(p) {
+    p = Math.round(Number(p));
+    if (!(p >= 50 && p <= 300)) return;
+    try {
+      var racine = document.documentElement;
+      if (!texte.pose && Math.abs(parseFloat(getComputedStyle(racine).fontSize) - 16) > 0.5) return;
+      texte.pose = true;
+      racine.style.fontSize = p === 100 ? '' : p + '%';
+      window.dispatchEvent(new Event('resize'));
+    } catch (e) { /* rien */ }
+  }
+
   window.__caluireNatif = {
     plateforme: 'ios',
     version: '__VERSION__',
     widget: '__WIDGET__',
     widgetChange: function () { appel('widget.recharger').catch(function () { /* rien */ }); },
     // l'appli revient au premier plan : les notifications ont pu changer dans les Réglages
-    permission: function (p) { etat.permission = p; }
+    permission: function (p) { etat.permission = p; },
+    // la taille du texte a changé dans les Réglages
+    texte: tailleTexte
   };
   try { document.documentElement.classList.add('appli-ios'); } catch (e) { /* rien */ }
+  tailleTexte('__TEXTE__');
 
   // l'appli tient lieu d'installation
   try {

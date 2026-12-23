@@ -154,11 +154,12 @@ struct LigneWidget: View {
                     if let haut = ligne.haut {
                         Text(haut).font(.system(size: 10)).foregroundStyle(CouleursWidget.texte2)
                     }
+                    // « 1er févr. », le plus long, tient aussi dans la colonne du petit widget
                     Text(ligne.quand ?? "")
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(CouleursWidget.teinte)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.85)
+                        .minimumScaleFactor(compacte ? 0.75 : 0.85)
                     if let bas = ligne.bas {
                         Text(bas).font(.system(size: 10.5)).foregroundStyle(CouleursWidget.texte2)
                     }

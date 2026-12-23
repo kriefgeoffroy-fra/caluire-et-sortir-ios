@@ -9,6 +9,14 @@ enum Appli {
     }
     /// Journal lu par les essais du simulateur (sous-système de l'appli).
     static let journal = Logger(subsystem: "fr.caluireetsortir.app", category: "appli")
+    /// La taille du texte réglée sur l'iPhone (Réglages, « Taille du texte »), en pourcentage de la taille ordinaire :
+    /// 100 au réglage d'origine. Safari ne la donne pas aux pages ; l'appli la passe à la sienne (pont.js). De 100 à
+    /// 200 : la page est écrite pour suivre jusqu'au double, où s'arrêtent les plus grandes tailles d'accessibilité ;
+    /// un réglage plus petit que l'ordinaire ne rapetisse rien (sous 16 px, l'iPhone zoomerait sur les champs de saisie).
+    static var tailleTexte: Int {
+        let echelle = UIFontMetrics(forTextStyle: .body).scaledValue(for: 100)
+        return Int(min(max(echelle, 100), 200).rounded())
+    }
 }
 
 /// L'écran unique : la page de caluire-et-sortir.fr en plein écran.
@@ -23,6 +31,11 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     private var pageAffichee = false
     /// Les rendez-vous téléchargés pour Calendrier, et le fichier où chacun arrive.
     private var telechargements: [ObjectIdentifier: URL] = [:]
+    /// L'état des notifications donné à la page à son chargement (pont.js).
+    private var permission = "default"
+    /// « Agenda » touché sur un rappel : le rendez-vous à ouvrir dans Calendrier quand sa page sera affichée. La
+    /// navigation est celle de cette page-là : une autre page ouverte entre-temps n'ouvre rien.
+    private var agendaApres: (navigation: WKNavigation, adresse: URL)?
 
     var prete: Bool { web != nil }
 
@@ -32,12 +45,15 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         preparerVoile()
         preparerPanne()
         Navigation.vue = self
+        NotificationCenter.default.addObserver(self, selector: #selector(tailleTexteChangee),
+                                               name: UIContentSizeCategory.didChangeNotification, object: nil)
         Notifications.partage.permission { [weak self] etat in self?.demarrer(permission: etat) }
     }
 
     // MARK: la page
 
     private func demarrer(permission: String) {
+        self.permission = permission
         let configuration = WKWebViewConfiguration()
         // le site est déclaré dans Info.plist (WKAppBoundDomains) : c'est ce qui ouvre le service worker à la page
         configuration.limitsNavigationsToAppBoundDomains = true
@@ -49,10 +65,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         configuration.dataDetectorTypes = []
         let contenu = configuration.userContentController
         contenu.addScriptMessageHandler(PontNatif(vue: self), contentWorld: .page, name: "natif")
-        contenu.addUserScript(WKUserScript(source: PontNatif.script(permission: permission),
-                                           injectionTime: .atDocumentStart,
-                                           forMainFrameOnly: true,
-                                           in: .page))
+        poserPont(contenu)
 
         let web = WKWebView(frame: view.bounds, configuration: configuration)
         web.navigationDelegate = self
@@ -75,7 +88,9 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
             web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
         var depart = Navigation.enAttente ?? Navigation.racine
+        let agenda = Navigation.agendaEnAttente
         Navigation.enAttente = nil
+        Navigation.agendaEnAttente = nil
         #if DEBUG
         // essais du simulateur : lancée avec -adresse /?onglet=agenda, l'appli s'ouvre sur cette adresse du site
         if let essai = UserDefaults.standard.string(forKey: "adresse"),
@@ -84,20 +99,55 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         }
         #endif
         self.web = web
-        web.load(URLRequest(url: depart))
+        suivreAgenda(web.load(URLRequest(url: depart)), agenda)
     }
 
-    /// Une adresse du site (notification touchée, lien, widget) : la page la sait lire (?e=, ?onglet=).
-    func charger(_ url: URL) {
+    /// Une adresse du site (notification touchée, lien, widget) : la page la sait lire (?e=, ?onglet=). Avec puisAgenda
+    /// (bouton « Agenda » d'un rappel) : une fois cette page affichée, le rendez-vous s'ouvre dans Calendrier.
+    func charger(_ url: URL, puisAgenda agenda: URL? = nil) {
         guard let web = web else {
             Navigation.enAttente = url
+            Navigation.agendaEnAttente = agenda
             return
         }
-        web.load(URLRequest(url: url))
+        // un autre site resté ouvert par-dessus l'appli (Safari intégré) cacherait la page demandée
+        if presentedViewController is SFSafariViewController { dismiss(animated: false) }
+        suivreAgenda(web.load(URLRequest(url: url)), agenda)
+    }
+
+    /// Le rendez-vous à ouvrir dans Calendrier après cette navigation ; sans lui, plus rien n'attend.
+    private func suivreAgenda(_ navigation: WKNavigation?, _ agenda: URL?) {
+        if let navigation = navigation, let agenda = agenda {
+            agendaApres = (navigation, agenda)
+        } else {
+            agendaApres = nil
+        }
+    }
+
+    /// pont.js porte l'état des notifications et la taille du texte du moment. Il se repose quand l'un des deux change :
+    /// la page ouverte est prévenue tout de suite, et la suivante (lien, notification, widget) part des bonnes valeurs.
+    private func poserPont(_ contenu: WKUserContentController) {
+        contenu.removeAllUserScripts()
+        contenu.addUserScript(WKUserScript(source: PontNatif.script(permission: permission),
+                                           injectionTime: .atDocumentStart,
+                                           forMainFrameOnly: true,
+                                           in: .page))
     }
 
     func permissionChangee(_ etat: String) {
-        web?.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.permission(\(litteral(etat)))")
+        guard let web = web else { return }
+        if etat != permission {
+            permission = etat
+            poserPont(web.configuration.userContentController)
+        }
+        web.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.permission(\(litteral(etat)))")
+    }
+
+    /// La taille du texte a changé dans les Réglages de l'iPhone.
+    @objc private func tailleTexteChangee() {
+        guard let web = web else { return }
+        poserPont(web.configuration.userContentController)
+        web.evaluateJavaScript("window.__caluireNatif && window.__caluireNatif.texte && window.__caluireNatif.texte(\(Appli.tailleTexte))")
     }
 
     // MARK: ce qui se passe quand on touche un lien
@@ -172,7 +222,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
 
     /// « Agenda » sur une fiche : flux.php?id=... donne le rendez-vous au format des calendriers. Sans id, c'est
     /// l'abonnement à l'agenda.
-    private static func estUnRendezVous(_ url: URL) -> Bool {
+    static func estUnRendezVous(_ url: URL) -> Bool {
         URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains(where: { $0.name == "id" }) ?? false
     }
 
@@ -277,6 +327,15 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         panne.isHidden = true
         leverVoile()
         diagnostic(webView)
+        // « Agenda » touché sur un rappel : la page du rendez-vous est affichée, il part dans la fiche d'ajout de
+        // Calendrier par le chemin du bouton « Agenda » de la fiche (flux.php?id=..., téléchargé puis lu)
+        if let attente = agendaApres {
+            agendaApres = nil
+            if attente.navigation === navigation {
+                Appli.journal.log("notification : agenda demandé")
+                webView.load(URLRequest(url: attente.adresse))
+            }
+        }
         #if DEBUG
         essai()
         #endif
@@ -320,6 +379,14 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
                 let ouverte = AjoutAgenda.partage.presenter(ics: Self.icsEssai, depuis: self)
                 Appli.journal.log("agenda local : fiche d'ajout \(ouverte ? "ouverte" : "non ouverte", privacy: .public)")
             }
+        } else if consigne.hasPrefix("bouton-ouverte:") {
+            // le bouton d'un rappel touché appli ouverte (appli fermée : -essai bouton:..., lu par AppDelegate)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                Notifications.partage.essaiBouton(String(consigne.dropFirst(15)))
+            }
+        } else if consigne == "ailleurs" {
+            // un autre site ouvert dans l'appli, comme « Voir la fiche d'origine » (outils/essai-rappels)
+            if let url = URL(string: "https://www.example.com/") { ouvrirAilleurs(url) }
         } else if consigne == "widget" {
             #if DEBUG
             Task { await ApercuWidget.ecrire() }
@@ -394,7 +461,8 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         JSON.stringify({ titre: document.title, sw: 'serviceWorker' in navigator,
           controle: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
           push: 'PushManager' in window, pont: !!window.__caluireNatif, partage: typeof navigator.share,
-          permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true })
+          permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true,
+          texte: getComputedStyle(document.documentElement).fontSize })
         """
         web.evaluateJavaScript(code) { resultat, _ in
             Appli.journal.log("page : \(String(describing: resultat ?? "?"), privacy: .public)")

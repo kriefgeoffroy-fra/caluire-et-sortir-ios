@@ -71,6 +71,7 @@ jobs:
 
       - name: Essai dans le simulateur, captures
         run: |
+          set -o pipefail # sans lui, un essai raté passait pour réussi : « tee » rendait son propre code
           # l'heure de Paris pour l'iPhone de test, qui prend celle du Mac (fiche de Calendrier, dates de la page)
           sudo systemsetup -settimezone Europe/Paris >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime || true
           date

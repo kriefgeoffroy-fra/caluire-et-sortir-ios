@@ -30,6 +30,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         Notifications.partage.permission { etat in Navigation.vue?.permissionChangee(etat) }
     }
 
+    /// L'appli est au premier plan : la carte demandée par le bouton « Itinéraire » d'un rappel peut s'ouvrir.
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        Navigation.appliActive()
+    }
+
     /// L'appli quittée : le widget de l'écran d'accueil se refait (rappels posés ou retirés, rendez-vous du jour).
     func sceneDidEnterBackground(_ scene: UIScene) {
         WidgetCenter.shared.reloadAllTimelines()

@@ -13,7 +13,7 @@ final class PontNatif: NSObject, WKScriptMessageHandlerWithReply {
         super.init()
     }
 
-    /// pont.js, avec l'état des notifications au moment où la page s'ouvre.
+    /// pont.js, avec l'état des notifications et la taille du texte au moment où la page s'ouvre.
     static func script(permission: String) -> String {
         guard let url = Bundle.main.url(forResource: "pont", withExtension: "js"),
               let source = try? String(contentsOf: url, encoding: .utf8) else {
@@ -24,6 +24,7 @@ final class PontNatif: NSObject, WKScriptMessageHandlerWithReply {
             .replacingOccurrences(of: "__PERMISSION__", with: permission)
             .replacingOccurrences(of: "__VERSION__", with: Appli.version)
             .replacingOccurrences(of: "__WIDGET__", with: DonneesWidget.numero())
+            .replacingOccurrences(of: "__TEXTE__", with: String(Appli.tailleTexte))
     }
 
     func userContentController(_ userContentController: WKUserContentController,

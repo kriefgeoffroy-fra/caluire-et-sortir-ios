@@ -150,12 +150,17 @@ enum DonneesWidget {
         guard debut.count >= 16, let h = Int(debut.dropFirst(11).prefix(2)), let m = Int(debut.dropFirst(14).prefix(2)) else { return "" }
         return "\(h)h" + (m == 0 ? "" : String(format: "%02d", m))
     }
-    /// « Sam. 12 déc. »
-    static func dateLongue(_ j: String) -> String { maj1(fLongue.string(from: midi(j))) }
-    /// « Ven. 19 »
-    static func dateCourte(_ j: String) -> String { maj1(fCourte.string(from: midi(j))) }
-    /// « 14 déc. »
-    static func finCourte(_ j: String) -> String { fFin.string(from: midi(j)) }
+    /// Une date en clair. Le premier du mois s'écrit « 1er », comme dans la page ; iOS écrit « 1 janv. ».
+    private static func enClair(_ f: DateFormatter, _ j: String) -> String {
+        let s = f.string(from: midi(j))
+        return j.hasSuffix("-01") ? s.replacingOccurrences(of: #"\b1\b"#, with: "1er", options: .regularExpression) : s
+    }
+    /// « Sam. 12 déc. », « Ven. 1er janv. »
+    static func dateLongue(_ j: String) -> String { maj1(enClair(fLongue, j)) }
+    /// « Ven. 19 », « Ven. 1er »
+    static func dateCourte(_ j: String) -> String { maj1(enClair(fCourte, j)) }
+    /// « 14 déc. », « 1er janv. »
+    static func finCourte(_ j: String) -> String { enClair(fFin, j) }
 
     static func lienAppli(_ chemin: String) -> URL {
         var c = URLComponents()

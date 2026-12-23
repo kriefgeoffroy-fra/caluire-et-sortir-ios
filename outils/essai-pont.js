@@ -1,11 +1,13 @@
 // Essai de App/pont.js hors de l'iPhone, avec Node : un faux canal natif (WKWebView), puis le parcours de la page
-// (autorisation, abonnement, memeCle, jeton changé par Apple, partage, désabonnement, refus, widget).
+// (autorisation, abonnement, memeCle, jeton changé par Apple, partage, désabonnement, refus, widget, taille du texte).
 // Usage : node outils/essai-pont.js App/pont.js
 const fs = require('fs');
 const vm = require('vm');
 const NUMERO = '0123456789abcdef'.repeat(2);
-const source = fs.readFileSync(process.argv[2], 'utf8').replaceAll('__PERMISSION__', 'default').replaceAll('__VERSION__', '1.0')
+const brut = fs.readFileSync(process.argv[2], 'utf8').replaceAll('__PERMISSION__', 'default').replaceAll('__VERSION__', '1.0')
   .replaceAll('__WIDGET__', NUMERO);
+// l'iPhone est réglé sur un texte agrandi de 35 %
+const source = brut.replaceAll('__TEXTE__', '135');
 const journal = [];
 let jeton = null, ancien = null;
 const reponses = {
@@ -25,9 +27,14 @@ const reponses = {
 };
 function ServiceWorkerRegistration() {}
 const appels = [];
+// la racine de la page : sa taille de texte vaut 16 px tant que personne ne l'a changée
+const racine = { classList: { add: c => journal.push('classe ' + c) }, style: { fontSize: '' } };
+function Event(type) { this.type = type; }
 const contexte = {
-  console, DOMException, Promise, JSON, Object, String, TypeError, Uint8Array,
-  document: { documentElement: { classList: { add: c => journal.push('classe ' + c) } } },
+  console, DOMException, Promise, JSON, Object, String, TypeError, Uint8Array, Math, Number, parseFloat, Event,
+  document: { documentElement: racine },
+  getComputedStyle: el => ({ fontSize: (el.style.fontSize ? 16 * parseFloat(el.style.fontSize) / 100 : 16) + 'px' }),
+  dispatchEvent: e => { journal.push('evenement ' + e.type); return true; },
   navigator: { serviceWorker: { ready: Promise.resolve(new ServiceWorkerRegistration()) } },
   ServiceWorkerRegistration,
   fetch: async (url, opts) => { appels.push([url, JSON.parse(opts.body)]); return { json: async () => ({ ok: true }) }; },
@@ -84,7 +91,35 @@ const assert = require('assert');
   w.__caluireNatif.widgetChange();
   await Promise.resolve();
   assert.strictEqual(journal.filter(x => x === 'widget.recharger').length, avant + 1, 'widget.recharger');
+  // la taille du texte de l'iPhone : posée sur la racine dès l'injection, la page prévenue ; puis changée dans les Réglages
+  assert.strictEqual(racine.style.fontSize, '135%', 'taille du texte à l’injection');
+  assert.strictEqual(journal.filter(x => x === 'evenement resize').length, 1, 'la page est prévenue');
+  w.__caluireNatif.texte(200);
+  assert.strictEqual(racine.style.fontSize, '200%');
+  w.__caluireNatif.texte(100);
+  assert.strictEqual(racine.style.fontSize, '', 'au réglage d’origine, la racine reprend sa taille');
+  for (const faux of ['abc', 0, 1000, null, undefined]) w.__caluireNatif.texte(faux);
+  assert.strictEqual(racine.style.fontSize, '', 'une valeur illisible ne change rien');
+  assert.strictEqual(journal.filter(x => x === 'evenement resize').length, 3);
   // une seconde injection (page rechargée dans le même document) ne refait rien
   vm.runInContext(source, contexte);
-  console.log('pont.js : tous les essais passent ;', journal.length, 'appels au canal natif');
+  assert.strictEqual(racine.style.fontSize, '');
+  // un moteur qui applique lui-même le réglage du téléphone (racine déjà agrandie à l'arrivée) : l'appli n'y touche pas
+  const racine2 = { classList: { add() {} }, style: { fontSize: '' } };
+  const contexte2 = { ...contexte, document: { documentElement: racine2 }, getComputedStyle: () => ({ fontSize: '21.6px' }) };
+  delete contexte2.__caluireNatif;
+  contexte2.window = contexte2;
+  vm.createContext(contexte2);
+  vm.runInContext(source, contexte2);
+  contexte2.__caluireNatif.texte(150);
+  assert.strictEqual(racine2.style.fontSize, '', 'pas de double agrandissement');
+  // sans taille donnée par l'appli (ancienne version de l'appli) : la marque n'est pas un nombre, rien ne bouge
+  const racine3 = { classList: { add() {} }, style: { fontSize: '' } };
+  const contexte3 = { ...contexte, document: { documentElement: racine3 } };
+  delete contexte3.__caluireNatif;
+  contexte3.window = contexte3;
+  vm.createContext(contexte3);
+  vm.runInContext(brut, contexte3);
+  assert.strictEqual(racine3.style.fontSize, '', 'marque __TEXTE__ non remplacée');
+  console.log('pont.js : tous les essais passent ;', journal.filter(x => !x.startsWith('evenement ')).length, 'appels au canal natif');
 })().catch(e => { console.error('ÉCHEC', e); process.exit(1); });

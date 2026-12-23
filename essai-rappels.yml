@@ -1,0 +1,25 @@
+# Le projet de l'appli (project.yml), plus l'essai des rappels sur de vraies notifications (outils/essai-rappels).
+# À part, pour que la fabrication envoyée à Apple ne le connaisse pas : xcodegen generate --spec essai-rappels.yml
+include:
+  - project.yml
+targets:
+  EssaiRappels:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: outils/essai-rappels/EssaiRappels.swift
+    dependencies:
+      - target: CaluireEtSortir
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.caluireetsortir.essais
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  EssaiRappels:
+    build:
+      targets:
+        CaluireEtSortir: all
+        EssaiRappels: [test]
+    test:
+      config: Debug
+      targets: [EssaiRappels]

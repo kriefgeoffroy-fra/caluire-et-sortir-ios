@@ -18,6 +18,10 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         if essai == "jeton" {
             application.registerForRemoteNotifications()
         }
+        // -essai autoriser : la question d'iOS sur les notifications, sans passer par la page (outils/essai-rappels)
+        if essai == "autoriser" {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
+        }
         // -essai bouton:agenda:<identifiant> ou bouton:itineraire:<identifiant> : le bouton d'un rappel touché appli fermée
         if essai.hasPrefix("bouton:") {
             Notifications.partage.essaiBouton(String(essai.dropFirst(7)))

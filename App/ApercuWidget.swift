@@ -44,6 +44,21 @@ enum ApercuWidget {
                 }
             }
         }
+        let expo = DonneesWidget.Evenement(id: "a", titre: "Exposition de l’atrium", debut: "2026-12-20", fin: "2027-02-01",
+                                           lieu: "Hôtel de Ville", theme: "culture", journee: true, annule: nil, retire: nil)
+        let concert = DonneesWidget.Evenement(id: "b", titre: "Concert du Nouvel An", debut: "2027-01-01T18:00", fin: "2027-01-01T19:30",
+                                              lieu: "Radiant-Bellevue", theme: "culture", journee: false, annule: nil, retire: nil)
+        let match = DonneesWidget.Evenement(id: "c", titre: "Handball, seniors", debut: "2027-02-01T20:30", fin: "2027-02-01T22:30",
+                                            lieu: "Gymnase Senard", theme: "sport", journee: false, annule: nil, retire: nil)
+        let premier = DonneesWidget.contenu(a: DonneesWidget.date("2027-01-01T10:00") ?? maintenant,
+                                            public: DonneesWidget.Public(jours: ["2027-01-01": DonneesWidget.Jour(horaires: [concert], journee: [expo])]),
+                                            rappels: DonneesWidget.Rappels(ok: true, lie: true, rappels: [match]), echec: false)
+        for (famille, taille, nom) in tailles {
+            let rendu = ImageRenderer(content: VueWidget(contenu: premier, famille: famille).padding(16)
+                .frame(width: taille.width, height: taille.height).background(CouleursWidget.fond).environment(\.colorScheme, .light))
+            rendu.scale = 3
+            if let png = rendu.uiImage?.pngData() { try? png.write(to: dossier.appendingPathComponent("widget-premier-\(nom).png")) }
+        }
         Appli.journal.log("widget : aperçus écrits (\(n)), données \(pub == nil ? "absentes" : "lues", privacy: .public), rappels \(lus?.lie == true ? "du serveur" : "d’essai", privacy: .public)")
     }
 }

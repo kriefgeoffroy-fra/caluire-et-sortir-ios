@@ -73,6 +73,11 @@ code=0
 xcodebuild test-without-building -project CaluireEtSortir.xcodeproj -scheme EssaiRappels -destination "id=$UDID" \
   -derivedDataPath "$FABRICATION" -resultBundlePath "$TRAVAIL/resultat.xcresult" > "$SORTIE/essai.log" 2>&1 || code=$?
 kill "$MAC" 2>/dev/null || true
+# (branche d'essai seulement) l'aperçu du widget un premier du mois
+xcrun simctl terminate "$UDID" "$PAQUET" 2>/dev/null || true
+xcrun simctl launch "$UDID" "$PAQUET" -essai widget || true
+sleep 25
+cp "$(xcrun simctl get_app_container "$UDID" "$PAQUET" data)"/Documents/widget-*.png "$SORTIE/" 2>/dev/null || true
 cp "$ORDRES"/arbre-*.txt "$SORTIE/" 2>/dev/null || true
 echo "--- demandes de l'essai"
 cat "$SORTIE/mac.log"

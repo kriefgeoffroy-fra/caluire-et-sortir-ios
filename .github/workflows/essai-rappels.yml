@@ -23,7 +23,12 @@ concurrency:
 
 jobs:
   rappels:
-    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    # (branche d'essai seulement) plusieurs machines à la fois : les Mac Apple Silicon manquent ce soir
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [macos-latest, macos-26, macos-15]
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 50
     env:
       XCODEGEN_VERSION: '2.49.1'
@@ -65,7 +70,7 @@ jobs:
           d="$RUNNER_TEMP/captures"
           mkdir -p "$d"
           cp "$RUNNER_TEMP"/*.log "$d/" 2>/dev/null || true
-          printf 'Essai des rappels, exécution %s du %s, commit %s\n' "$GITHUB_RUN_NUMBER" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SHA" > "$d/LISEZ-MOI.txt"
+          printf 'Essai des rappels, ${{ matrix.machine }}, exécution %s du %s, commit %s\n' "$GITHUB_RUN_NUMBER" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SHA" > "$d/LISEZ-MOI.txt"
           cd "$d"
           git init -q
           git checkout -q -b captures

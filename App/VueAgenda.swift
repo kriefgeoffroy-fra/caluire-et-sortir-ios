@@ -33,6 +33,9 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     private var telechargements: [ObjectIdentifier: URL] = [:]
     /// L'état des notifications donné à la page à son chargement (pont.js).
     private var permission = "default"
+    /// « Agenda » touché sur un rappel : le rendez-vous à ouvrir dans Calendrier quand sa page sera affichée. La
+    /// navigation est celle de cette page-là : une autre page ouverte entre-temps n'ouvre rien.
+    private var agendaApres: (navigation: WKNavigation, adresse: URL)?
 
     var prete: Bool { web != nil }
 
@@ -85,7 +88,9 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
             web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
         var depart = Navigation.enAttente ?? Navigation.racine
+        let agenda = Navigation.agendaEnAttente
         Navigation.enAttente = nil
+        Navigation.agendaEnAttente = nil
         #if DEBUG
         // essais du simulateur : lancée avec -adresse /?onglet=agenda, l'appli s'ouvre sur cette adresse du site
         if let essai = UserDefaults.standard.string(forKey: "adresse"),
@@ -94,16 +99,27 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         }
         #endif
         self.web = web
-        web.load(URLRequest(url: depart))
+        suivreAgenda(web.load(URLRequest(url: depart)), agenda)
     }
 
-    /// Une adresse du site (notification touchée, lien, widget) : la page la sait lire (?e=, ?onglet=).
-    func charger(_ url: URL) {
+    /// Une adresse du site (notification touchée, lien, widget) : la page la sait lire (?e=, ?onglet=). Avec puisAgenda
+    /// (bouton « Agenda » d'un rappel) : une fois cette page affichée, le rendez-vous s'ouvre dans Calendrier.
+    func charger(_ url: URL, puisAgenda agenda: URL? = nil) {
         guard let web = web else {
             Navigation.enAttente = url
+            Navigation.agendaEnAttente = agenda
             return
         }
-        web.load(URLRequest(url: url))
+        suivreAgenda(web.load(URLRequest(url: url)), agenda)
+    }
+
+    /// Le rendez-vous à ouvrir dans Calendrier après cette navigation ; sans lui, plus rien n'attend.
+    private func suivreAgenda(_ navigation: WKNavigation?, _ agenda: URL?) {
+        if let navigation = navigation, let agenda = agenda {
+            agendaApres = (navigation, agenda)
+        } else {
+            agendaApres = nil
+        }
     }
 
     /// pont.js porte l'état des notifications et la taille du texte du moment. Il se repose quand l'un des deux change :
@@ -204,7 +220,7 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
 
     /// « Agenda » sur une fiche : flux.php?id=... donne le rendez-vous au format des calendriers. Sans id, c'est
     /// l'abonnement à l'agenda.
-    private static func estUnRendezVous(_ url: URL) -> Bool {
+    static func estUnRendezVous(_ url: URL) -> Bool {
         URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.contains(where: { $0.name == "id" }) ?? false
     }
 
@@ -309,6 +325,15 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         panne.isHidden = true
         leverVoile()
         diagnostic(webView)
+        // « Agenda » touché sur un rappel : la page du rendez-vous est affichée, il part dans la fiche d'ajout de
+        // Calendrier par le chemin du bouton « Agenda » de la fiche (flux.php?id=..., téléchargé puis lu)
+        if let attente = agendaApres {
+            agendaApres = nil
+            if attente.navigation === navigation {
+                Appli.journal.log("notification : agenda demandé")
+                webView.load(URLRequest(url: attente.adresse))
+            }
+        }
         #if DEBUG
         essai()
         #endif
@@ -351,6 +376,11 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
                 }
                 let ouverte = AjoutAgenda.partage.presenter(ics: Self.icsEssai, depuis: self)
                 Appli.journal.log("agenda local : fiche d'ajout \(ouverte ? "ouverte" : "non ouverte", privacy: .public)")
+            }
+        } else if consigne.hasPrefix("bouton-ouverte:") {
+            // le bouton d'un rappel touché appli ouverte (appli fermée : -essai bouton:..., lu par AppDelegate)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                Notifications.partage.essaiBouton(String(consigne.dropFirst(15)))
             }
         } else if consigne == "widget" {
             #if DEBUG

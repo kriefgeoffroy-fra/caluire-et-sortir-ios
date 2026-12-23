@@ -10,11 +10,17 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // avant la fin du lancement : une notification touchée appli fermée arrive par ce délégué
         UNUserNotificationCenter.current().delegate = self
+        Notifications.partage.poserBoutons()
         Notifications.partage.relancerSiAutorise()
         #if DEBUG
+        let essai = UserDefaults.standard.string(forKey: "essai") ?? ""
         // essai du simulateur : -essai jeton demande un jeton à Apple sans autorisation (le journal dit s'il arrive)
-        if UserDefaults.standard.string(forKey: "essai") == "jeton" {
+        if essai == "jeton" {
             application.registerForRemoteNotifications()
+        }
+        // -essai bouton:agenda:<identifiant> ou bouton:itineraire:<identifiant> : le bouton d'un rappel touché appli fermée
+        if essai.hasPrefix("bouton:") {
+            Notifications.partage.essaiBouton(String(essai.dropFirst(7)))
         }
         #endif
         return true
@@ -49,13 +55,13 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
         completionHandler([.banner, .list, .sound])
     }
 
-    /// Notification touchée : la page s'ouvre sur le rendez-vous, comme dans le navigateur (champ url du serveur).
+    /// Notification touchée : la page s'ouvre sur le rendez-vous, comme dans le navigateur (champ url du serveur). L'un
+    /// de ses boutons, « Itinéraire » ou « Agenda » : la carte ou la fiche d'ajout de Calendrier s'ouvre ensuite.
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if let adresse = response.notification.request.content.userInfo["url"] as? String {
-            Navigation.ouvrir(adresse)
-        }
+        Notifications.partage.touchee(bouton: response.actionIdentifier,
+                                      message: response.notification.request.content.userInfo)
         completionHandler()
     }
 }

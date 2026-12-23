@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Essai de l'appli dans le simulateur d'un iPhone 6,9 pouces (la taille des captures de l'App Store) :
-# installation, une capture par onglet, l'ajout d'un rendez-vous à Calendrier, la feuille de partage, la demande d'un
-# jeton à Apple, les aperçus du widget de l'écran d'accueil, la taille du texte de l'iPhone passée à la page, le mode
-# sombre, puis le journal de l'appli (ce que la page voit du pont).
+# installation, une capture par onglet, l'ajout d'un rendez-vous à Calendrier, les boutons d'un rappel (« Agenda » et
+# « Itinéraire »), la feuille de partage, la demande d'un jeton à Apple, les aperçus du widget de l'écran d'accueil, la
+# taille du texte de l'iPhone passée à la page, le mode sombre, puis le journal de l'appli (ce que la page voit du pont).
 # Chaque écran est une ouverture de l'appli avec ses arguments d'essai (-adresse, -essai), compris par les versions
 # d'essai seulement : une adresse caluireetsortir:// lancée de l'extérieur ferait apparaître une confirmation d'iOS.
 # Usage : outils/simulateur.sh <dossier de l'appli .app> <dossier des captures>
@@ -118,6 +118,43 @@ attendre "fiche d'ajout" 120 12
 capture "$n-ajout-agenda"
 n=$((n + 1))
 
+# Les boutons d'un rappel, « Agenda » et « Itinéraire » : iOS ne laisse pas toucher une notification depuis la ligne de
+# commande, l'appli fait donc comme si le bouton venait de l'être (-essai bouton:...). « Agenda », appli fermée puis
+# appli ouverte : la page du rendez-vous s'affiche, puis le rendez-vous part vers la fiche d'ajout de Calendrier.
+# « Itinéraire », appli fermée : la carte s'ouvre quand l'appli arrive au premier plan (dans Safari ici, le simulateur
+# n'a pas d'appli de cartes de Google). Captures sans numéro : celles d'après gardent le leur.
+journal_a() { # le journal de l'appli lancée contient-il ce texte ?
+  local lignes
+  lignes=$(xcrun simctl spawn "$UDID" log show --last 5m --style compact \
+    --predicate "subsystem == \"$PAQUET\" AND processID == $PID" 2>/dev/null || true)
+  grep -qF -- "$1" <<< "$lignes"
+}
+ECHEC_BOUTONS=0
+if [ -n "$ID" ]; then
+  ouvrir -essai "bouton:agenda:$ID"
+  attendre "notification : agenda demandé" 120 12
+  if ! journal_a "notification : agenda demandé"; then
+    echo "::error::Bouton « Agenda », appli fermée : le rendez-vous n'est pas parti vers Calendrier."
+    ECHEC_BOUTONS=1
+  fi
+  capture bouton-agenda
+  ouvrir -essai "bouton-ouverte:agenda:$ID"
+  attendre "notification : agenda demandé" 120 8
+  if ! journal_a "notification : agenda demandé"; then
+    echo "::error::Bouton « Agenda », appli ouverte : le rendez-vous n'est pas parti vers Calendrier."
+    ECHEC_BOUTONS=1
+  fi
+  ouvrir -essai "bouton:itineraire:$ID"
+  attendre "carte :" 60 8
+  if ! journal_a "carte : ouverte"; then
+    echo "::error::Bouton « Itinéraire » : la carte ne s'est pas ouverte."
+    ECHEC_BOUTONS=1
+  fi
+  capture bouton-itineraire
+else
+  echo "::warning::aucun rendez-vous lu sur le site : les boutons d'un rappel ne sont pas essayés"
+fi
+
 ouvrir -essai partage
 attendre "feuille demandée" 120 10
 capture "$n-partage"
@@ -182,5 +219,9 @@ echo "--- journal de l'appli ---"
 cat "$SORTIE/journal.txt"
 if [ "$ECHEC_TEXTE" -ne 0 ]; then
   echo "::error::La page n'a pas suivi la taille du texte de l'iPhone (voir plus haut)."
+  exit 1
+fi
+if [ "$ECHEC_BOUTONS" -ne 0 ]; then
+  echo "::error::Les boutons d'un rappel n'ont pas fait ce qu'ils doivent (voir plus haut)."
   exit 1
 fi

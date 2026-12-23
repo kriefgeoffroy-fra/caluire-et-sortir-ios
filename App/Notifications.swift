@@ -111,6 +111,62 @@ final class Notifications {
         }
     }
 
+    // MARK: les boutons d'un rappel
+
+    static let boutonItineraire = "itineraire"
+    static let boutonAgenda = "agenda"
+
+    /// Les boutons d'un rappel qui ne parle que d'un rendez-vous. Le serveur nomme la catégorie dans son message
+    /// (aps.category) : « rdv » quand le lieu est connu, « rdv-agenda » sinon. Les deux boutons font venir l'appli :
+    /// iOS n'ouvre ni une carte ni la fiche de Calendrier depuis une appli restée derrière.
+    func poserBoutons() {
+        let itineraire = UNNotificationAction(identifier: Self.boutonItineraire, title: "Itinéraire",
+                                              options: [.foreground],
+                                              icon: UNNotificationActionIcon(systemImageName: "map"))
+        let agenda = UNNotificationAction(identifier: Self.boutonAgenda, title: "Agenda",
+                                          options: [.foreground],
+                                          icon: UNNotificationActionIcon(systemImageName: "calendar.badge.plus"))
+        UNUserNotificationCenter.current().setNotificationCategories([
+            UNNotificationCategory(identifier: "rdv", actions: [itineraire, agenda], intentIdentifiers: []),
+            UNNotificationCategory(identifier: "rdv-agenda", actions: [agenda], intentIdentifiers: []),
+        ])
+    }
+
+    /// Une notification touchée, ou l'un de ses boutons. La page s'ouvre sur le rendez-vous (champ url du serveur), comme
+    /// dans le navigateur ; « Itinéraire » ouvre ensuite la carte (champ itineraire), « Agenda » la fiche d'ajout de
+    /// Calendrier (champ agenda), par le même chemin que le bouton « Agenda » de la fiche.
+    func touchee(bouton: String, message: [AnyHashable: Any]) {
+        if bouton == UNNotificationDismissActionIdentifier { return }
+        let page = message["url"] as? String
+        switch bouton {
+        case Self.boutonAgenda:
+            Appli.journal.log("notification : bouton Agenda")
+            Navigation.ouvrir(page ?? "/", puisAgenda: Navigation.rendezVous(message["agenda"] as? String))
+        case Self.boutonItineraire:
+            Appli.journal.log("notification : bouton Itinéraire")
+            if let page = page { Navigation.ouvrir(page) }
+            if let carte = Navigation.carte(message["itineraire"] as? String) { Navigation.ouvrirCarte(carte) }
+        default:
+            if let page = page { Navigation.ouvrir(page) }
+        }
+    }
+
+    #if DEBUG
+    /// Essais du simulateur : « agenda:<identifiant> » ou « itineraire:<identifiant> », comme si ce bouton d'un rappel
+    /// venait d'être touché. Absent des versions envoyées à Apple.
+    func essaiBouton(_ consigne: String) {
+        let morceaux = consigne.split(separator: ":", maxSplits: 1).map(String.init)
+        guard morceaux.count == 2,
+              morceaux[1].range(of: "^[a-z0-9-]{1,80}$", options: .regularExpression) != nil else { return }
+        let id = morceaux[1]
+        touchee(bouton: morceaux[0], message: [
+            "url": "./?e=" + id,
+            "agenda": "flux.php?id=" + id,
+            "itineraire": "https://www.google.com/maps/search/?api=1&query=Caluire-et-Cuire",
+        ])
+    }
+    #endif
+
     private func repondre(_ reponse: [String: Any]) {
         minuteur?.invalidate()
         minuteur = nil

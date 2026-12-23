@@ -110,6 +110,8 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
             Navigation.agendaEnAttente = agenda
             return
         }
+        // un autre site resté ouvert par-dessus l'appli (Safari intégré) cacherait la page demandée
+        if presentedViewController is SFSafariViewController { dismiss(animated: false) }
         suivreAgenda(web.load(URLRequest(url: url)), agenda)
     }
 

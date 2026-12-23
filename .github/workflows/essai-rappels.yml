@@ -1,0 +1,75 @@
+# Les boutons d'un rappel (« Itinéraire », « Agenda »), essayés sur de vraies notifications dans un iPhone simulé
+# (outils/essai-rappels/lancer.sh). Captures et journaux sur la branche « captures », comme « Appli iPhone (simulateur) ».
+# Rien de signé, rien d'envoyé à Apple.
+name: Essai des rappels (simulateur)
+
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: "Mac de GitHub"
+        type: choice
+        options: [macos-latest, macos-15-intel, macos-15]
+        default: macos-latest
+  push:
+    branches: [essai-rappels]
+
+permissions:
+  contents: write # la branche « captures », rien d'autre
+
+concurrency:
+  group: essai-rappels
+  cancel-in-progress: true
+
+jobs:
+  rappels:
+    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    timeout-minutes: 50
+    env:
+      XCODEGEN_VERSION: '2.49.1'
+      XCODEGEN_SHA256: '85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, épinglé par commit
+
+      - name: Xcode 26 ou plus, projet
+        run: |
+          choix=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E '/Xcode_[0-9.]+\.app$' \
+            | sed -E 's#.*/Xcode_([0-9.]+)\.app#\1 &#' | sort -V | tail -1 | cut -d' ' -f2)
+          [ -n "$choix" ] && sudo xcode-select -s "$choix"
+          xcodebuild -version | tee "$RUNNER_TEMP/xcode.log"
+          curl -sSfL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate --spec essai-rappels.yml 2>&1 | tee "$RUNNER_TEMP/xcodegen.log"
+
+      - name: Fabrication de l'appli et de l'essai
+        run: |
+          xcodebuild build-for-testing -project CaluireEtSortir.xcodeproj -scheme EssaiRappels -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$RUNNER_TEMP/fabrication.log" 2>&1 || true
+          grep -E 'error:|warning:|TEST BUILD (SUCCEEDED|FAILED)' "$RUNNER_TEMP/fabrication.log" | sort -u | head -80 || true
+          grep -q 'TEST BUILD SUCCEEDED' "$RUNNER_TEMP/fabrication.log" || { tail -60 "$RUNNER_TEMP/fabrication.log"; exit 1; }
+
+      - name: Essai
+        run: |
+          set -o pipefail
+          # l'heure de Paris pour l'iPhone de test, qui prend celle du Mac
+          sudo systemsetup -settimezone Europe/Paris >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime || true
+          outils/essai-rappels/lancer.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/rappels.log"
+
+      - name: Captures et journaux sur la branche « captures »
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$RUNNER_TEMP/captures"
+          mkdir -p "$d"
+          cp "$RUNNER_TEMP"/*.log "$d/" 2>/dev/null || true
+          printf 'Essai des rappels, exécution %s du %s, commit %s\n' "$GITHUB_RUN_NUMBER" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SHA" > "$d/LISEZ-MOI.txt"
+          cd "$d"
+          git init -q
+          git checkout -q -b captures
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Captures de l'essai des rappels, exécution $GITHUB_RUN_NUMBER"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" captures

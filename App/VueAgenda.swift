@@ -384,6 +384,9 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
             DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
                 Notifications.partage.essaiBouton(String(consigne.dropFirst(15)))
             }
+        } else if consigne == "ailleurs" {
+            // un autre site ouvert dans l'appli, comme « Voir la fiche d'origine » (outils/essai-rappels)
+            if let url = URL(string: "https://www.example.com/") { ouvrirAilleurs(url) }
         } else if consigne == "widget" {
             #if DEBUG
             Task { await ApercuWidget.ecrire() }

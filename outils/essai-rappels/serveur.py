@@ -210,8 +210,9 @@ class Site(http.server.BaseHTTPRequestHandler):
                 return
             for avant, apres in (('<span class="demo">Bêta</span>', ''), (' (bêta)</title>', '</title>'),
                                  ('Version bêta non officielle', 'Application non officielle'),
-                                 # le titre d'une affiche avec image, que Safari coupait (corrigé avec la fin de la bêta)
-                                 ('overflow: hidden; font-size: calc(var(--u) * 1.5); }', 'overflow: hidden; text-wrap: wrap; font-size: calc(var(--u) * 1.5); }')):
+                                 # le titre d'une affiche avec image, que Safari coupait à deux lignes (corrigé avec la fin de la bêta)
+                                 ('-webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(var(--u) * 1.5); }',
+                                  '-webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(var(--u) * 1.5); }')):
                 if avant.encode() not in corps:
                     self.log_message('mention absente de la page : %s', avant)
                 corps = corps.replace(avant.encode(), apres.encode())

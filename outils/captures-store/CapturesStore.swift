@@ -89,14 +89,17 @@ final class CapturesStore: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 2)
-        accueil.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).press(forDuration: 2.5)
-        Thread.sleep(forTimeInterval: 2)
-        etape("widget-1")
-        guard let modifier = premier(accueil.buttons, ["Modifier", "Edit"]) else { XCTFail("widget : pas de bouton « Modifier »"); return }
-        modifier.tap()
-        Thread.sleep(forTimeInterval: 2)
-        etape("widget-2")
-        guard let ajouter = premier(accueil.descendants(matching: .any), ["Ajouter un widget", "Ajouter le widget", "Add Widget"]) else {
+        // sur un Mac chargé, iOS sort du mode « Modifier » avant qu'on touche le bouton : on recommence
+        var choix: XCUIElement?
+        for _ in 0..<3 where choix == nil {
+            accueil.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.62)).press(forDuration: 2.5)
+            guard let modifier = premier(accueil.buttons, ["Modifier", "Edit"], attente: 6) else { continue }
+            modifier.tap()
+            Thread.sleep(forTimeInterval: 1.5)
+            choix = premier(accueil.descendants(matching: .any), ["Ajouter un widget", "Ajouter le widget", "Add Widget"], attente: 6)
+        }
+        guard let ajouter = choix else {
+            etape("widget-1")
             XCTFail("widget : pas de choix « Ajouter un widget »")
             return
         }
@@ -133,42 +136,53 @@ final class CapturesStore: XCTestCase {
         }
         poser.tap()
         Thread.sleep(forTimeInterval: 4)
+        // les widgets d'Apple (Plans, Calendrier) laissent la place : les icônes remontent sous celui de l'appli
+        for _ in 0..<3 {
+            guard let autre = accueil.icons.allElementsBoundByIndex.first(where: { ($0.value as? String)?.hasPrefix("Widget") == true && !$0.label.contains("Caluire") }),
+                  autre.buttons["DeleteButton"].firstMatch.exists else { break }
+            autre.buttons["DeleteButton"].firstMatch.tap()
+            Thread.sleep(forTimeInterval: 1.5)
+            etape("widget-retrait")
+            guard let oui = premier(accueil.buttons, ["Supprimer", "Retirer", "Delete", "Remove"], attente: 6) else { break }
+            oui.tap()
+            Thread.sleep(forTimeInterval: 2.5)
+        }
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 15)
         auMac("capture 6-widget")
         etape("widget-7")
     }
 
-    /// Le rappel de la veille sur l'écran verrouillé, à l'heure où il part, puis ses boutons. L'écran verrouillé
-    /// s'assombrit tout seul (écran toujours allumé) : un toucher, puis le bouton latéral, le rallument ; une prise à chaque fois.
+    /// Le rappel de la veille sur l'écran verrouillé, à l'heure où il part, puis ses boutons. Une fois verrouillé, l'écran
+    /// s'assombrit (écran toujours allumé) et le rappel ne le rallume pas dans le simulateur : le bouton latéral s'en charge.
     @MainActor
     private func rappel(_ choix: Choix) {
         let lateral = NSSelectorFromString("pressLockButton")
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertTrue(auMac("horloge \(choix.soir)"), "l'horloge du Mac n'a pas bougé")
-        Thread.sleep(forTimeInterval: 3)
         XCUIDevice.shared.perform(lateral)
         Thread.sleep(forTimeInterval: 4)
+        // l'horloge en dernier : l'écran doit encore dire 18:00 quand la photo se prend
+        XCTAssertTrue(auMac("horloge \(choix.soir)"), "l'horloge du Mac n'a pas bougé")
         XCTAssertTrue(auMac("rappel veille"), "le rappel n'est pas parti")
-        auMac("capture 2-rappel-a")
-        Thread.sleep(forTimeInterval: 1.5)
-        auMac("capture 2-rappel-b")
-        accueil.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)).tap()
-        Thread.sleep(forTimeInterval: 1.5)
-        auMac("capture 2-rappel-c")
         XCUIDevice.shared.perform(lateral)
         Thread.sleep(forTimeInterval: 1.5)
-        auMac("capture 2-rappel-d")
-        XCUIDevice.shared.perform(lateral)
-        Thread.sleep(forTimeInterval: 1.5)
-        auMac("capture 2-rappel-e")
-        etape("rappel")
+        auMac("capture 2-rappel")
         let bandeau = accueil.descendants(matching: .any).matching(identifier: "NotificationShortLookView").firstMatch
-        guard bandeau.waitForExistence(timeout: 10) else { XCTFail("rappel : pas de notification à l'écran"); return }
-        bandeau.press(forDuration: 1.5)
-        Thread.sleep(forTimeInterval: 2.5)
-        auMac("capture 2-rappel-boutons")
+        if bandeau.waitForExistence(timeout: 10) {
+            bandeau.press(forDuration: 1.5)
+            Thread.sleep(forTimeInterval: 2)
+            auMac("capture 2-rappel-boutons")
+        } else {
+            XCTFail("rappel : pas de notification à l'écran")
+        }
+        // au cas où le premier appui l'aurait éteint : la même chose, un appui plus tard
+        XCUIDevice.shared.perform(lateral)
+        Thread.sleep(forTimeInterval: 2)
+        XCUIDevice.shared.perform(lateral)
+        Thread.sleep(forTimeInterval: 1.5)
+        auMac("capture 2-rappel-bis")
+        etape("rappel")
     }
 
     @MainActor

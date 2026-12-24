@@ -30,7 +30,7 @@ permissions:
   contents: write # la branche « captures-store », rien d'autre
 
 concurrency:
-  group: captures-store
+  group: captures-store-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:

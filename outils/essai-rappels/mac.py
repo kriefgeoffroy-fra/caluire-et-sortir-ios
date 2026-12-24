@@ -11,7 +11,8 @@ un fichier .fait :
     l'outil d'essai d'Apple pour lancer une appli ;
   - capture NOM ;
   - moteur : ferme le moteur des pages, comme iOS le fait quand la mémoire manque ;
-  - etat DATE : une barre d'état propre, à cette heure et ce jour (AAAA-MM-JJThh:mm:ss.000+01:00) ;
+  - etat DATE : une barre d'état propre, à cette heure (AAAA-MM-JJThh:mm:ss.000+01:00) ; « - » : à l'heure du Mac, seule façon
+    d'avoir le bon jour sur l'écran verrouillé, qui affiche « Sam. 1 janv. » dès qu'on lui impose l'heure ;
   - horloge MMJJhhmmAAAA DATE : la même, et ce jour et cette heure à l'horloge du Mac, que l'iPhone simulé suit (captures
     de l'App Store seulement ; outils/captures-store/lancer.sh rend la vraie heure à la fin).
 RDV=identifiant dans l'environnement : ce rendez-vous-là plutôt que le prochain de l'agenda.
@@ -115,12 +116,15 @@ def faire(ordre):
         return subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', str(sortie / (reste + '.png'))],
                               capture_output=True).returncode == 0
     if mot == 'etat':
-        # une date entière (2027-01-09T18:00:00.000+01:00) règle aussi le jour de l'écran verrouillé ; avec l'heure seule, il
-        # affiche « Sam. 1 janv. ». simctl refuse parfois : on dit pourquoi et on recommence.
+        options = ['--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--cellularMode', 'active', '--cellularBars', '4',
+                   '--operatorName', '', '--batteryState', 'charged', '--batteryLevel', '100']
+        if reste == '-':
+            subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'clear'], capture_output=True)
+        else:
+            options = ['--time', reste] + options
+        # simctl refuse parfois : on dit pourquoi et on recommence
         for _ in range(3):
-            r = subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'override', '--time', reste, '--dataNetwork', 'wifi',
-                                '--wifiMode', 'active', '--wifiBars', '3', '--cellularMode', 'active', '--cellularBars', '4',
-                                '--batteryState', 'charged', '--batteryLevel', '100'], capture_output=True, text=True)
+            r = subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'override', *options], capture_output=True, text=True)
             if r.returncode == 0:
                 return True
             print('barre d\'état :', r.returncode, (r.stderr or r.stdout).strip()[:300], flush=True)

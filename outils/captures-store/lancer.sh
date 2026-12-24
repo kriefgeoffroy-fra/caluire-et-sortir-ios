@@ -43,10 +43,10 @@ if [ "$pret" = 0 ]; then echo "::error::Le site servi par ce Mac ne répond pas.
 python3 - "$JOUR" "$FICHE" "$CLOCHES" > "$ORDRES/reglages.json" <<'FIN'
 import datetime, json, sys, zoneinfo
 jour = datetime.date.fromisoformat(sys.argv[1])
-def moment(h, m):
-    d = datetime.datetime(jour.year, jour.month, jour.day, h, m, tzinfo=zoneinfo.ZoneInfo('Europe/Paris'))
-    return d.strftime('%m%d%H%M%Y ') + d.isoformat(timespec='milliseconds')
-print(json.dumps({'matin': moment(9, 41), 'soir': moment(18, 0), 'fiche': sys.argv[2], 'cloches': sys.argv[3]}))
+matin = datetime.datetime(jour.year, jour.month, jour.day, 9, 41, tzinfo=zoneinfo.ZoneInfo('Europe/Paris'))
+# le soir, la barre d'état suit le Mac (« - ») : l'écran verrouillé montre alors le bon jour
+print(json.dumps({'matin': matin.strftime('%m%d%H%M%Y ') + matin.isoformat(timespec='milliseconds'), 'soir': jour.strftime('%m%d1800%Y -'),
+                  'fiche': sys.argv[2], 'cloches': sys.argv[3]}))
 FIN
 
 # ----- l'iPhone : le plus grand « Pro Max » du dernier iOS installé, en français

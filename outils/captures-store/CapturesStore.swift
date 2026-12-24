@@ -8,7 +8,7 @@ import XCTest
 /// Lancé par outils/captures-store/lancer.sh.
 final class CapturesStore: XCTestCase {
     private static let ordres = URL(fileURLWithPath: "/tmp/essai-rappels")
-    private static let reglages = Self.ordres.appendingPathComponent("reglages.json")
+    private static let reglages = ordres.appendingPathComponent("reglages.json")
 
     @MainActor private lazy var accueil = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     @MainActor private lazy var appli = XCUIApplication(bundleIdentifier: "fr.caluireetsortir.app")

@@ -1,0 +1,110 @@
+Simulateur :     iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Shutdown) 
+Monitoring boot status for iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126).
+Device already booted, nothing to do.
+
+fr.caluireetsortir.app: 5976
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/1-accueil.png
+fr.caluireetsortir.app: 8481
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/2-agenda.png
+fr.caluireetsortir.app: 8946
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/3-resultats.png
+fr.caluireetsortir.app: 9059
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/4-lieux.png
+fr.caluireetsortir.app: 10225
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/5-rappels.png
+evenements.json [Mozilla/5.0 (iPhone;] : 200
+evenements.json [curl/8] : 200
+api.php?quoi=cle [Mozilla/5.0 (iPhone;] : 000
+échec (code 92)
+api.php?quoi=cle [curl/8] : 000
+échec (code 92)
+flux.php?id=ville-15950 [Mozilla/5.0 (iPhone;] : 000
+échec (code 92)
+flux.php?id=ville-15950 [curl/8] : 000
+échec (code 92)
+fr.caluireetsortir.app: 10545
+fr.caluireetsortir.app: 11478
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/6-ajout-agenda.png
+fr.caluireetsortir.app: 13297
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/bouton-agenda.png
+fr.caluireetsortir.app: 14133
+fr.caluireetsortir.app: 15045
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/bouton-itineraire.png
+fr.caluireetsortir.app: 16052
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/7-partage.png
+fr.caluireetsortir.app: 17157
+fr.caluireetsortir.app: 17753
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/8-widget.png
+fr.caluireetsortir.app: 18518
+fr.caluireetsortir.app: 19406
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/9-texte-extra-extra-extra-large.png
+Taille du texte « extra-extra-extra-large » : la racine de la page mesure 21.120001 px
+fr.caluireetsortir.app: 20624
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/10-texte-accessibility-extra-extra-extra-large.png
+Taille du texte « accessibility-extra-extra-extra-large » : la racine de la page mesure 32 px
+fr.caluireetsortir.app: 21631
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: D6557791-116B-41C4-9A69-3D94F5F20A34 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/11-accueil-sombre.png
+getpwuid_r did not find a match for uid 501
+--- journal de l'appli ---
+Timestamp               Ty Process[PID:TID]
+2026-12-24 12:25:32.024 Df CaluireEtSortir[5976:5cca] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":false,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:26:15.087 Df CaluireEtSortir[8481:7645] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:26:39.627 Df CaluireEtSortir[8946:7c11] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:27:01.848 Df CaluireEtSortir[9059:7f55] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:30:01.344 Df CaluireEtSortir[10225:92a6] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:30:28.382 Df CaluireEtSortir[10545:9799] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:30:33.184 E  CaluireEtSortir[10545:9799] [fr.caluireetsortir.app:appli] agenda : téléchargement impossible Error Domain=NSURLErrorDomain Code=-1005 "La connexion réseau a été perdue." UserInfo={NSUnderlyingError=0x10739d140 {Error Domain=NSPOSIXErrorDomain Code=54 "Connection reset by peer" UserInfo={NSDescription=Connection reset by peer}}, networkTaskDescription=Task <87213E88-4DB7-4DA4-8B03-D253E609B518>.<5>, NSErrorFailingURLKey=https://caluire-et-sortir.fr/flux.php?id=ville-15950, networkTaskMetricsPrivacyStance=NotEligible, NSLocalizedDescription=La connexion réseau a été perdue.}
+2026-12-24 12:30:35.062 Df CaluireEtSortir[10545:9799] [fr.caluireetsortir.app:appli] réseau : {"json":"200 application/json","interets":"TypeError: Load failed","cle":"TypeError: Load failed","flux":"TypeError: Load failed","flux-simple":"TypeError: Load failed"}
+2026-12-24 12:31:26.014 Df CaluireEtSortir[11478:a299] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:31:30.213 Df CaluireEtSortir[11478:a299] [fr.caluireetsortir.app:appli] agenda local : Rendez-vous d’essai de l’appli iPhone, avec un titre assez long pour être replié | 2026-12-20 17:30:00 +0000 -> 2026-12-20 19:00:00 +0000 | journée false | Lieu d’essai, Caluire-et-Cuire | Fiche d’essai : accents, virgules, points-virgules ; et une ligne assez longue pour que le serveur la replie en plusieurs morceaux.
+
+Plus d’informations : https://caluire-et-sortir.fr/
+Source : essai, relevé le 15/12/2026 à 10h00 | https://caluire-et-sortir.fr/
+2026-12-24 12:31:30.547 Df CaluireEtSortir[11478:a299] [fr.caluireetsortir.app:appli] agenda local : fiche d'ajout ouverte
+2026-12-24 12:32:25.822 Df CaluireEtSortir[13297:b420] [fr.caluireetsortir.app:appli] notification : bouton Agenda
+2026-12-24 12:32:28.297 Df CaluireEtSortir[13297:b420] [fr.caluireetsortir.app:appli] notification : agenda demandé
+2026-12-24 12:32:28.302 Df CaluireEtSortir[13297:b420] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:32:28.911 E  CaluireEtSortir[13297:b420] [fr.caluireetsortir.app:appli] agenda : téléchargement impossible Error Domain=NSURLErrorDomain Code=-1005 "La connexion réseau a été perdue." UserInfo={NSUnderlyingError=0x101bec630 {Error Domain=NSPOSIXErrorDomain Code=54 "Connection reset by peer" UserInfo={NSDescription=Connection reset by peer}}, networkTaskDescription=Task <426F7468-93EE-4443-933E-9FF999E6F3E4>.<4>, NSErrorFailingURLKey=https://caluire-et-sortir.fr/flux.php?id=ville-15950, networkTaskMetricsPrivacyStance=NotEligible, NSLocalizedDescription=La connexion réseau a été perdue.}
+2026-12-24 12:32:57.524 Df CaluireEtSortir[14133:bd66] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:33:01.719 Df CaluireEtSortir[14133:bd66] [fr.caluireetsortir.app:appli] notification : bouton Agenda
+2026-12-24 12:33:02.086 Df CaluireEtSortir[14133:bd66] [fr.caluireetsortir.app:appli] notification : agenda demandé
+2026-12-24 12:33:02.087 Df CaluireEtSortir[14133:bd66] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:33:02.849 E  CaluireEtSortir[14133:bd66] [fr.caluireetsortir.app:appli] agenda : téléchargement impossible Error Domain=NSURLErrorDomain Code=-1005 "La connexion réseau a été perdue." UserInfo={NSUnderlyingError=0x101855a70 {Error Domain=NSPOSIXErrorDomain Code=54 "Connection reset by peer" UserInfo={NSDescription=Connection reset by peer}}, networkTaskDescription=Task <C37C6117-9E7A-4A92-8D3E-9B1D34639A59>.<6>, NSErrorFailingURLKey=https://caluire-et-sortir.fr/flux.php?id=ville-15950, networkTaskMetricsPrivacyStance=NotEligible, NSLocalizedDescription=La connexion réseau a été perdue.}
+2026-12-24 12:33:27.278 Df CaluireEtSortir[15045:c70f] [fr.caluireetsortir.app:appli] notification : bouton Itinéraire
+2026-12-24 12:33:28.534 Df CaluireEtSortir[15045:c70f] [fr.caluireetsortir.app:appli] carte : ouverte
+2026-12-24 12:33:29.767 Df CaluireEtSortir[15045:c70f] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:34:07.577 Df CaluireEtSortir[16052:d1ef] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:34:12.347 Df CaluireEtSortir[16052:d1ef] [fr.caluireetsortir.app:appli] essai du partage : feuille demandée
+2026-12-24 12:34:55.686 Df CaluireEtSortir[17157:ddfc] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:34:58.307 Df CaluireEtSortir[17157:ddfc] [fr.caluireetsortir.app:appli] widget : aperçus écrits (6), données lues, rappels d’essai
+2026-12-24 12:35:27.791 Df CaluireEtSortir[17753:e4eb] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:35:48.345 Df CaluireEtSortir[18518:edd7] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}
+2026-12-24 12:36:22.364 Df CaluireEtSortir[19406:f6d3] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"21.120001px"}
+2026-12-24 12:36:46.432 Df CaluireEtSortir[20624:102d9] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"32px"}
+2026-12-24 12:37:08.952 Df CaluireEtSortir[21631:10d54] [fr.caluireetsortir.app:appli] page : {"titre":"Caluire-et-Sortir (bêta)","sw":true,"controle":true,"push":true,"pont":true,"partage":"function","permission":"default","installee":true,"texte":"16px"}

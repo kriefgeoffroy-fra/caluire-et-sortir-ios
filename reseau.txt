@@ -1,0 +1,10 @@
+evenements.json [Mozilla/5.0 (iPhone;] : 200
+evenements.json [curl/8] : 200
+api.php?quoi=cle [Mozilla/5.0 (iPhone;] : 000
+échec (code 92)
+api.php?quoi=cle [curl/8] : 000
+échec (code 92)
+flux.php?id=ville-15950 [Mozilla/5.0 (iPhone;] : 000
+échec (code 92)
+flux.php?id=ville-15950 [curl/8] : 000
+échec (code 92)

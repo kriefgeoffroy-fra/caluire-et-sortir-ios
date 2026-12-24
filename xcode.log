@@ -1,0 +1,27 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+/Applications/Xcode_27.0.0.app -> Xcode_27.app
+/Applications/Xcode_27.0.app -> Xcode_27.app
+/Applications/Xcode_27.1.0.app -> Xcode_27.1.app
+/Applications/Xcode_27.1.app
+/Applications/Xcode_27.2.0.app -> Xcode_27.2.app
+/Applications/Xcode_27.2.app
+/Applications/Xcode_27.3_Release_Candidate.app
+/Applications/Xcode_27.3.0.app -> Xcode_27.3_Release_Candidate.app
+/Applications/Xcode_27.3.app -> Xcode_27.3_Release_Candidate.app
+/Applications/Xcode_27.app
+/Applications/Xcode.app -> Xcode_27.1.app
+Xcode 27.2
+Build version 27B52
+== Runtimes ==
+iOS 27.0 (27.0 - 24A434) - com.apple.CoreSimulator.SimRuntime.iOS-27-0
+iOS 27.1 (27.1 - 24A94425) - com.apple.CoreSimulator.SimRuntime.iOS-27-1
+iOS 27.2 (27.2 - 24B8117) - com.apple.CoreSimulator.SimRuntime.iOS-27-2
+iOS 27.2 (27.2 - 24B91016s) - com.apple.CoreSimulator.SimRuntime.iOS-27-2-iPhone19-4
+tvOS 27.0 (27.0 - 24J360) - com.apple.CoreSimulator.SimRuntime.tvOS-27-0
+tvOS 27.2 (27.2 - 24K150) - com.apple.CoreSimulator.SimRuntime.tvOS-27-2
+watchOS 27.0 (27.0 - 24R362) - com.apple.CoreSimulator.SimRuntime.watchOS-27-0
+watchOS 27.2 (27.2 - 24S118) - com.apple.CoreSimulator.SimRuntime.watchOS-27-2
+visionOS 27.0 (27.0 - 24M362) - com.apple.CoreSimulator.SimRuntime.xrOS-27-0
+visionOS 27.2 (27.2 - 24N120) - com.apple.CoreSimulator.SimRuntime.xrOS-27-2

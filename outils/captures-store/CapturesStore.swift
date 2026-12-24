@@ -14,11 +14,12 @@ final class CapturesStore: XCTestCase {
     @MainActor private lazy var appli = XCUIApplication(bundleIdentifier: "fr.caluireetsortir.app")
 
     /// Ce que lancer.sh a choisi : le matin et le soir du jour montré (horloge du Mac, puis barre d'état), le rendez-vous
-    /// de la fiche, les cloches posées.
+    /// de la fiche, les spectacles montrés avec leur photo, les cloches posées.
     private struct Choix: Decodable {
         let matin: String
         let soir: String
         let fiche: String
+        let concert: String
         let cloches: String
     }
 
@@ -215,8 +216,11 @@ final class CapturesStore: XCTestCase {
             Thread.sleep(forTimeInterval: 3)
         }
         ecran("3-fiche", "/?e=" + choix.fiche, cloches: choix.cloches)
-        ecran("3-fiche-voeux", "/?e=ville-11676", cloches: choix.cloches)
-        ecran("3-fiche-concert", "/?e=radiant-laurent-voulzy-2-20270113", cloches: choix.cloches)
+        // un ou plusieurs spectacles : 3-fiche-concert, 3-fiche-concert-2...
+        for (rang, spectacle) in choix.concert.split(separator: ",").enumerated() {
+            ecran(rang == 0 ? "3-fiche-concert" : "3-fiche-concert-\(rang + 1)", "/?e=" + spectacle,
+                  cloches: choix.cloches + "," + spectacle)
+        }
         ecran("4-agenda", "/?onglet=agenda", themes: "sport,culture", cloches: choix.cloches)
         ecran("5-lieux", "/?onglet=lieux", cloches: choix.cloches)
         ecran("9-resultats", "/?onglet=resultats", cloches: choix.cloches)

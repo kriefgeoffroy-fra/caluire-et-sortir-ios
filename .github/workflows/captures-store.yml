@@ -23,6 +23,10 @@ on:
         description: "Les rappels posés (identifiants, séparés par des virgules)"
         type: string
         default: 'ville-13335,radiant-laurent-voulzy-2-20270113,ville-11711'
+      concert:
+        description: "Les spectacles montrés en fiche, de ceux dont l'appli a la photo (identifiants, séparés par des virgules)"
+        type: string
+        default: 'radiant-marc-lavoine-20270308,radiant-camille-chamoux-2-20270116'
   push:
     branches: [captures-app-store]
 
@@ -38,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: ${{ fromJSON(inputs.machine && format('["{0}"]', inputs.machine) || '["macos-latest", "xcode-27"]') }}
+        machine: ${{ fromJSON(inputs.machine && format('["{0}"]', inputs.machine) || '["macos-latest"]') }}
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     env:
@@ -72,6 +76,7 @@ jobs:
           JOUR: ${{ inputs.jour || '2027-01-09' }}
           FICHE: ${{ inputs.fiche || 'ville-13335' }}
           CLOCHES: ${{ inputs.cloches || 'ville-13335,radiant-laurent-voulzy-2-20270113,ville-11711' }}
+          CONCERT: ${{ inputs.concert || 'radiant-marc-lavoine-20270308,radiant-camille-chamoux-2-20270116' }}
         run: |
           set -o pipefail
           # l'heure de Paris pour l'iPhone, qui prend celle du Mac

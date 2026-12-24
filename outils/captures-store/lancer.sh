@@ -6,7 +6,8 @@
 #   - un essai d'Apple pilote l'iPhone (CapturesStore.swift) : le widget se pose et l'écran se verrouille comme avec un doigt.
 # Change /etc/hosts et l'horloge : sur une machine de GitHub, pas sur un Mac à soi.
 # Réglages (environnement) : JOUR (AAAA-MM-JJ), FICHE (le rendez-vous de la fiche et du rappel, le lendemain de JOUR),
-#   CLOCHES (identifiants des rappels posés, séparés par des virgules).
+#   CLOCHES (identifiants des rappels posés, séparés par des virgules), CONCERT (les spectacles des fiches
+#   3-fiche-concert, 3-fiche-concert-2... ; en prendre dont l'appli affiche déjà la photo : « visuel » dans evenements.json).
 # Usage : outils/captures-store/lancer.sh <dossier de fabrication> <dossier des captures>, après
 #   xcodegen generate --spec captures-store.yml et xcodebuild build-for-testing -scheme CapturesStore
 set -euo pipefail
@@ -19,7 +20,7 @@ PAQUET=fr.caluireetsortir.app
 ORDRES=/tmp/essai-rappels
 # pas dans le dossier provisoire du Mac : quand l'horloge avance de quinze jours, macOS le vide
 TRAVAIL=$(mktemp -d "${RUNNER_TEMP:-/tmp}/captures-store.XXXXXX")
-: "${JOUR:?AAAA-MM-JJ}" "${FICHE:?identifiant}" "${CLOCHES:=$FICHE}"
+: "${JOUR:?AAAA-MM-JJ}" "${FICHE:?identifiant}" "${CLOCHES:=$FICHE}" "${CONCERT:=$FICHE}"
 mkdir -p "$SORTIE"
 rm -rf "$ORDRES"
 mkdir -p "$ORDRES"
@@ -41,13 +42,13 @@ done
 if [ "$pret" = 0 ]; then echo "::error::Le site servi par ce Mac ne répond pas."; cat "$SORTIE/serveur.log"; exit 1; fi
 
 # ----- ce que l'essai doit savoir : l'horloge du Mac (MMJJhhmmAAAA, la forme de « date »), puis la barre d'état
-python3 - "$JOUR" "$FICHE" "$CLOCHES" > "$ORDRES/reglages.json" <<'FIN'
+python3 - "$JOUR" "$FICHE" "$CLOCHES" "$CONCERT" > "$ORDRES/reglages.json" <<'FIN'
 import datetime, json, sys, zoneinfo
 jour = datetime.date.fromisoformat(sys.argv[1])
 matin = datetime.datetime(jour.year, jour.month, jour.day, 9, 41, tzinfo=zoneinfo.ZoneInfo('Europe/Paris'))
 # le soir, la barre d'état suit le Mac (« - ») : l'écran verrouillé montre alors le bon jour
 print(json.dumps({'matin': matin.strftime('%m%d%H%M%Y ') + matin.isoformat(timespec='milliseconds'), 'soir': jour.strftime('%m%d1800%Y -'),
-                  'fiche': sys.argv[2], 'cloches': sys.argv[3]}))
+                  'fiche': sys.argv[2], 'cloches': sys.argv[3], 'concert': sys.argv[4]}))
 FIN
 
 # ----- l'iPhone : le plus grand « Pro Max » du dernier iOS installé, en français

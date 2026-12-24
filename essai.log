@@ -1,0 +1,248 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project CaluireEtSortir.xcodeproj -scheme CapturesStore -destination id=8032D466-0CD8-413E-84DF-4E303703E126 -derivedDataPath /Users/runner/work/_temp/build -resultBundlePath /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.3iAYi14b73/resultat.xcresult
+
+Writing result bundle at path:
+	/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.3iAYi14b73/resultat.xcresult
+
+2026-12-24 11:10:02.675029+0100 CapturesStore-Runner[9995:38019] [Default] Running tests...
+objc[9995]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.R0Fbgl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107f08310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.R0Fbgl/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x107f5c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-24 11:10:21.141.
+Test Suite 'CapturesStore.xctest' started at 2026-12-24 11:10:21.143.
+Test Suite 'CapturesStore' started at 2026-12-24 11:10:21.144.
+Test Case '-[CapturesStore.CapturesStore testLesCaptures]' started.
+    t =     0.01s Start Test at 2026-12-24 11:10:21.151
+    t =     1.10s Set Up
+    t =    10.01s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    10.34s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    10.87s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    10.91s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    11.45s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    11.47s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    12.01s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    12.05s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    12.59s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    12.62s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    13.15s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    13.23s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    13.78s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    13.81s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Allow"'
+    t =    15.21s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Autoriser"'
+    t =    15.53s Checking existence of `Button (Element at index 0)`
+    t =    15.74s Find the Button (Element at index 0)
+    t =    16.31s Tap "Autoriser" Button
+    t =    16.31s     Wait for com.apple.springboard to idle
+    t =    16.34s     Find the "Autoriser" Button
+    t =    16.41s     Check for interrupting elements affecting "Autoriser" Button
+    t =    16.57s     Synthesize event
+    t =    17.18s     Wait for com.apple.springboard to idle
+    t = 1377143.11s Press Target Application 'fr.caluireetsortir.app'[0.50, 0.78] for 0.1 seconds, then drag to Target Application 'fr.caluireetsortir.app'[0.50, 0.60] with velocity of 250.00 pixels per second, and then hold for 0.4 seconds 
+    t = 1377143.16s     Wait for fr.caluireetsortir.app to idle
+    t = 1377144.18s     Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377144.64s     Check for interrupting elements affecting "Caluire-et-Sortir" Application
+    t = 1377144.98s     Synthesize event
+    t = 1377145.02s         Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377145.25s         Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377145.49s         Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377145.70s         Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377145.93s         Find the Target Application 'fr.caluireetsortir.app'
+    t = 1377147.60s     Wait for fr.caluireetsortir.app to idle
+    t = 1377401.49s Pressing Home button
+    t = 1377404.02s Pressing Home button
+    t = 1377406.53s Press Application 'com.apple.springboard'[0.50, 0.62] for 2.5 seconds
+    t = 1377406.53s     Wait for com.apple.springboard to idle
+    t = 1377407.23s     Find the Application 'com.apple.springboard'
+    t = 1377407.57s     Check for interrupting elements affecting " " Application
+    t = 1377407.73s     Synthesize event
+    t = 1377407.73s         Find the Application 'com.apple.springboard'
+    t = 1377407.79s         Find the Application 'com.apple.springboard'
+    t = 1377407.88s         Find the Application 'com.apple.springboard'
+    t = 1377410.70s     Wait for com.apple.springboard to idle
+    t = 1377410.70s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Modifier"'
+    t = 1377410.79s Checking existence of `Button (Element at index 0)`
+    t = 1377410.83s Find the Button (Element at index 0)
+    t = 1377410.96s Tap "Modifier" Button
+    t = 1377410.96s     Wait for com.apple.springboard to idle
+    t = 1377410.97s     Find the "Modifier" Button
+    t = 1377411.02s     Check for interrupting elements affecting "Modifier" Button
+    t = 1377411.07s     Synthesize event
+    t = 1377413.35s     Wait for com.apple.springboard to idle
+    t = 1377415.53s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Ajouter un widget"'
+    t = 1377416.00s Checking existence of `Any (Element at index 0)`
+    t = 1377416.20s Find the Any (Element at index 0)
+    t = 1377416.38s Tap "Ajouter un widget" Button
+    t = 1377416.38s     Wait for com.apple.springboard to idle
+    t = 1377416.39s     Find the "Ajouter un widget" Button
+    t = 1377416.55s     Check for interrupting elements affecting "Ajouter un widget" Button
+    t = 1377416.68s     Synthesize event
+    t = 1377417.86s     Wait for com.apple.springboard to idle
+    t = 1377424.92s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377427.01s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377456.65s Waiting 15.0s for SearchField (First Match) to exist
+    t = 1377457.66s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t = 1377457.66s         Checking existence of `SearchField (First Match)`
+    t = 1377457.73s Tap SearchField (First Match)
+    t = 1377457.73s     Wait for com.apple.springboard to idle
+    t = 1377457.73s     Find the SearchField (First Match)
+    t = 1377457.83s     Check for interrupting elements affecting "Rechercher des widgets" SearchField
+    t = 1377457.95s     Synthesize event
+    t = 1377459.03s     Wait for com.apple.springboard to idle
+    t = 1377460.40s Type 'Caluire' into "Rechercher des widgets" SearchField
+    t = 1377460.40s     Wait for com.apple.springboard to idle
+    t = 1377460.41s     Find the "Rechercher des widgets" SearchField
+    t = 1377460.60s     Check for interrupting elements affecting "Rechercher des widgets" SearchField
+    t = 1377460.75s     Synthesize event
+    t = 1377461.27s     Wait for com.apple.springboard to idle
+    t = 1377465.30s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377467.17s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377469.43s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Caluire-et-Sortir"'
+    t = 1377469.61s Checking existence of `Any (Element at index 0)`
+    t = 1377469.73s Find the Any (Element at index 0)
+    t = 1377469.86s Checking existence of `Any (Element at index 1)`
+    t = 1377469.96s Find the Any (Element at index 1)
+    t = 1377470.13s Find the "Caluire-et-Sortir" Cell
+    t = 1377470.28s Tap "Caluire-et-Sortir" Cell
+    t = 1377470.28s     Wait for com.apple.springboard to idle
+    t = 1377470.28s     Find the "Caluire-et-Sortir" Cell
+    t = 1377470.42s     Check for interrupting elements affecting "Caluire-et-Sortir" Cell
+    t = 1377470.56s     Synthesize event
+    t = 1377471.50s     Wait for com.apple.springboard to idle
+    t = 1377476.72s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377478.29s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377480.20s Swipe left Application 'com.apple.springboard'
+    t = 1377480.20s     Wait for com.apple.springboard to idle
+    t = 1377480.21s     Find the Application 'com.apple.springboard'
+    t = 1377480.33s     Check for interrupting elements affecting " " Application
+    t = 1377480.47s     Synthesize event
+    t = 1377480.92s     Wait for com.apple.springboard to idle
+    t = 1377482.98s Swipe left Application 'com.apple.springboard'
+    t = 1377482.98s     Wait for com.apple.springboard to idle
+    t = 1377482.99s     Find the Application 'com.apple.springboard'
+    t = 1377483.13s     Check for interrupting elements affecting " " Application
+    t = 1377483.27s     Synthesize event
+    t = 1377483.72s     Wait for com.apple.springboard to idle
+    t = 1377486.74s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377488.51s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377490.33s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Ajouter le widget"'
+    t = 1377490.53s Checking existence of `Button (Element at index 0)`
+    t = 1377490.67s Find the Button (Element at index 0)
+    t = 1377490.81s Tap " Ajouter le widget" Button
+    t = 1377490.81s     Wait for com.apple.springboard to idle
+    t = 1377490.82s     Find the " Ajouter le widget" Button
+    t = 1377490.96s     Check for interrupting elements affecting " Ajouter le widget" Button
+    t = 1377491.11s     Synthesize event
+    t = 1377492.93s     Wait for com.apple.springboard to idle
+    t = 1377498.02s Get all elements bound by index for: Descendants matching type Icon
+    t = 1377498.13s Find the Icon (Element at index 0)
+    t = 1377498.19s Find the Icon (Element at index 1)
+    t = 1377498.24s Find the Icon (Element at index 2)
+    t = 1377498.29s Find the Icon (Element at index 3)
+    t = 1377498.36s Find the "Caluire-et-Sortir" Icon
+    t = 1377498.42s Find the Icon (Element at index 4)
+    t = 1377498.48s Find the "Plans" Icon
+    t = 1377498.54s Checking existence of `"DeleteButton" Button`
+    t = 1377498.59s Tap "DeleteButton" Button
+    t = 1377498.59s     Wait for com.apple.springboard to idle
+    t = 1377498.60s     Find the "DeleteButton" Button
+    t = 1377498.64s     Check for interrupting elements affecting "DeleteButton" Button
+    t = 1377498.72s     Synthesize event
+    t = 1377499.29s     Wait for com.apple.springboard to idle
+    t = 1377501.21s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377501.64s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377514.52s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Supprimer"'
+    t = 1377514.59s Checking existence of `Button (Element at index 0)`
+    t = 1377514.63s Find the Button (Element at index 0)
+    t = 1377514.69s Tap "Supprimer" Button
+    t = 1377514.69s     Wait for com.apple.springboard to idle
+    t = 1377514.69s     Find the "Supprimer" Button
+    t = 1377514.73s     Check for interrupting elements affecting "Supprimer" Button
+    t = 1377514.79s     Synthesize event
+    t = 1377515.14s     Wait for com.apple.springboard to idle
+    t = 1377518.52s Get all elements bound by index for: Descendants matching type Icon
+    t = 1377518.58s Find the Icon (Element at index 0)
+    t = 1377518.62s Find the Icon (Element at index 1)
+    t = 1377518.67s Find the Icon (Element at index 2)
+    t = 1377518.72s Find the Icon (Element at index 3)
+    t = 1377518.77s Find the "Caluire-et-Sortir" Icon
+    t = 1377518.84s Find the Icon (Element at index 4)
+    t = 1377518.91s Find the "Calendrier" Icon
+    t = 1377518.97s Checking existence of `"DeleteButton" Button`
+    t = 1377519.02s Tap "DeleteButton" Button
+    t = 1377519.02s     Wait for com.apple.springboard to idle
+    t = 1377519.02s     Find the "DeleteButton" Button
+    t = 1377519.07s     Check for interrupting elements affecting "DeleteButton" Button
+    t = 1377519.14s     Synthesize event
+    t = 1377519.47s     Wait for com.apple.springboard to idle
+    t = 1377521.35s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377521.78s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377524.41s Get number of matches for: Elements matching predicate 'label CONTAINS[c] "Supprimer"'
+    t = 1377524.44s Checking existence of `Button (Element at index 0)`
+    t = 1377524.47s Find the Button (Element at index 0)
+    t = 1377524.52s Tap "Supprimer" Button
+    t = 1377524.52s     Wait for com.apple.springboard to idle
+    t = 1377524.52s     Find the "Supprimer" Button
+    t = 1377524.56s     Check for interrupting elements affecting "Supprimer" Button
+    t = 1377524.63s     Synthesize event
+    t = 1377524.95s     Wait for com.apple.springboard to idle
+    t = 1377528.28s Get all elements bound by index for: Descendants matching type Icon
+    t = 1377528.33s Find the Icon (Element at index 0)
+    t = 1377528.38s Find the Icon (Element at index 1)
+    t = 1377528.44s Find the Icon (Element at index 2)
+    t = 1377528.49s Find the Icon (Element at index 3)
+    t = 1377528.54s Find the "Caluire-et-Sortir" Icon
+    t = 1377528.60s Find the Icon (Element at index 4)
+    t = 1377528.66s Find the Icon (Element at index 5)
+    t = 1377528.71s Find the Icon (Element at index 6)
+    t = 1377528.77s Find the Icon (Element at index 7)
+    t = 1377528.83s Find the Icon (Element at index 8)
+    t = 1377528.88s Find the Icon (Element at index 9)
+    t = 1377528.93s Find the Icon (Element at index 10)
+    t = 1377528.98s Find the Icon (Element at index 11)
+    t = 1377529.02s Find the Icon (Element at index 12)
+    t = 1377529.08s Find the Icon (Element at index 13)
+    t = 1377529.13s Find the Icon (Element at index 14)
+    t = 1377529.18s Find the Icon (Element at index 15)
+    t = 1377529.25s Find the Icon (Element at index 16)
+    t = 1377529.32s Find the Icon (Element at index 17)
+    t = 1377529.38s Find the Icon (Element at index 18)
+    t = 1377529.44s Find the Icon (Element at index 19)
+    t = 1377529.51s Find the Icon (Element at index 20)
+    t = 1377529.56s Find the Icon (Element at index 21)
+    t = 1377529.62s Find the Icon (Element at index 22)
+    t = 1377529.69s Pressing Home button
+    t = 1377548.27s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377549.80s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1377551.60s Pressing Home button
+    t = 1377553.09s Pressing lock button
+    t = 1406981.39s Pressing lock button
+    t = 1407006.01s Waiting 10.0s for "NotificationShortLookView" Any to exist
+    t = 1407007.09s     Checking `Expect predicate `existsNoRetry == 1` for object "NotificationShortLookView" Any`
+    t = 1407007.09s         Checking existence of `"NotificationShortLookView" Any`
+    t = 1407007.63s Press "NotificationShortLookView" Any for 1.5 seconds
+    t = 1407007.63s     Wait for com.apple.springboard to idle
+    t = 1407007.63s     Find the "NotificationShortLookView" Any
+    t = 1407008.15s     Check for interrupting elements affecting "NotificationShortLookView" BannerNotification
+    t = 1407008.48s     Synthesize event
+    t = 1407010.34s     Wait for com.apple.springboard to idle
+    t = 1407017.56s Pressing lock button
+    t = 1407020.20s Pressing lock button
+    t = 1407023.54s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1407024.50s Requesting snapshot of accessibility hierarchy for app with pid 2802
+    t = 1407027.03s Tear Down
+Test Case '-[CapturesStore.CapturesStore testLesCaptures]' passed (1407028.913 seconds).
+Test Suite 'CapturesStore' passed at 2027-01-09 18:00:50.066.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1407028.913 (1407028.923) seconds
+Test Suite 'CapturesStore.xctest' passed at 2027-01-09 18:00:50.074.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1407028.913 (1407028.930) seconds
+Test Suite 'All tests' passed at 2027-01-09 18:00:50.076.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1407028.913 (1407028.935) seconds
+2027-01-09 18:00:51.506 xcodebuild[9300:35838] [MT] IDETestOperationsObserverDebug: 1407078.068 elapsed -- Testing started completed.
+2027-01-09 18:00:51.507 xcodebuild[9300:35838] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2027-01-09 18:00:51.507 xcodebuild[9300:35838] [MT] IDETestOperationsObserverDebug: 1407078.068 sec, +1407078.068 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/tmp.3iAYi14b73/resultat.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,78 @@
+curl: (7) Failed to connect to caluire-et-sortir.fr port 443 after 3 ms: Couldn't connect to server
+Simulateur :     iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Booted) 
+Première page : 131 s
+Heure rendue au Mac : 24/12/2026 11:20:49
+outils/captures-store/lancer.sh: line 98:  9184 Terminated: 15          RDV="$FICHE" python3 "$RAPPELS_ICI/mac.py" "$UDID" "$ORDRES" "$SORTIE" "$SORTIE/journal.txt" "$TRAVAIL/evenements.json" > "$SORTIE/mac.log" 2>&1
+--- demandes
+Rendez-vous de l'essai : ville-13335, CFF 1968 contre OL Lyonnes, 2027-01-10T13:00, Terre des Lièvres
+11:10:22 repere : oui (0.0 s)
+fr.caluireetsortir.app: 10849
+11:10:31 ouvrir -essai autoriser : oui (8.4 s)
+11:10:44 attendre 150 page : : oui (6.2 s)
+09:41:01 horloge 010909412027 2027-01-09T09:41:00.000+01:00 : oui (1377016.1 s)
+09:41:22 fermer : oui (17.6 s)
+09:41:22 repere : oui (0.0 s)
+fr.caluireetsortir.app: 11716
+09:41:25 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F : oui (3.2 s)
+09:41:38 attendre 150 "titre":"Caluire-et-Sortir" : oui (12.7 s)
+09:42:18 capture 1-accueil : oui (30.2 s)
+09:42:22 fermer : oui (3.6 s)
+09:42:22 repere : oui (0.0 s)
+fr.caluireetsortir.app: 12834
+09:42:23 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F : oui (1.5 s)
+09:42:34 attendre 150 "titre":"Caluire-et-Sortir" : oui (10.7 s)
+09:43:08 capture 1-accueil-carte : oui (17.0 s)
+09:43:11 fermer : oui (2.2 s)
+09:43:11 repere : oui (0.0 s)
+fr.caluireetsortir.app: 13546
+09:43:13 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fe%3Dville%2D13335 : oui (1.2 s)
+09:43:25 attendre 150 "titre":"Caluire-et-Sortir" : oui (12.1 s)
+09:43:49 capture 3-fiche : oui (14.6 s)
+09:43:52 fermer : oui (2.9 s)
+09:43:53 repere : oui (0.0 s)
+fr.caluireetsortir.app: 14363
+09:43:55 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fe%3Dville%2D11676 : oui (2.0 s)
+09:44:06 attendre 150 "titre":"Caluire-et-Sortir" : oui (11.3 s)
+09:44:33 capture 3-fiche-voeux : oui (17.5 s)
+09:44:37 fermer : oui (4.1 s)
+09:44:38 repere : oui (0.0 s)
+fr.caluireetsortir.app: 15336
+09:44:40 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fe%3Dradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113 : oui (1.7 s)
+09:44:56 attendre 150 "titre":"Caluire-et-Sortir" : oui (16.3 s)
+09:45:20 capture 3-fiche-concert : oui (14.2 s)
+09:45:23 fermer : oui (3.6 s)
+09:45:24 repere : oui (0.0 s)
+fr.caluireetsortir.app: 16587
+09:45:31 ouvrir -adresse /_regler?themes=sport%2Cculture&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dagenda : oui (7.3 s)
+09:45:42 attendre 150 "titre":"Caluire-et-Sortir" : oui (11.0 s)
+09:45:55 capture 4-agenda : oui (2.7 s)
+09:45:56 fermer : oui (1.6 s)
+09:45:57 repere : oui (0.0 s)
+fr.caluireetsortir.app: 17798
+09:45:58 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dlieux : oui (1.5 s)
+09:46:10 attendre 150 "titre":"Caluire-et-Sortir" : oui (11.7 s)
+09:46:23 capture 5-lieux : oui (2.9 s)
+09:46:25 fermer : oui (2.0 s)
+09:46:25 repere : oui (0.0 s)
+fr.caluireetsortir.app: 18714
+09:46:27 ouvrir -adresse /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dresultats : oui (1.4 s)
+09:46:50 attendre 150 "titre":"Caluire-et-Sortir" : oui (22.8 s)
+09:47:02 capture 9-resultats : oui (2.9 s)
+09:47:57 capture etape-widget-3 : oui (29.4 s)
+09:48:10 capture etape-widget-4 : oui (1.9 s)
+09:48:21 capture etape-widget-5 : oui (1.4 s)
+09:48:31 capture etape-widget-6 : oui (1.2 s)
+09:48:55 capture etape-widget-retrait : oui (12.7 s)
+09:49:05 capture etape-widget-retrait : oui (2.5 s)
+09:49:29 capture 6-widget : oui (3.0 s)
+09:49:32 capture etape-widget-7 : oui (1.5 s)
+18:00:00 horloge 010918002027 - : oui (29420.7 s)
+Notification sent to 'fr.caluireetsortir.app'
+18:00:02 rappel veille : oui (1.3 s)
+18:00:27 capture 2-rappel : oui (22.4 s)
+18:00:38 capture 2-rappel-boutons : oui (4.0 s)
+18:00:44 capture 2-rappel-bis : oui (1.3 s)
+18:00:48 capture etape-rappel : oui (2.0 s)
+--- échecs
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[CapturesStore.CapturesStore testLesCaptures]' passed (1407028.913 seconds).

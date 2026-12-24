@@ -10,7 +10,12 @@ un fichier .fait :
   - ouvrir [ARGUMENTS], fermer : l'appli (« fermer » aussi pour Safari). Par simctl : un Mac lent dépasse le délai de
     l'outil d'essai d'Apple pour lancer une appli ;
   - capture NOM ;
-  - moteur : ferme le moteur des pages, comme iOS le fait quand la mémoire manque.
+  - moteur : ferme le moteur des pages, comme iOS le fait quand la mémoire manque ;
+  - etat DATE : une barre d'état propre, à cette heure (AAAA-MM-JJThh:mm:ss.000+01:00) ; « - » : à l'heure du Mac, seule façon
+    d'avoir le bon jour sur l'écran verrouillé, qui affiche « Sam. 1 janv. » dès qu'on lui impose l'heure ;
+  - horloge MMJJhhmmAAAA DATE : la même, et ce jour et cette heure à l'horloge du Mac, que l'iPhone simulé suit (captures
+    de l'App Store seulement ; outils/captures-store/lancer.sh rend la vraie heure à la fin).
+RDV=identifiant dans l'environnement : ce rendez-vous-là plutôt que le prochain de l'agenda.
 Usage : mac.py UDID ORDRES SORTIE JOURNAL EVENEMENTS
 """
 import datetime
@@ -27,12 +32,15 @@ PAQUET = 'fr.caluireetsortir.app'
 ordres, sortie, journal = pathlib.Path(ORDRES), pathlib.Path(SORTIE), pathlib.Path(JOURNAL)
 repere = 0
 envois = 0
+DEPART = time.time() - time.monotonic()  # pour retrouver la vraie heure quand l'horloge du Mac a été changée
 
 
 def rendez_vous():
     """Un vrai rendez-vous à venir de l'agenda en ligne : à heure fixe, avec un lieu et un texte."""
     with open(EVENEMENTS, encoding='utf-8') as f:
         liste = json.load(f)['evenements']
+    if os.environ.get('RDV'):
+        return next(e for e in liste if e['id'] == os.environ['RDV'])
     demain = (datetime.datetime.now() + datetime.timedelta(hours=12)).strftime('%Y-%m-%dT%H:%M')
     bons = [e for e in liste if len(e.get('debut') or '') >= 16 and e['debut'] > demain and e.get('lieu') and e.get('resume')
             and not e.get('annule') and not e.get('retire') and not e.get('journee')]
@@ -47,7 +55,8 @@ def rappel(cas):
     global envois
     envois += 1
     jour, ident = RDV['debut'][:10], RDV['id']
-    heure = RDV['debut'][11:16].replace(':', 'h').lstrip('0')
+    # « 13h », « 14h30 » : la forme de ac_heure (lib/abonnes.php)
+    heure = f"{int(RDV['debut'][11:13])}h{RDV['debut'][14:16].replace('00', '')}"
     titre = 'Demain à Caluire' if cas == 'veille' else 'Ce soir à Caluire'
     lieu = '' if cas == 'sanslieu' else ' (' + RDV['lieu'].split(',')[0] + ')'
     charge = {'aps': {'alert': {'title': titre, 'body': f"{heure} : {RDV['titre']}{lieu}"[:220]}, 'sound': 'default',
@@ -64,6 +73,13 @@ def rappel(cas):
         except subprocess.TimeoutExpired:
             print('simctl push bloqué, coupé au bout de 35 s', flush=True)
     return False
+
+
+def changer_date(arguments):
+    r = subprocess.run(['sudo', '-n', 'date', *arguments], capture_output=True, text=True)
+    if r.returncode:
+        print('date :', r.returncode, (r.stderr or r.stdout).strip()[:300], flush=True)
+    return r.returncode == 0
 
 
 def lu():
@@ -99,6 +115,29 @@ def faire(ordre):
     if mot == 'capture':
         return subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', str(sortie / (reste + '.png'))],
                               capture_output=True).returncode == 0
+    if mot == 'etat':
+        options = ['--dataNetwork', 'wifi', '--wifiMode', 'active', '--wifiBars', '3', '--cellularMode', 'active', '--cellularBars', '4',
+                   '--operatorName', '', '--batteryState', 'charged', '--batteryLevel', '100']
+        if reste == '-':
+            subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'clear'], capture_output=True)
+        else:
+            options = ['--time', reste] + options
+        # simctl refuse parfois : on dit pourquoi et on recommence
+        for _ in range(3):
+            r = subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'override', *options], capture_output=True, text=True)
+            if r.returncode == 0:
+                return True
+            print('barre d\'état :', r.returncode, (r.stderr or r.stdout).strip()[:300], flush=True)
+            time.sleep(1)
+        return False
+    if mot == 'horloge':
+        jour, _, heure = reste.partition(' ')
+        # vu le 24/12/2026 : simctl peut refuser la barre d'état une fois l'horloge avancée ; on la règle alors à la vraie date
+        if not faire('etat ' + heure):
+            changer_date(['-u', time.strftime('%m%d%H%M%Y.%S', time.gmtime(DEPART + time.monotonic()))])
+            if not faire('etat ' + heure):
+                return False
+        return changer_date([jour])
     if mot == 'moteur':
         return subprocess.run(['pkill', '-9', '-f', 'com.apple.WebKit.WebContent']).returncode == 0
     return False

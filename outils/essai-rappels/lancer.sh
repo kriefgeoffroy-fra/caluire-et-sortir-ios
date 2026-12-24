@@ -66,6 +66,17 @@ echo "Simulateur : $(xcrun simctl list devices | grep "$UDID" | head -1)"
 # ----- le journal de l'appli, puis l'essai
 xcrun simctl spawn "$UDID" log stream --level default --style compact \
   --predicate "subsystem == \"$PAQUET\"" > "$SORTIE/journal.txt" 2>&1 &
+# Un premier lancement hors de l'essai : un iPhone simulé tout neuf prépare son système et met parfois plus de deux
+# minutes à montrer sa première page (iOS 27.2, le 24/12/2026).
+debut=$SECONDS
+xcrun simctl launch "$UDID" "$PAQUET" > /dev/null
+until grep -qF 'page :' "$SORTIE/journal.txt" || [ $((SECONDS - debut)) -ge 420 ]; do sleep 3; done
+if grep -qF 'page :' "$SORTIE/journal.txt"; then
+  echo "Première page affichée en $((SECONDS - debut)) s"
+else
+  echo "::warning::Première page toujours pas affichée au bout de $((SECONDS - debut)) s"
+fi
+xcrun simctl terminate "$UDID" "$PAQUET" || true
 python3 "$ICI/mac.py" "$UDID" "$ORDRES" "$SORTIE" "$SORTIE/journal.txt" "$TRAVAIL/evenements.json" > "$SORTIE/mac.log" 2>&1 &
 MAC=$!
 sleep 2

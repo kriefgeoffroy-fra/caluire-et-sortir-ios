@@ -9,8 +9,8 @@ on:
       machine:
         description: "Mac de GitHub"
         type: choice
-        options: [macos-latest, macos-26, macos-15] # pas les Mac Intel : l'outil d'essai d'Apple n'y voit pas l'iPhone simulé
-        default: macos-latest
+        options: [xcode-27, macos-latest, macos-15] # pas les Mac Intel : l'outil d'essai d'Apple n'y voit pas l'iPhone simulé
+        default: xcode-27
 
 permissions:
   contents: write # la branche « captures », rien d'autre
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   rappels:
-    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    runs-on: ${{ inputs.machine || 'xcode-27' }}
     timeout-minutes: 50
     env:
       XCODEGEN_VERSION: '2.49.1'
@@ -29,12 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, épinglé par commit
 
-      - name: Xcode 26 ou plus, projet
+      - name: Xcode le plus récent
         run: |
-          choix=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E '/Xcode_[0-9.]+\.app$' \
-            | sed -E 's#.*/Xcode_([0-9.]+)\.app#\1 &#' | sort -V | tail -1 | cut -d' ' -f2)
-          [ -n "$choix" ] && sudo xcode-select -s "$choix"
-          xcodebuild -version | tee "$RUNNER_TEMP/xcode.log"
+          set -o pipefail
+          outils/xcode.sh 2>&1 | tee "$RUNNER_TEMP/xcode.log"
+
+      - name: Projet Xcode (XcodeGen)
+        run: |
           curl -sSfL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
           echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"

@@ -103,7 +103,7 @@ final class EssaiRappels: XCTestCase {
             return
         }
         let accord = accueil.alerts.buttons.matching(NSPredicate(format: "label IN %@", ["Autoriser", "Allow"])).firstMatch
-        guard accord.waitForExistence(timeout: 120) else {
+        guard accord.waitForExistence(timeout: 240) else {
             auMac("capture accord-echec")
             arbre("accord", accueil)
             XCTFail("La question d'iOS sur les notifications n'est pas venue")

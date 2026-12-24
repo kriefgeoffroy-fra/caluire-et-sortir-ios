@@ -10,7 +10,11 @@ un fichier .fait :
   - ouvrir [ARGUMENTS], fermer : l'appli (« fermer » aussi pour Safari). Par simctl : un Mac lent dépasse le délai de
     l'outil d'essai d'Apple pour lancer une appli ;
   - capture NOM ;
-  - moteur : ferme le moteur des pages, comme iOS le fait quand la mémoire manque.
+  - moteur : ferme le moteur des pages, comme iOS le fait quand la mémoire manque ;
+  - etat HH:MM : une barre d'état propre, à cette heure (captures de l'App Store) ;
+  - horloge MMJJhhmmAAAA HH:MM : la même, et ce jour et cette heure à l'horloge du Mac, que l'iPhone simulé suit (captures
+    de l'App Store seulement ; outils/captures-store/lancer.sh rend la vraie heure à la fin).
+RDV=identifiant dans l'environnement : ce rendez-vous-là plutôt que le prochain de l'agenda.
 Usage : mac.py UDID ORDRES SORTIE JOURNAL EVENEMENTS
 """
 import datetime
@@ -33,6 +37,8 @@ def rendez_vous():
     """Un vrai rendez-vous à venir de l'agenda en ligne : à heure fixe, avec un lieu et un texte."""
     with open(EVENEMENTS, encoding='utf-8') as f:
         liste = json.load(f)['evenements']
+    if os.environ.get('RDV'):
+        return next(e for e in liste if e['id'] == os.environ['RDV'])
     demain = (datetime.datetime.now() + datetime.timedelta(hours=12)).strftime('%Y-%m-%dT%H:%M')
     bons = [e for e in liste if len(e.get('debut') or '') >= 16 and e['debut'] > demain and e.get('lieu') and e.get('resume')
             and not e.get('annule') and not e.get('retire') and not e.get('journee')]
@@ -99,6 +105,13 @@ def faire(ordre):
     if mot == 'capture':
         return subprocess.run(['xcrun', 'simctl', 'io', UDID, 'screenshot', str(sortie / (reste + '.png'))],
                               capture_output=True).returncode == 0
+    if mot == 'etat':
+        return subprocess.run(['xcrun', 'simctl', 'status_bar', UDID, 'override', '--time', reste, '--dataNetwork', 'wifi',
+                               '--wifiMode', 'active', '--wifiBars', '3', '--cellularMode', 'active', '--cellularBars', '4',
+                               '--batteryState', 'charged', '--batteryLevel', '100'], capture_output=True).returncode == 0
+    if mot == 'horloge':
+        jour, _, heure = reste.partition(' ')
+        return faire('etat ' + heure) and subprocess.run(['sudo', '-n', 'date', jour], capture_output=True).returncode == 0
     if mot == 'moteur':
         return subprocess.run(['pkill', '-9', '-f', 'com.apple.WebKit.WebContent']).returncode == 0
     return False

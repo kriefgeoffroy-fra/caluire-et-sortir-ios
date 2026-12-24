@@ -1,0 +1,114 @@
+# Les écrans de l'appli pour les captures de l'App Store (outils/captures-store/lancer.sh) : un iPhone 6,9 pouces simulé,
+# mis au jour choisi, avec un vrai rappel sur l'écran verrouillé et le widget posé sur l'écran d'accueil. Les écrans partent
+# sur la branche « captures-store » (dernier passage seulement). Rien de signé, rien d'envoyé à Apple.
+name: Captures pour l'App Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        description: "Mac de GitHub"
+        type: choice
+        options: [xcode-27, macos-latest, macos-15] # pas les Mac Intel : l'outil d'essai d'Apple n'y voit pas l'iPhone simulé
+        default: xcode-27
+      jour:
+        description: "Le jour montré (AAAA-MM-JJ)"
+        type: string
+        default: '2027-01-09'
+      fiche:
+        description: "Le rendez-vous de la fiche et du rappel, le lendemain (identifiant dans evenements.json)"
+        type: string
+        default: 'ville-13335'
+      cloches:
+        description: "Les rappels posés (identifiants, séparés par des virgules)"
+        type: string
+        default: 'ville-13335,radiant-laurent-voulzy-2-20270113,ville-11711'
+  push:
+    branches: [captures-app-store]
+
+permissions:
+  contents: write # la branche « captures-store », rien d'autre
+
+concurrency:
+  group: captures-store
+  cancel-in-progress: true
+
+jobs:
+  captures:
+    runs-on: ${{ inputs.machine || 'xcode-27' }}
+    timeout-minutes: 60
+    env:
+      XCODEGEN_VERSION: '2.49.1'
+      XCODEGEN_SHA256: '85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, épinglé par commit
+
+      - name: Xcode le plus récent
+        run: |
+          set -o pipefail
+          outils/xcode.sh 2>&1 | tee "$RUNNER_TEMP/xcode.log"
+
+      - name: Projet Xcode (XcodeGen)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/xcodegen.zip" "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          echo "$XCODEGEN_SHA256  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate --spec captures-store.yml 2>&1 | tee "$RUNNER_TEMP/xcodegen.log"
+
+      - name: Fabrication de l'appli et du pilote
+        run: |
+          xcodebuild build-for-testing -project CaluireEtSortir.xcodeproj -scheme CapturesStore -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$RUNNER_TEMP/fabrication.log" 2>&1 || true
+          grep -E 'error:|TEST BUILD (SUCCEEDED|FAILED)' "$RUNNER_TEMP/fabrication.log" | sort -u | head -80 || true
+          grep -q 'TEST BUILD SUCCEEDED' "$RUNNER_TEMP/fabrication.log" || { tail -60 "$RUNNER_TEMP/fabrication.log"; exit 1; }
+
+      - name: Les captures
+        env:
+          JOUR: ${{ inputs.jour || '2027-01-09' }}
+          FICHE: ${{ inputs.fiche || 'ville-13335' }}
+          CLOCHES: ${{ inputs.cloches || 'ville-13335,radiant-laurent-voulzy-2-20270113,ville-11711' }}
+        run: |
+          set -o pipefail
+          # l'heure de Paris pour l'iPhone, qui prend celle du Mac
+          sudo systemsetup -settimezone Europe/Paris >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime || true
+          outils/captures-store/lancer.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/captures.log"
+
+      # L'iPhone pliant, sur lequel une appli faite avec Xcode 27 s'étire : comment la page s'y tient (coup d'œil, sans échec)
+      - name: L'iPhone Duo
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          d="$RUNNER_TEMP/captures"; mkdir -p "$d"
+          xcrun simctl list devicetypes | grep -i 'iPhone' | tail -12 | tee "$d/appareils.txt"
+          type=$(xcrun simctl list devicetypes | grep -i 'iPhone Duo' | sed -nE 's/.*\((com\.apple\.[^)]*)\).*/\1/p' | tail -1)
+          [ -n "$type" ] || { echo "Pas d'iPhone Duo dans ce Xcode."; exit 0; }
+          udid=$(xcrun simctl create Duo "$type")
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+          ca=$(ls -t /var/folders/*/*/T/tmp.*/ca.pem 2>/dev/null | head -1); [ -z "$ca" ] || xcrun simctl keychain "$udid" add-root-cert "$ca"
+          xcrun simctl install "$udid" "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/CaluireEtSortir.app"
+          xcrun simctl launch "$udid" fr.caluireetsortir.app -adresse '/'
+          sleep 100
+          xcrun simctl io "$udid" screenshot "$d/duo-accueil.png"
+          xcrun simctl terminate "$udid" fr.caluireetsortir.app || true
+          xcrun simctl launch "$udid" fr.caluireetsortir.app -adresse '/?onglet=agenda'
+          sleep 40
+          xcrun simctl io "$udid" screenshot "$d/duo-agenda.png"
+
+      - name: Écrans et journaux sur la branche « captures-store »
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$RUNNER_TEMP/captures"
+          mkdir -p "$d"
+          cp "$RUNNER_TEMP"/*.log "$d/" 2>/dev/null || true
+          printf "Captures pour l'App Store, exécution %s du %s, commit %s\n" "$GITHUB_RUN_NUMBER" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SHA" > "$d/LISEZ-MOI.txt"
+          cd "$d"
+          git init -q
+          git checkout -q -b captures-store
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Captures pour l'App Store, exécution $GITHUB_RUN_NUMBER"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" captures-store

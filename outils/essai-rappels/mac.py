@@ -57,7 +57,13 @@ def rappel(cas):
         charge['itineraire'] = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(RDV['lieu'], safe='')
     fichier = sortie / 'rappel.json'
     fichier.write_text(json.dumps(charge, ensure_ascii=False), encoding='utf-8')
-    return subprocess.run(['xcrun', 'simctl', 'push', UDID, PAQUET, str(fichier)]).returncode == 0
+    # une fois, simctl est resté bloqué près de dix minutes (le 24/12/2026) : on coupe et on renvoie
+    for _ in range(2):
+        try:
+            return subprocess.run(['xcrun', 'simctl', 'push', UDID, PAQUET, str(fichier)], timeout=35).returncode == 0
+        except subprocess.TimeoutExpired:
+            print('simctl push bloqué, coupé au bout de 35 s', flush=True)
+    return False
 
 
 def lu():

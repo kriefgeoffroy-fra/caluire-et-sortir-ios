@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: ${{ fromJSON(inputs.machine && format('["{0}"]', inputs.machine) || '["macos-latest"]') }}
+        machine: ${{ fromJSON(inputs.machine && format('["{0}"]', inputs.machine) || '["macos-latest", "xcode-27"]') }}
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     env:

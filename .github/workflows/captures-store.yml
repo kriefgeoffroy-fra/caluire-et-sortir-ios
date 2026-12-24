@@ -35,7 +35,11 @@ concurrency:
 
 jobs:
   captures:
-    runs-on: ${{ inputs.machine || 'xcode-27' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: ${{ fromJSON(inputs.machine && format('["{0}"]', inputs.machine) || '["macos-latest", "xcode-27"]') }}
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 60
     env:
       XCODEGEN_VERSION: '2.49.1'
@@ -107,8 +111,9 @@ jobs:
           printf "Captures pour l'App Store, exécution %s du %s, commit %s\n" "$GITHUB_RUN_NUMBER" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$GITHUB_SHA" > "$d/LISEZ-MOI.txt"
           cd "$d"
           git init -q
-          git checkout -q -b captures-store
+          b=captures-store-${{ matrix.machine }}
+          git checkout -q -b "$b"
           git add -A
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m "Captures pour l'App Store, exécution $GITHUB_RUN_NUMBER"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" captures-store
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$b"

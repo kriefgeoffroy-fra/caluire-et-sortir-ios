@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       machine:
-        description: "Mac de GitHub (les Mac Apple Silicon manquent parfois : macos-15-intel prend alors le relais)"
+        description: "Mac de GitHub (xcode-27 : le dernier outil d'Apple ; les Mac Apple Silicon manquent parfois, macos-15-intel prend alors le relais)"
         type: choice
-        options: [macos-latest, macos-15-intel, macos-15]
-        default: macos-latest
+        options: [xcode-27, macos-latest, macos-15-intel, macos-15]
+        default: xcode-27
   push:
     branches: [main]
     paths:
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   simulateur:
-    runs-on: ${{ inputs.machine || 'macos-latest' }}
+    runs-on: ${{ inputs.machine || 'xcode-27' }}
     timeout-minutes: 50
     env:
       XCODEGEN_VERSION: '2.49.1'
@@ -42,16 +42,10 @@ jobs:
       - name: Essai du pont de la page (Node)
         run: node outils/essai-pont.js App/pont.js 2>&1 | tee "$RUNNER_TEMP/pont.log"
 
-      # Apple n'accepte que des applis fabriquées avec Xcode 26 ou plus récent (depuis le 28/04/2026)
-      - name: Xcode 26 ou plus
+      - name: Xcode le plus récent
         run: |
-          choix=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -E '/Xcode_[0-9.]+\.app$' \
-            | sed -E 's#.*/Xcode_([0-9.]+)\.app#\1 &#' | sort -V | tail -1 | cut -d' ' -f2)
-          [ -n "$choix" ] && sudo xcode-select -s "$choix"
-          { sw_vers; xcodebuild -version; xcrun simctl list runtimes; } > "$RUNNER_TEMP/xcode.log" 2>&1 || true
-          cat "$RUNNER_TEMP/xcode.log"
-          majeur=$(xcodebuild -version | head -1 | sed -E 's/Xcode ([0-9]+).*/\1/')
-          if [ "$majeur" -lt 26 ]; then echo "::error::Xcode $majeur sur cette machine, il faut Xcode 26 ou plus."; exit 1; fi
+          set -o pipefail
+          { sw_vers; outils/xcode.sh; xcrun simctl list runtimes; } 2>&1 | tee "$RUNNER_TEMP/xcode.log"
 
       - name: Projet Xcode (XcodeGen)
         run: |

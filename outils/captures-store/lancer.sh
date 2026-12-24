@@ -17,7 +17,8 @@ RAPPELS_ICI="$ICI/../essai-rappels"
 HOTE=caluire-et-sortir.fr
 PAQUET=fr.caluireetsortir.app
 ORDRES=/tmp/essai-rappels
-TRAVAIL=$(mktemp -d)
+# pas dans le dossier provisoire du Mac : quand l'horloge avance de quinze jours, macOS le vide
+TRAVAIL=$(mktemp -d "${RUNNER_TEMP:-/tmp}/captures-store.XXXXXX")
 : "${JOUR:?AAAA-MM-JJ}" "${FICHE:?identifiant}" "${CLOCHES:=$FICHE}"
 mkdir -p "$SORTIE"
 rm -rf "$ORDRES"

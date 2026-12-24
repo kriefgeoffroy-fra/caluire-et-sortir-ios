@@ -78,19 +78,21 @@ jobs:
           sudo systemsetup -settimezone Europe/Paris >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime || true
           outils/captures-store/lancer.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/captures.log"
 
-      # L'iPhone pliant, sur lequel une appli faite avec Xcode 27 s'étire : comment la page s'y tient (coup d'œil, sans échec)
+      # L'iPhone pliant, sur lequel une appli faite avec Xcode 27 s'étire : comment la page s'y tient (coup d'œil, sans
+      # échec). Son premier démarrage est long : plus de douze minutes le 24/12/2026.
       - name: L'iPhone Duo
         if: always()
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 30
         run: |
           d="$RUNNER_TEMP/captures"; mkdir -p "$d"
-          xcrun simctl list devicetypes | grep -i 'iPhone' | tail -12 | tee "$d/appareils.txt"
+          xcrun simctl list devicetypes | grep -i 'iPhone' | head -12 | tee "$d/appareils.txt"
           type=$(xcrun simctl list devicetypes | grep -i 'iPhone Duo' | sed -nE 's/.*\((com\.apple\.[^)]*)\).*/\1/p' | tail -1)
           [ -n "$type" ] || { echo "Pas d'iPhone Duo dans ce Xcode."; exit 0; }
           udid=$(xcrun simctl create Duo "$type")
-          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
-          ca=$(ls -t /var/folders/*/*/T/tmp.*/ca.pem 2>/dev/null | head -1); [ -z "$ca" ] || xcrun simctl keychain "$udid" add-root-cert "$ca"
+          xcrun simctl shutdown all || true
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b | tail -3
+          ca=$(ls -t "$RUNNER_TEMP"/captures-store.*/ca.pem 2>/dev/null | head -1); [ -z "$ca" ] || xcrun simctl keychain "$udid" add-root-cert "$ca"
           xcrun simctl install "$udid" "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/CaluireEtSortir.app"
           xcrun simctl launch "$udid" fr.caluireetsortir.app -adresse '/'
           sleep 100

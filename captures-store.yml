@@ -1,0 +1,26 @@
+# Le projet de l'appli (project.yml), plus le pilote des captures de l'App Store (outils/captures-store).
+# À part, comme l'essai des rappels, pour que la fabrication envoyée à Apple ne le connaisse pas :
+# xcodegen generate --spec captures-store.yml
+include:
+  - project.yml
+targets:
+  CapturesStore:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: outils/captures-store/CapturesStore.swift
+    dependencies:
+      - target: CaluireEtSortir
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.caluireetsortir.captures
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CapturesStore:
+    build:
+      targets:
+        CaluireEtSortir: all
+        CapturesStore: [test]
+    test:
+      config: Debug
+      targets: [CapturesStore]

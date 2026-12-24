@@ -1,0 +1,636 @@
+127.0.0.1 - - [24/Dec/2026 11:57:43] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:04:59] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:03] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:03] "GET /code-aaa3c887d22bb866.bin HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:03] "GET /polices/mona-sans.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:05] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:06] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:06] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:08] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:11] "GET /sons/cri-caluire.m4a HTTP/1.1" 206 -
+127.0.0.1 - - [24/Dec/2026 12:05:11] "GET /visuels/v-11676-1268d8f1a6.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:12] "GET /logos/caluire-rillieux-handball.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:12] "GET /visuels/v-15722-d3fb3dc387.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:12] "GET /visuels/f-m7noys-d46843ffd7.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:12] "GET /visuels/v-15950-8b38928909.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:12] "GET /logos/al-caluire.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /visuels/f-mpzgrl-cce4fa01e1.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /icones/icone-192.png?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /manifest.webmanifest HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /logos/ville-caluire.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /logos/ville-caluire-clair.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:13] "GET /icones/badge-96.png?v=2 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-mhf8d6-78669ff8dd.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-m5sqoq-259cbefd3c.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-m324cz-ab2f9e8832.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /sons/cri-caluire.m4a HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /logos/fc-lyon-hockey.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-m97cut-38ddac343c.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-m6x5oy-92a2d5f9fc.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:16] "GET /visuels/f-msr6zf-f80dc8e7ae.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:17] "GET /visuels/f-m5se5o-43d5a300e4.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:17] "GET /visuels/f-mi2r5u-a3513ade97.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:18] "GET /visuels/f-me4np7-4a2193d14e.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:18] "GET /visuels/f-m6qvju-8903de3cdb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:18] "GET /visuels/f-mfysq0-57fd6cf6ce.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:18] "GET /visuels/f-myzeoa-f28d3dca07.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:19] "GET /visuels/f-mmkhca-4156555001.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:19] "GET /visuels/f-mn6orv-a415219c40.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:19] "GET /visuels/f-mi7fbi-c60d971492.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:20] "GET /visuels/f-m95zpu-ef01acc158.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:20] "GET /visuels/l-0331a9c7-0e73-442d-a33c-27c64c9c9e9e.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:20] "GET /visuels/l-c141a6aa-2941-4280-b77b-29c901076174.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:21] "GET /logos/caluire-rillieux-handball.webp HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:05:23] "GET /sons/cri-caluire.m4a HTTP/1.1" 206 -
+127.0.0.1 - - [24/Dec/2026 12:05:30] "GET /icones/apple-touch-icon.png?v=2 HTTP/1.1" 200 -
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51867)
+Exception occurred during processing of request from ('127.0.0.1', 51869)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+127.0.0.1 - - [24/Dec/2026 12:06:39] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:06:41] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:06:41] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 12:06:41] "GET /lieux.json HTTP/1.1" 200 -
+----------------------------------------
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52659)
+Exception occurred during processing of request from ('127.0.0.1', 52661)
+Exception occurred during processing of request from ('127.0.0.1', 52662)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+127.0.0.1 - - [09/Jan/2027 09:41:19] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:20] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:23] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:24] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /visuels/v-13508-4ae06ef1a0.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /visuels/v-15824-76f6f19431.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /visuels/v-16015-4936f6d4bf.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:25] "GET /visuels/a-ee628c19ac1e.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:26] "GET /visuels/v-16017-97b99ff15b.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:26] "GET /visuels/v-15827-2b7abdef23.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:41:29] "GET /evenements.json HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52902)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52900)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52899)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52903)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52901)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 52876)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+127.0.0.1 - - [09/Jan/2027 09:42:11] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:12] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:14] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:14] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:14] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:15] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:40] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fe%3Dville%2D13335 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:41] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:42] "GET /?e=ville-13335 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:43] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:43] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:43] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:42:43] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:01] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711%2Cradiant%2Dmarc%2Dlavoine%2D20270308&suite=%2F%3Fe%3Dradiant%2Dmarc%2Dlavoine%2D20270308 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:02] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:03] "GET /?e=radiant-marc-lavoine-20270308 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:04] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:04] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:04] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:04] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:04] "GET /visuels/w-7e9b7718e049.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:20] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711%2Cradiant%2Dcamille%2Dchamoux%2D2%2D20270116&suite=%2F%3Fe%3Dradiant%2Dcamille%2Dchamoux%2D2%2D20270116 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:21] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:22] "GET /?e=radiant-camille-chamoux-2-20270116 HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:23] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:23] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:23] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:23] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:24] "GET /visuels/w-31982de38e6a.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:51] "GET /_regler?themes=sport%2Cculture&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dagenda HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:51] "GET /?onglet=agenda HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:52] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:52] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:53] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/v-11709-16720ea5f9.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/v-13612-32e0ebb0ca.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/w-7f9dd4ee933d.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/v-16004-89cfdedf11.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/v-15977-46481f91b4.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/v-16022-6e691dbe5f.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/w-ff29caef6054.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/w-926bfa6f24af.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/w-b5e6ba4571d7.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:54] "GET /visuels/w-c80edcf08611.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-45329fef1379.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-5901eca07734.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-ee650b906468.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-467c2bda4620.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-c54ee9d8cba6.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-eb35d697b0cb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-e5779faacf87.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-837fb87bebfb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:43:55] "GET /visuels/w-e43371313395.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:09] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dlieux HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:09] "GET /?onglet=lieux HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:09] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:09] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:09] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:10] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:11] "GET /visuels/p-f842b52f1b7e-t.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:11] "GET /visuels/p-ff50d323c593-t.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:11] "GET /visuels/p-f9dc4a0b1c29-t.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:11] "GET /photos/piscine-2bcc2155-t.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:29] "GET /_regler?themes=&mode=seulement&rappels=ville%2D13335%2Cradiant%2Dlaurent%2Dvoulzy%2D2%2D20270113%2Cville%2D11711&suite=%2F%3Fonglet%3Dresultats HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:30] "GET /?onglet=resultats HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:30] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:31] "GET /evenements.bin HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:31] "GET /lieux.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:31] "GET /evenements.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:32] "GET /sw.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:33] "GET /visuels/l-6d4aad45-ae42-42ab-8f90-39ecfe96a412.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:33] "GET /visuels/l-b7f08d9c-2a67-4eaf-ba46-b9e3b865d986.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:33] "GET /visuels/l-734b74b4-8269-40cb-8d79-e9104c4f276a.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:33] "GET /visuels/l-cbaf6086-8c56-41ae-a388-0af78fb752b2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:33] "GET /visuels/l-e1e2eb60-9197-4833-9c98-4804c31ee60f.webp HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:44:34] "GET /visuels/l-72cc43e3-5207-41a0-92af-ac53be725c9d.webp HTTP/1.1" 200 -
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54169)
+Exception occurred during processing of request from ('127.0.0.1', 54182)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54172)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54183)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 54181)
+Traceback (most recent call last):
+----------------------------------------
+Traceback (most recent call last):
+Exception occurred during processing of request from ('127.0.0.1', 54184)
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 476, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 442, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 742, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1366, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+ConnectionResetError: [Errno 54] Connection reset by peer
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/ssl.py", line 1165, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+----------------------------------------
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+127.0.0.1 - - [09/Jan/2027 09:45:45] "GET /widget.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Jan/2027 09:45:45] "GET /api.php?quoi=widget&id=695d4d37e6e2462dafe3bad0454cc492 HTTP/1.1" 200 -

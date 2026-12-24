@@ -1,0 +1,284 @@
+Attributes: Application, 0x115b73ac0, pid: 2971, label: ' '
+Element subtree:
+ →Application, 0x115b73ac0, pid: 2971, label: ' '
+    Window, 0x115b72bc0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x115b72d00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x115b72e40, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x115b72f80, {{0.0, 0.0}, {440.0, 100.0}}
+        Other, 0x115b730c0, {{0.0, 0.0}, {440.0, 956.0}}, identifier: 'Home screen icons'
+          Other, 0x115b735c0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x115b73e80, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x115b73d40, {{880.0, 0.0}, {440.0, 956.0}}
+              Icon, 0x115b73c00, {{0.0, 0.0}, {0.0, 0.0}}
+                Icon, 0x115b73980, {{29.0, 92.0}, {382.0, 420.7}}, identifier: 'Caluire-et-Sortir', label: 'Caluire-et-Sortir', value: Widget
+                  Other, 0x115b73840, {{31.0, 94.0}, {378.0, 408.0}}
+                    Other, 0x115b73200, {{31.0, 94.0}, {378.0, 394.0}}
+                      Other, 0x115b73700, {{31.0, 94.0}, {378.0, 394.0}}
+                        Other, 0x115b73480, {{31.0, 94.0}, {378.0, 394.0}}
+                          ScrollView, 0x115b73340, {{31.0, 94.0}, {378.0, 394.0}}
+                            Other, 0x11417c000, {{31.0, 94.0}, {378.0, 394.0}}
+                              Other, 0x11417c140, {{31.0, 94.0}, {378.0, 394.0}}
+                                Other, 0x11417c280, {{31.0, 94.0}, {378.0, 394.0}}
+                                  Other, 0x11417c3c0, {{31.0, 94.0}, {378.0, 394.0}}
+                                    Other, 0x11417c500, {{31.0, 94.0}, {378.0, 394.0}}
+                                      Other, 0x11417c640, {{31.0, 94.0}, {378.0, 394.0}}
+                                        Other, 0x11417c780, {{31.0, 94.0}, {378.0, 394.0}}
+                                          Other, 0x11417c8c0, {{31.0, 94.0}, {378.0, 394.0}}, label: 'Caluire-et-Sortir'
+                                            Other, 0x11417ca00, {{31.0, 94.0}, {378.0, 394.0}}
+                                              Other, 0x11417cb40, {{31.0, 94.0}, {378.0, 394.0}}
+                                                Other, 0x11417cc80, {{31.0, 94.0}, {378.0, 394.0}}
+                                                  Other, 0x11417cdc0, {{0.0, 0.0}, {0.0, 0.0}}
+                                                  Other, 0x11417cf00, {{50.3, 113.3}, {339.3, 307.0}}
+                                                    Button, 0x11417d040, {{50.3, 113.3}, {339.3, 20.3}}, label: 'Aujourd’hui, Sam. 9 janv.'
+                                                      Image, 0x11417d180, {{50.3, 113.7}, {20.0, 20.0}}, label: 'IconeWidget'
+                                                      StaticText, 0x11417d2c0, {{76.3, 113.3}, {127.7, 20.3}}, label: 'Aujourd’hui'
+                                                      StaticText, 0x11417d400, {{319.7, 116.3}, {70.0, 14.3}}, label: 'Sam. 9 janv.'
+                                                    Button, 0x11417d540, {{50.3, 139.7}, {4.0, 30.0}}, label: '11h, Cérémonie des voeux à la population, Radiant-Bellevue - 1 rue Jean Moulin'
+                                                      StaticText, 0x11417d680, {{62.3, 151.0}, {21.3, 15.7}}, label: '11h'
+                                                      StaticText, 0x11417d7c0, {{126.3, 142.7}, {246.7, 17.0}}, label: 'Cérémonie des voeux à la population'
+                                                      StaticText, 0x11417d900, {{126.3, 160.7}, {200.0, 14.0}}, label: 'Radiant-Bellevue - 1 rue Jean Moulin'
+                                                    Button, 0x11417da40, {{50.3, 177.7}, {4.0, 30.0}}, label: '14h30, Atelier galette des rois, Maison de quartier de Saint-Clair'
+                                                      StaticText, 0x11417db80, {{62.3, 189.0}, {41.0, 15.7}}, label: '14h30'
+                                                      StaticText, 0x11417dcc0, {{126.3, 180.7}, {151.7, 17.0}}, label: 'Atelier galette des rois'
+                                                      StaticText, 0x11417de00, {{126.3, 198.7}, {180.0, 14.0}}, label: 'Maison de quartier de Saint-Clair'
+                                                    Button, 0x11417df40, {{50.3, 215.7}, {4.0, 30.0}}, label: '20h30, Quatuor Debussy, Radiant-Bellevue'
+                                                      StaticText, 0x11417e080, {{62.3, 227.0}, {42.7, 15.7}}, label: '20h30'
+                                                      StaticText, 0x11417e1c0, {{126.3, 218.7}, {117.0, 17.0}}, label: 'Quatuor Debussy'
+                                                      StaticText, 0x11417e300, {{126.3, 236.7}, {92.7, 14.0}}, label: 'Radiant-Bellevue'
+                                                    Button, 0x11417e440, {{50.3, 253.7}, {4.0, 30.0}}, label: 'jusqu’au, 30 janv., Exposition « Au fil du temps », Atrium de l'Hôtel de Ville'
+                                                      StaticText, 0x11417e580, {{62.3, 259.0}, {40.3, 12.0}}, label: 'jusqu’au'
+                                                      StaticText, 0x11417e6c0, {{62.3, 271.0}, {51.0, 15.7}}, label: '30 janv.'
+                                                      StaticText, 0x11417e800, {{126.3, 256.7}, {200.7, 17.0}}, label: 'Exposition « Au fil du temps »'
+                                                      StaticText, 0x11417e940, {{126.3, 274.7}, {135.0, 14.0}}, label: 'Atrium de l'Hôtel de Ville'
+                                                    Button, 0x11417ea80, {{50.3, 299.7}, {98.0, 12.7}}, label: 'VOS RAPPELS'
+                                                      Image, 0x11417ebc0, {{50.3, 299.7}, {12.0, 12.7}}, label: 'Notifications'
+                                                      StaticText, 0x11417ed00, {{66.3, 299.7}, {82.0, 12.7}}, label: 'VOS RAPPELS'
+                                                    Button, 0x11417ee40, {{50.3, 314.3}, {4.0, 30.0}}, label: 'Dim. 10, 13h, CFF 1968 contre OL Lyonnes, Terre des Lièvres'
+                                                      StaticText, 0x11417ef80, {{62.3, 319.3}, {48.7, 15.7}}, label: 'Dim. 10'
+                                                      StaticText, 0x11417f0c0, {{62.3, 335.0}, {18.0, 12.7}}, label: '13h'
+                                                      StaticText, 0x11417f200, {{126.3, 317.3}, {193.3, 17.0}}, label: 'CFF 1968 contre OL Lyonnes'
+                                                      StaticText, 0x11417f340, {{126.3, 335.3}, {93.7, 14.0}}, label: 'Terre des Lièvres'
+                                                    Button, 0x11417f480, {{50.3, 352.3}, {4.0, 30.0}}, label: 'Mer. 13, 20h30, Laurent Voulzy, Radiant-Bellevue'
+                                                      StaticText, 0x11417f5c0, {{62.3, 357.3}, {47.0, 15.7}}, label: 'Mer. 13'
+                                                      StaticText, 0x11417f700, {{62.3, 373.0}, {33.0, 12.7}}, label: '20h30'
+                                                      StaticText, 0x11417f840, {{126.3, 355.3}, {100.7, 17.0}}, label: 'Laurent Voulzy'
+                                                      StaticText, 0x11417f980, {{126.3, 373.3}, {92.7, 14.0}}, label: 'Radiant-Bellevue'
+                                                    Button, 0x11417fac0, {{50.3, 390.3}, {4.0, 30.0}}, label: 'Sam. 23, 10h, Festival du jeu - À toi de jouer !, Gymnase Lassagne'
+                                                      StaticText, 0x11417fc00, {{62.3, 395.3}, {53.0, 15.7}}, label: 'Sam. 23'
+                                                      StaticText, 0x11417fd40, {{62.3, 411.0}, {18.0, 12.7}}, label: '10h'
+                                                      StaticText, 0x11417fe80, {{126.3, 393.3}, {207.7, 17.0}}, label: 'Festival du jeu - À toi de jouer !'
+                                                      StaticText, 0x1155d8000, {{126.3, 411.3}, {106.0, 14.0}}, label: 'Gymnase Lassagne'
+                                            Other, 0x1155d8140, {{31.0, 94.0}, {378.0, 394.0}}, label: 'Caluire-et-Sortir'
+                                  Other, 0x1155d8280, {{31.0, 94.0}, {378.0, 394.0}}
+                                    Other, 0x1155d83c0, {{31.0, 94.0}, {378.0, 394.0}}
+                                      Other, 0x1155d8500, {{31.0, 94.0}, {378.0, 394.0}}
+                            Other, 0x1155d8640, {{31.0, 455.0}, {378.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                              Other, 0x1155d8780, {{34.0, 482.0}, {369.0, 3.0}}
+                            Other, 0x1155d88c0, {{31.0, 455.0}, {378.0, 30.0}}, label: 'Barre de défilement horizontale, 1 page', value: 0 %
+                              Other, 0x1155d8a00, {{34.0, 482.0}, {369.0, 3.0}}
+                    Other, 0x1155d8b40, {{163.7, 491.0}, {112.0, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155d8c80, {{163.7, 491.0}, {112.0, 19.7}}
+                        Image, 0x1155d8dc0, {{147.1, 472.4}, {146.0, 55.7}}
+                        Image, 0x1155d8f00, {{163.7, 491.0}, {112.0, 19.7}}
+                Icon, 0x1155d9040, {{28.7, 526.7}, {80.0, 94.7}}, identifier: 'Calendrier', label: 'Calendrier', value: samedi 09 janvier
+                  Other, 0x1155d9180, {{35.0, 528.7}, {68.0, 82.0}}
+                    Other, 0x1155d92c0, {{35.0, 528.7}, {68.0, 68.0}}
+                      Other, 0x1155d9400, {{35.0, 528.7}, {68.0, 68.0}}
+                        Other, 0x1155d9540, {{35.0, 528.7}, {68.0, 68.0}}
+                    Other, 0x1155d9680, {{30.7, 599.7}, {76.0, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155d97c0, {{30.7, 599.7}, {76.0, 19.7}}
+                        Image, 0x1155d9900, {{14.1, 581.1}, {110.0, 55.7}}
+                        Image, 0x1155d9a40, {{30.7, 599.7}, {76.0, 19.7}}
+                Icon, 0x1155d9b80, {{133.7, 526.7}, {72.0, 94.7}}, identifier: 'Photos', label: 'Photos'
+                  Other, 0x1155d9cc0, {{135.7, 528.7}, {68.0, 82.0}}
+                    Other, 0x1155d9e00, {{135.7, 528.7}, {68.0, 68.0}}
+                      Other, 0x1155d9f40, {{135.7, 528.7}, {68.0, 68.0}}
+                        Other, 0x1155da080, {{135.7, 528.7}, {68.0, 68.0}}
+                    Other, 0x1155da1c0, {{141.3, 599.7}, {56.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155da300, {{141.3, 599.7}, {56.3, 19.7}}
+                        Image, 0x1155da440, {{124.7, 581.1}, {90.3, 55.7}}
+                        Image, 0x1155da580, {{141.3, 599.7}, {56.3, 19.7}}
+                Icon, 0x1155da6c0, {{234.3, 526.7}, {72.0, 94.7}}, identifier: 'Rappels', label: 'Rappels'
+                  Other, 0x1155da800, {{236.3, 528.7}, {68.0, 82.0}}
+                    Other, 0x1155da940, {{236.3, 528.7}, {68.0, 68.0}}
+                      Other, 0x1155daa80, {{236.3, 528.7}, {68.0, 68.0}}
+                        Other, 0x1155dabc0, {{236.3, 528.7}, {68.0, 68.0}}
+                    Other, 0x1155dad00, {{239.0, 599.7}, {62.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155dae40, {{239.0, 599.7}, {62.3, 19.7}}
+                        Image, 0x1155daf80, {{222.4, 581.1}, {96.3, 55.7}}
+                        Image, 0x1155db0c0, {{239.0, 599.7}, {62.3, 19.7}}
+                Icon, 0x1155db200, {{335.0, 526.7}, {72.0, 94.7}}, identifier: 'News', label: 'News'
+                  Other, 0x1155db340, {{337.0, 528.7}, {68.0, 82.0}}
+                    Other, 0x1155db480, {{337.0, 528.7}, {68.0, 68.0}}
+                      Other, 0x1155db5c0, {{337.0, 528.7}, {68.0, 68.0}}
+                        Other, 0x1155db700, {{337.0, 528.7}, {68.0, 68.0}}
+                    Other, 0x1155db840, {{346.7, 599.7}, {48.0, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155db980, {{346.7, 599.7}, {48.0, 19.7}}
+                        Image, 0x1155dbac0, {{330.1, 581.1}, {82.0, 55.7}}
+                        Image, 0x1155dbc00, {{346.7, 599.7}, {48.0, 19.7}}
+                Icon, 0x1155dbd40, {{33.0, 635.3}, {72.0, 94.7}}, identifier: 'Plans', label: 'Plans'
+                  Other, 0x1155dbe80, {{35.0, 637.3}, {68.0, 82.0}}
+                    Other, 0x1155e4000, {{35.0, 637.3}, {68.0, 68.0}}
+                      Other, 0x1155e4140, {{35.0, 637.3}, {68.0, 68.0}}
+                        Other, 0x1155e4280, {{35.0, 637.3}, {68.0, 68.0}}
+                    Other, 0x1155e43c0, {{45.0, 708.3}, {47.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155e4500, {{45.0, 708.3}, {47.3, 19.7}}
+                        Image, 0x1155e4640, {{28.1, 689.7}, {81.7, 55.7}}
+                        Image, 0x1155e4780, {{45.0, 708.3}, {47.3, 19.7}}
+                Icon, 0x1155e48c0, {{133.7, 635.3}, {72.0, 94.7}}, identifier: 'Santé', label: 'Santé'
+                  Other, 0x1155e4a00, {{135.7, 637.3}, {68.0, 82.0}}
+                    Other, 0x1155e4b40, {{135.7, 637.3}, {68.0, 68.0}}
+                      Other, 0x1155e4c80, {{135.7, 637.3}, {68.0, 68.0}}
+                        Other, 0x1155e4dc0, {{135.7, 637.3}, {68.0, 68.0}}
+                    Other, 0x1155e4f00, {{144.7, 708.3}, {49.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155e5040, {{144.7, 708.3}, {49.3, 19.7}}
+                        Image, 0x1155e5180, {{127.7, 689.7}, {83.7, 55.7}}
+                        Image, 0x1155e52c0, {{144.7, 708.3}, {49.3, 19.7}}
+                Icon, 0x1155e5400, {{234.3, 635.3}, {72.0, 94.7}}, identifier: 'Cartes', label: 'Cartes'
+                  Other, 0x1155e5540, {{236.3, 637.3}, {68.0, 82.0}}
+                    Other, 0x1155e5680, {{236.3, 637.3}, {68.0, 68.0}}
+                      Other, 0x1155e57c0, {{236.3, 637.3}, {68.0, 68.0}}
+                        Other, 0x1155e5900, {{236.3, 637.3}, {68.0, 68.0}}
+                    Other, 0x1155e5a40, {{243.0, 708.3}, {54.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155e5b80, {{243.0, 708.3}, {54.3, 19.7}}
+                        Image, 0x1155e5cc0, {{226.4, 689.7}, {88.3, 55.7}}
+                        Image, 0x1155e5e00, {{243.0, 708.3}, {54.3, 19.7}}
+                Icon, 0x1155e5f40, {{334.0, 635.3}, {73.3, 94.7}}, identifier: 'Réglages', label: 'Réglages'
+                  Other, 0x1155e6080, {{337.0, 637.3}, {68.0, 82.0}}
+                    Other, 0x1155e61c0, {{337.0, 637.3}, {68.0, 68.0}}
+                      Other, 0x1155e6300, {{337.0, 637.3}, {68.0, 68.0}}
+                        Other, 0x1155e6440, {{337.0, 637.3}, {68.0, 68.0}}
+                    Other, 0x1155e6580, {{336.0, 708.3}, {69.3, 19.7}}, identifier: 'label-view'
+                      Other, 0x1155e66c0, {{336.0, 708.3}, {69.3, 19.7}}
+                        Image, 0x1155e6800, {{319.4, 689.7}, {103.3, 55.7}}
+                        Image, 0x1155e6940, {{336.0, 708.3}, {69.3, 19.7}}
+              Icon, 0x1155e6a80, {{0.0, 0.0}, {0.0, 0.0}}
+                Icon, 0x1155e6bc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Fitness', label: 'Fitness'
+                Icon, 0x1155e6d00, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Watch', label: 'Watch'
+                Icon, 0x1155e6e40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Contacts', label: 'Contacts'
+                Icon, 0x1155e6f80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Fichiers', label: 'Fichiers'
+                Icon, 0x1155e70c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Aperçu', label: 'Aperçu'
+                Icon, 0x1155e7200, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Utilitaires', label: 'dossier Utilitaires'
+                  Icon, 0x1155e7340, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Mots de passe', label: 'Mots de passe'
+                  Icon, 0x1155e7480, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Raccourcis', label: 'Raccourcis'
+                Icon, 0x1155e75c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'Caluire-et-Sortir', label: 'Caluire-et-Sortir'
+                Icon, 0x1155e7700, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'CapturesStore-Runner', label: 'CapturesStore-Runner'
+              Other, 0x1155e7840, {{170.3, 763.7}, {99.3, 30.0}}, identifier: 'spotlight-pill', label: 'Rechercher', value: Page 1 sur 2
+                PageIndicator, 0x1155e7980, {{170.3, 763.7}, {99.3, 35.0}}, identifier: 'Page control', value: Page 1 sur 2
+                Other, 0x1155e7ac0, {{170.3, 763.7}, {99.3, 30.0}}, identifier: 'spotlight-pill'
+                  Other, 0x1155e7c00, {{170.3, 763.7}, {99.3, 30.0}}
+                    Image, 0x1155e7d40, {{182.0, 773.0}, {11.3, 10.7}}, identifier: 'magnifyingglass', label: 'Rechercher'
+                    StaticText, 0x1155e7e80, {{196.3, 771.3}, {61.7, 14.3}}, label: 'Recherche'
+              Other, 0x1155e8000, {{0.0, 821.7}, {440.0, 134.3}}
+                Other, 0x1155e8140, {{17.0, 821.7}, {406.0, 117.3}}
+                  Other, 0x1155e8280, {{0.0, 821.7}, {440.0, 117.3}}, label: 'Dock'
+                    Other, 0x1155e83c0, {{0.0, 821.7}, {440.0, 117.3}}
+                    Icon, 0x1155e8500, {{136.0, 844.3}, {72.0, 72.0}}, identifier: 'Safari', label: 'Safari'
+                      Other, 0x1155e8640, {{138.0, 846.3}, {68.0, 68.0}}
+                        Other, 0x1155e8780, {{138.0, 846.3}, {68.0, 68.0}}
+                          Other, 0x1155e88c0, {{138.0, 846.3}, {68.0, 68.0}}
+                            Other, 0x1155e8a00, {{138.0, 846.3}, {68.0, 68.0}}
+                    Icon, 0x1155e8b40, {{232.0, 844.3}, {72.0, 72.0}}, identifier: 'Messages', label: 'Messages'
+                      Other, 0x1155e8c80, {{234.0, 846.3}, {68.0, 68.0}}
+                        Other, 0x1155e8dc0, {{234.0, 846.3}, {68.0, 68.0}}
+                          Other, 0x1155e8f00, {{234.0, 846.3}, {68.0, 68.0}}
+                            Other, 0x1155e9040, {{234.0, 846.3}, {68.0, 68.0}}
+          Other, 0x1155e9180, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155e92c0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155e9400, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1155e9540, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1155e9680, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x1155e97c0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1155e9900, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1155e9a40, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155e9b80, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155e9cc0, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1155e9e00, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1155e9f40, {{0.0, 0.0}, {440.0, 956.0}}
+                    Other, 0x1155ea080, {{0.0, 0.0}, {440.0, 956.0}}
+                Other, 0x1155ea1c0, {{0.0, 0.0}, {440.0, 956.0}}
+                  Other, 0x1155ea300, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155ea440, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155ea580, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155ea6c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155ea800, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155ea940, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155eaa80, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155eabc0, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1155ead00, {{157.3, 14.0}, {125.3, 36.7}}
+            Other, 0x1155eae40, {{157.3, 14.0}, {125.3, 36.7}}
+    Window, 0x1155eaf80, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155eb0c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155eb200, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1155eb340, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155eb480, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155eb5c0, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155eb700, {{157.3, 14.0}, {125.3, 36.7}}
+                Other, 0x1155eb840, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155eb980, {{158.3, 15.0}, {123.3, 34.7}}
+          Other, 0x1155ebac0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155ebc00, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155ebd40, {{157.3, 14.0}, {125.3, 36.7}}
+            Other, 0x1155ebe80, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155ec000, {{158.0, 14.7}, {124.0, 35.3}}
+          Other, 0x1155ec140, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155ec280, {{157.3, 14.0}, {125.3, 36.7}}
+              Other, 0x1155ec3c0, {{147.3, 10.0}, {145.3, 52.0}}
+              Other, 0x1155ec500, {{157.3, 14.0}, {125.3, 36.7}}
+                Other, 0x1155ec640, {{157.3, 14.0}, {125.3, 36.7}}
+                  Other, 0x1155ec780, {{157.3, 14.0}, {125.3, 36.7}}
+          Other, 0x1155ec8c0, {{237.0, 28.0}, {9.0, 9.0}}
+    Window, 0x1155eca00, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155ecb40, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155ecc80, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1155ecdc0, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155ecf00, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed040, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed180, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed2c0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed400, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed540, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed680, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ed7c0, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155ed900, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1155eda40, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155edb80, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155edcc0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ede00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155edf40, {{0.0, 0.0}, {440.0, 956.0}}
+          Other, 0x1155ee080, {{0.0, 0.0}, {440.0, 956.0}}
+            Other, 0x1155ee1c0, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ee300, {{0.0, 0.0}, {440.0, 956.0}}
+              Other, 0x1155ee440, {{0.0, 0.0}, {440.0, 956.0}}
+    Window (Main), 0x1155ee580, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155ee6c0, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155ee800, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155ee940, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155eea80, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155eebc0, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155eed00, {{0.0, 0.0}, {440.0, 956.0}}
+        Other, 0x1155eee40, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155eef80, {{0.0, 0.0}, {146.7, 318.7}}
+      Other, 0x1155ef0c0, {{0.0, 0.0}, {146.7, 318.7}}
+        Other, 0x1155ef200, {{0.0, 0.0}, {146.7, 318.7}}
+    Window, 0x1155ef340, {{0.0, 0.0}, {440.0, 956.0}}
+      StatusBar, 0x1155ef480, {{0.0, 0.0}, {440.0, 54.0}}
+        Other, 0x1155ef5c0, {{0.0, 0.0}, {440.0, 54.0}}
+          Other, 0x1155ef700, {{0.0, 0.0}, {440.0, 54.0}}
+            StaticText, 0x1155ef840, {{59.3, 22.0}, {48.3, 21.7}}, label: '09:46'
+            Other, 0x1155ef980, {{312.3, 25.3}, {21.7, 13.7}}, label: 'Données cellulaires', value: 4 sur 4 barres, in...
+            Other, 0x1155efac0, {{341.3, 25.0}, {19.7, 14.0}}, identifier: '3 sur 3 barres Wi-Fi', value: SSID, 3 sur 3 barr...
+            Other, 0x1155efc00, {{368.3, 25.0}, {31.3, 14.3}}, label: 'Charge de la batterie : 100 %'
+    Window, 0x1155efd40, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155efe80, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155f0000, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155f0140, {{0.0, 0.0}, {440.0, 956.0}}
+    Window, 0x1155f0280, {{0.0, 0.0}, {440.0, 956.0}}
+      Other, 0x1155f03c0, {{0.0, 0.0}, {440.0, 956.0}}
+Path to element:
+ →Application, 0x115b73ac0, pid: 2971, label: ' '
+Query chain:
+ →Find: Application 'com.apple.springboard'
+  Output: {
+    Application, 0x1155f0500, pid: 2971, label: ' '
+  }

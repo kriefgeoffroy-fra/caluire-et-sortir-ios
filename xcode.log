@@ -1,0 +1,18 @@
+/Applications/Xcode_26.0.1.app
+/Applications/Xcode_26.0.app -> Xcode_26.0.1.app
+/Applications/Xcode_26.1.1.app
+/Applications/Xcode_26.1.app -> Xcode_26.1.1.app
+/Applications/Xcode_26.2.0.app -> Xcode_26.2.app
+/Applications/Xcode_26.2.app
+/Applications/Xcode_26.3.0.app -> Xcode_26.3.app
+/Applications/Xcode_26.3.app
+/Applications/Xcode_26.4.1.app
+/Applications/Xcode_26.4.app -> Xcode_26.4.1.app
+/Applications/Xcode_26.5.0.app -> Xcode_26.5.app
+/Applications/Xcode_26.5.app
+/Applications/Xcode_26.6.0.app -> Xcode_26.6.app
+/Applications/Xcode_26.6.app
+/Applications/Xcode.app -> Xcode_26.6.app
+Xcode 26.6
+Build version 17F113
+::warning::Xcode 26 sur cette machine : Apple demandera Xcode 27 à partir d'avril 2027. Prendre la machine xcode-27.

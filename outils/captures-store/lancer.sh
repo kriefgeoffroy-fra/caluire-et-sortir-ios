@@ -39,11 +39,14 @@ for _ in $(seq 1 30); do
 done
 if [ "$pret" = 0 ]; then echo "::error::Le site servi par ce Mac ne répond pas."; cat "$SORTIE/serveur.log"; exit 1; fi
 
-# ----- ce que l'essai doit savoir : MMJJhhmmAAAA, la forme de « date »
+# ----- ce que l'essai doit savoir : l'horloge du Mac (MMJJhhmmAAAA, la forme de « date »), puis la barre d'état
 python3 - "$JOUR" "$FICHE" "$CLOCHES" > "$ORDRES/reglages.json" <<'FIN'
-import json, sys
-a, m, j = sys.argv[1].split('-')
-print(json.dumps({'matin': f'{m}{j}0941{a}', 'soir': f'{m}{j}1800{a}', 'fiche': sys.argv[2], 'cloches': sys.argv[3]}))
+import datetime, json, sys, zoneinfo
+jour = datetime.date.fromisoformat(sys.argv[1])
+def moment(h, m):
+    d = datetime.datetime(jour.year, jour.month, jour.day, h, m, tzinfo=zoneinfo.ZoneInfo('Europe/Paris'))
+    return d.strftime('%m%d%H%M%Y ') + d.isoformat(timespec='milliseconds')
+print(json.dumps({'matin': moment(9, 41), 'soir': moment(18, 0), 'fiche': sys.argv[2], 'cloches': sys.argv[3]}))
 FIN
 
 # ----- l'iPhone : le plus grand « Pro Max » du dernier iOS installé, en français

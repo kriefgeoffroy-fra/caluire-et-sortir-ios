@@ -1,7 +1,7 @@
 import XCTest
 
 /// Les écrans de l'appli pour les captures de l'App Store, pris dans un iPhone 6,9 pouces simulé : l'accueil, l'agenda,
-/// une fiche, les lieux, un vrai rappel sur l'écran verrouillé, le widget posé sur l'écran d'accueil, la météo.
+/// des fiches, les lieux, les résultats, un vrai rappel sur l'écran verrouillé, le widget posé sur l'écran d'accueil.
 /// L'iPhone est mis au jour choisi (JOUR, dans lancer.sh) ; les rendez-vous sont ceux de l'agenda en ligne, et la page
 /// n'a plus ses mentions de la bêta (serveur.py). Le Mac fait le reste : ouvrir l'appli, envoyer le rappel, avancer
 /// l'horloge, prendre la capture (mac.py, commun avec l'essai des rappels).
@@ -13,7 +13,8 @@ final class CapturesStore: XCTestCase {
     @MainActor private lazy var accueil = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     @MainActor private lazy var appli = XCUIApplication(bundleIdentifier: "fr.caluireetsortir.app")
 
-    /// Ce que lancer.sh a choisi : le jour en horloge du Mac, le rendez-vous de la fiche, les cloches posées.
+    /// Ce que lancer.sh a choisi : le matin et le soir du jour montré (horloge du Mac, puis barre d'état), le rendez-vous
+    /// de la fiche, les cloches posées.
     private struct Choix: Decodable {
         let matin: String
         let soir: String
@@ -61,12 +62,6 @@ final class CapturesStore: XCTestCase {
         Thread.sleep(forTimeInterval: pause)
         geste?()
         auMac("capture \(nom)")
-    }
-
-    @MainActor
-    private func toucher(_ x: CGFloat, _ y: CGFloat) {
-        appli.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
-        Thread.sleep(forTimeInterval: 3)
     }
 
     /// Le premier élément touchable dont le nom est l'un de ceux-là (iOS change ses mots d'une version à l'autre).
@@ -144,18 +139,30 @@ final class CapturesStore: XCTestCase {
         etape("widget-7")
     }
 
-    /// Le rappel de la veille sur l'écran verrouillé, à l'heure où il part, puis ses boutons.
+    /// Le rappel de la veille sur l'écran verrouillé, à l'heure où il part, puis ses boutons. L'écran verrouillé
+    /// s'assombrit tout seul (écran toujours allumé) : un toucher, puis le bouton latéral, le rallument ; une prise à chaque fois.
     @MainActor
     private func rappel(_ choix: Choix) {
+        let lateral = NSSelectorFromString("pressLockButton")
         XCUIDevice.shared.press(.home)
         Thread.sleep(forTimeInterval: 1)
-        XCTAssertTrue(auMac("horloge \(choix.soir) 18:00"), "l'horloge du Mac n'a pas bougé")
+        XCTAssertTrue(auMac("horloge \(choix.soir)"), "l'horloge du Mac n'a pas bougé")
         Thread.sleep(forTimeInterval: 3)
-        XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
+        XCUIDevice.shared.perform(lateral)
         Thread.sleep(forTimeInterval: 4)
         XCTAssertTrue(auMac("rappel veille"), "le rappel n'est pas parti")
-        Thread.sleep(forTimeInterval: 3)
-        auMac("capture 2-rappel")
+        auMac("capture 2-rappel-a")
+        Thread.sleep(forTimeInterval: 1.5)
+        auMac("capture 2-rappel-b")
+        accueil.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.42)).tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        auMac("capture 2-rappel-c")
+        XCUIDevice.shared.perform(lateral)
+        Thread.sleep(forTimeInterval: 1.5)
+        auMac("capture 2-rappel-d")
+        XCUIDevice.shared.perform(lateral)
+        Thread.sleep(forTimeInterval: 1.5)
+        auMac("capture 2-rappel-e")
         etape("rappel")
         let bandeau = accueil.descendants(matching: .any).matching(identifier: "NotificationShortLookView").firstMatch
         guard bandeau.waitForExistence(timeout: 10) else { XCTFail("rappel : pas de notification à l'écran"); return }
@@ -179,26 +186,22 @@ final class CapturesStore: XCTestCase {
         }
         auMac("attendre 150 page :", delai: 200)
 
-        // la météo se prend à la vraie date : la prévision ne va pas plus loin qu'une semaine
-        auMac("etat 09:41")
-        ecran("7-meteo", "/") { [self] in toucher(0.2, 0.093) }
-        ecran("7-meteo-accueil", "/")
-
-        XCTAssertTrue(auMac("horloge \(choix.matin) 09:41"), "l'horloge du Mac n'a pas bougé")
+        XCTAssertTrue(auMac("horloge \(choix.matin)"), "l'horloge du Mac n'a pas bougé")
         Thread.sleep(forTimeInterval: 2)
         ecran("1-accueil", "/", cloches: choix.cloches)
-        ecran("1-accueil-suite", "/", cloches: choix.cloches) { [self] in
-            appli.swipeUp(velocity: .slow)
-            Thread.sleep(forTimeInterval: 4)
+        // la carte à la une en entier, entre l'en-tête et les onglets
+        ecran("1-accueil-carte", "/", cloches: choix.cloches) { [self] in
+            let depart = appli.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.78))
+            let arrivee = appli.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.60))
+            depart.press(forDuration: 0.05, thenDragTo: arrivee, withVelocity: .slow, thenHoldForDuration: 0.4)
+            Thread.sleep(forTimeInterval: 3)
         }
         ecran("3-fiche", "/?e=" + choix.fiche, cloches: choix.cloches)
         ecran("3-fiche-voeux", "/?e=ville-11676", cloches: choix.cloches)
         ecran("3-fiche-concert", "/?e=radiant-laurent-voulzy-2-20270113", cloches: choix.cloches)
         ecran("4-agenda", "/?onglet=agenda", themes: "sport,culture", cloches: choix.cloches)
-        ecran("4-agenda-demain", "/?onglet=agenda&jour=2027-01-10", themes: "sport,culture", cloches: choix.cloches)
-        ecran("4-agenda-sauf", "/?onglet=agenda", themes: "cinema", mode: "sauf", cloches: choix.cloches)
         ecran("5-lieux", "/?onglet=lieux", cloches: choix.cloches)
-        ecran("8-widget-onglet", "/?onglet=widget", cloches: choix.cloches)
+        ecran("9-resultats", "/?onglet=resultats", cloches: choix.cloches)
         widget()
         rappel(choix)
     }

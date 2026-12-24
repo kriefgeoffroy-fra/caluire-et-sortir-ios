@@ -209,7 +209,9 @@ class Site(http.server.BaseHTTPRequestHandler):
                 self.close_connection = True
                 return
             for avant, apres in (('<span class="demo">Bêta</span>', ''), (' (bêta)</title>', '</title>'),
-                                 ('Version bêta non officielle', 'Application non officielle')):
+                                 ('Version bêta non officielle', 'Application non officielle'),
+                                 # le titre d'une affiche avec image, que Safari coupait (corrigé avec la fin de la bêta)
+                                 ('overflow: hidden; font-size: calc(var(--u) * 1.5); }', 'overflow: hidden; text-wrap: wrap; font-size: calc(var(--u) * 1.5); }')):
                 if avant.encode() not in corps:
                     self.log_message('mention absente de la page : %s', avant)
                 corps = corps.replace(avant.encode(), apres.encode())

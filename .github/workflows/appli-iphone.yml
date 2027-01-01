@@ -96,13 +96,6 @@ jobs:
           outils/simulateur.sh "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/OnSort.app" \
             "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/simulateur.log"
 
-      - name: Enquête sur les icônes de l'onglet Lieux (provisoire)
-        if: ${{ !cancelled() && steps.simulateur.outcome == 'success' }}
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          outils/enquete-lieux.sh "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/OnSort.app" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/enquete.log"
-
       - name: Essai au doigt, et widget posé
         if: ${{ !cancelled() && steps.simulateur.outcome == 'success' }}
         run: |

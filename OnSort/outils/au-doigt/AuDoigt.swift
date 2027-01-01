@@ -70,9 +70,16 @@ final class AuDoigt: XCTestCase {
         XCTAssertFalse(dansLaPage("Caluire").exists, "Caluire est proposée : elle a son appli à elle")
         Thread.sleep(forTimeInterval: 2)
         ecully.tap()
+        Thread.sleep(forTimeInterval: 1.5)
+        // Rillieux est plus bas, en partie sous le bouton « Ouvrir Écully » : la liste glisse d'abord, comme sous un doigt
+        appli.swipeUp(velocity: .slow)
+        Thread.sleep(forTimeInterval: 2)
+        photo("1-liste-descendue")
         rillieux.tap()
         let ouvrir = dansLaPage("Ouvrir mes 2 villes")
-        XCTAssertTrue(ouvrir.waitForExistence(timeout: 15), "deux villes touchées ne sont pas choisies")
+        let deux = ouvrir.waitForExistence(timeout: 15)
+        if !deux { photo("echec-deux-villes") }
+        XCTAssertTrue(deux, "deux villes touchées ne sont pas choisies")
         Thread.sleep(forTimeInterval: 1)
         photo("1-villes-choisies")
         ouvrir.tap()

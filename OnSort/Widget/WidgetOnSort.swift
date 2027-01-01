@@ -15,10 +15,22 @@ struct FournisseurWidget: TimelineProvider {
         EntreeWidget(date: Date(), contenu: DonneesWidget.exemple())
     }
 
+    /// La galerie des widgets, et l'instant où l'on en pose un. Tant qu'aucun n'est posé, rien n'a été téléchargé : on va chercher les vrais
+    /// rendez-vous, deux secondes et demie au plus, pour ne pas y montrer trois cartes vides.
     func getSnapshot(in context: Context, completion: @escaping (EntreeWidget) -> Void) {
-        let maintenant = Date()
-        let rien = DonneesWidget.enCache.0 == nil
-        completion(EntreeWidget(date: maintenant, contenu: rien ? DonneesWidget.exemple(a: maintenant) : DonneesWidget.contenuEnCache(a: maintenant)))
+        Task {
+            if DonneesWidget.enCache.0 == nil {
+                await withTaskGroup(of: Void.self) { groupe in
+                    groupe.addTask { await DonneesWidget.telecharger() }
+                    groupe.addTask { try? await Task.sleep(nanoseconds: 2_500_000_000) }
+                    await groupe.next()
+                    groupe.cancelAll()
+                }
+            }
+            let maintenant = Date()
+            let rien = DonneesWidget.enCache.0 == nil
+            completion(EntreeWidget(date: maintenant, contenu: rien ? DonneesWidget.exemple(a: maintenant) : DonneesWidget.contenuEnCache(a: maintenant)))
+        }
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<EntreeWidget>) -> Void) {

@@ -152,6 +152,11 @@ class Iphone:
             time.sleep(2)
         raise RuntimeError(f'« {motif} » absent du journal au bout de {secondes} s')
 
+    def accueil_neuf(self):
+        """L'écran d'accueil relancé, pour que l'icône de Calendrier prenne la date du Mac."""
+        simctl('spawn', self.udid, 'launchctl', 'stop', 'com.apple.SpringBoard')
+        time.sleep(20)
+
     def heure(self, quand):
         simctl('status_bar', self.udid, 'override', '--time', datetime.datetime.fromisoformat(quand).strftime('%H:%M') if quand else '9:41')
 
@@ -183,9 +188,10 @@ def le_widget(t, s, sortie, fabrication):
     t.ouvrir('-essai-villes', ':'.join(s['villes']), ESSAI_WIDGET=json.dumps(jour, ensure_ascii=False))
     t.attendre('page :')
     time.sleep(3)
-    t.heure(quand)
     shutil.rmtree(PHOTOS, ignore_errors=True)
     with a_l_heure(quand):
+        t.accueil_neuf()
+        t.heure(quand)
         with open(os.path.join(sortie, 'widget.log'), 'w') as journal:
             r = subprocess.run(['xcodebuild', 'test-without-building', '-project', 'OnSort.xcodeproj', '-scheme', 'AuDoigt', '-destination', 'id=' + t.udid, '-derivedDataPath', fabrication,
                                 '-only-testing:AuDoigt/AuDoigt/testImage'], stdout=journal, stderr=subprocess.STDOUT)
@@ -204,6 +210,9 @@ def main():
         scenes = [s for s in json.load(f) if not noms or s['nom'] in noms]
     t = Iphone(os.path.join(fabrication, 'Build', 'Products', 'Debug-iphonesimulator', 'OnSort.app'))
     t.neuve()
+    # l'iPhone simulé vient de démarrer et finit de s'installer : la première page y prend plusieurs minutes, les suivantes quelques secondes
+    t.ouvrir()
+    t.attendre('page :', 900)
     ratees = []
     # le widget en dernier : poser le sien change l'écran d'accueil, et l'horloge
     for s in sorted(scenes, key=lambda s: s.get('onglet') == 'widget'):

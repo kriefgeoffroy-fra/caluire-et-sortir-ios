@@ -39,9 +39,10 @@ lignes() { # le journal de l'appli lancée
     --predicate "subsystem == \"$PAQUET\" AND processID == $PID" 2>/dev/null || true
 }
 # attend qu'une ligne du journal de l'appli lancée contienne le motif (au plus $2 secondes), puis laisse $3 secondes
-# à l'affichage : un Mac lent met plus de 30 secondes à charger la page, une pause fixe capturait un écran vide
+# à l'affichage : un Mac lent met plus de 30 secondes à charger la page, une pause fixe capturait un écran vide. Juste après
+# son démarrage, l'iPhone simulé finit de s'installer : la première page y prend plusieurs minutes (essai du 01/01/2027)
 attendre() {
-  local motif="$1" fin=$((SECONDS + ${2:-120})) dit
+  local motif="$1" fin=$((SECONDS + ${2:-240})) dit
   while [ "$SECONDS" -lt "$fin" ]; do
     dit=$(lignes)
     if grep -qF -- "$motif" <<< "$dit"; then
@@ -50,7 +51,7 @@ attendre() {
     fi
     sleep 3
   done
-  echo "::warning::« $motif » absent du journal au bout de ${2:-120} s (processus $PID)"
+  echo "::warning::« $motif » absent du journal au bout de ${2:-240} s (processus $PID)"
 }
 journal_a() { local dit; dit=$(lignes); grep -qF -- "$1" <<< "$dit"; }
 capture() { xcrun simctl io "$UDID" screenshot "$SORTIE/$1.png"; }
@@ -71,7 +72,7 @@ PY
 
 # 1. Le premier lancement : le choix des villes, et Caluire n'y est pas
 ouvrir
-attendre "page :" 120 8
+attendre "page :" 900 8
 page "le choix des villes s'ouvre, sans Caluire" 'p["choix"] and len(p["villes"]) >= 9 and "caluire" not in p["villes"]'
 page "la page a son pont, pas de notifications, et l'appli compte pour installée" 'p["pont"] and not p["push"] and p["permission"] is None and p["installee"]'
 capture 1-choix-des-villes

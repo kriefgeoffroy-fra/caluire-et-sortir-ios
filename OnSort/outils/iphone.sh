@@ -38,6 +38,6 @@ xcrun simctl bootstatus "$UDID" -b >&2
 xcrun simctl ui "$UDID" appearance light >&2 || true
 xcrun simctl ui "$UDID" content_size large >&2 || true
 xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
-  --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 >&2 || true
+  --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100 >&2 || true
 echo "Simulateur : $(xcrun simctl list devices | grep "$UDID" | head -1)" >&2
 echo "$UDID"

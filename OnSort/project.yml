@@ -1,0 +1,75 @@
+# Projet Xcode de l'appli iPhone « On sort » (onsorta.fr/appli), fabriqué par XcodeGen (xcodegen generate) : le projet
+# lui-même (OnSort.xcodeproj) ne se garde pas, il se refait à chaque fabrication.
+# L'équipe Apple (DEVELOPMENT_TEAM) et les profils App Store (PROFIL_APPLI, PROFIL_WIDGET, un par cible) se donnent à la
+# fabrication signée, pas ici.
+# Deux cibles : l'appli, et son widget de l'écran d'accueil (extension WidgetKit, dossier Widget), qui partagent le
+# groupe d'applis group.fr.onsorta.app ; l'appli compile aussi les données et le dessin du widget (numéro du
+# widget, aperçus des essais du simulateur).
+name: OnSort
+options:
+  bundleIdPrefix: fr.onsorta
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: fr
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  OnSort:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - pont.js
+      - path: App/pont.js
+        buildPhase: resources
+      - path: Widget/DonneesWidget.swift
+      - path: Widget/VuesWidget.swift
+    dependencies:
+      - target: OnSortWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.onsorta.app
+        PRODUCT_NAME: OnSort
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: App/OnSort.entitlements
+        CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(PROFIL_APPLI)"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+  OnSortWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.onsorta.app.widget
+        PRODUCT_NAME: OnSortWidget
+        INFOPLIST_FILE: Widget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Widget/OnSortWidget.entitlements
+        CODE_SIGN_STYLE: Automatic
+        PROVISIONING_PROFILE_SPECIFIER: "$(PROFIL_WIDGET)"
+        SKIP_INSTALL: YES
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+schemes:
+  OnSort:
+    build:
+      targets:
+        OnSort: all
+    run:
+      config: Debug
+    archive:
+      config: Release

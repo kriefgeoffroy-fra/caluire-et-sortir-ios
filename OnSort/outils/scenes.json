@@ -5,4 +5,4 @@
  {"nom": "4-fiche", "villes": ["ecully"], "q": "?e=v-ecully-ville-6480", "quand": "2027-01-25T10:30"},
  {"nom": "5-lieux", "villes": ["rillieux-la-pape", "ecully"], "onglet": "lieux", "quand": "2027-01-13T10:30"},
  {"nom": "6-widget", "villes": ["ecully", "fontaines-sur-saone", "rillieux-la-pape"], "onglet": "widget", "quand": "2027-01-15T10:30"},
- {"nom": "7-balades", "villes": ["saint-cyr-au-mont-d-or"], "onglet": "lieux", "filtre": "balades", "quand": "2027-01-13T10:30"}]
+ {"nom": "7-balades", "villes": ["saint-cyr-au-mont-d-or", "collonges-au-mont-d-or"], "onglet": "lieux", "filtre": "balades", "quand": "2027-01-13T10:30"}]

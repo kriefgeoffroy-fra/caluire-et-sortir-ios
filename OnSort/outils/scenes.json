@@ -1,8 +1,8 @@
 [{"nom": "1-villes", "villes": [], "prendre": ["ecully", "limonest"]},
- {"nom": "2-accueil", "villes": ["ecully", "fontaines-sur-saone", "rillieux-la-pape"], "quand": "2027-01-15T17:30"},
- {"nom": "2-affiche", "villes": ["ecully", "fontaines-sur-saone", "rillieux-la-pape"], "quand": "2027-01-15T17:30", "haut": 112},
- {"nom": "3-agenda", "villes": ["ecully", "fontaines-sur-saone", "rillieux-la-pape"], "onglet": "agenda", "theme": "cinema", "sauf": true, "quand": "2027-01-15T10:30", "jour": "2027-01-15"},
- {"nom": "4-fiche", "villes": ["saint-didier-au-mont-d-or", "ecully"], "q": "?e=v-saint-didier-au-mont-d-or-ville-43848", "quand": "2027-01-27T10:30"},
+ {"nom": "2-accueil", "villes": ["champagne-au-mont-d-or"], "une": "Et si les", "quand": "2027-01-15T17:30"},
+ {"nom": "2-affiche", "villes": ["champagne-au-mont-d-or"], "une": "Et si les", "quand": "2027-01-15T17:30", "haut": 140},
+ {"nom": "3-agenda", "villes": ["limonest", "sathonay-camp", "sathonay-village"], "onglet": "agenda", "theme": "cinema", "sauf": true, "quand": "2027-01-23T09:30", "jour": "2027-01-23"},
+ {"nom": "4-fiche", "villes": ["ecully"], "q": "?e=v-ecully-ville-6480", "quand": "2027-01-25T10:30"},
  {"nom": "5-lieux", "villes": ["rillieux-la-pape", "ecully"], "onglet": "lieux", "quand": "2027-01-13T10:30"},
  {"nom": "6-widget", "villes": ["ecully", "fontaines-sur-saone", "rillieux-la-pape"], "onglet": "widget", "quand": "2027-01-15T10:30"},
  {"nom": "7-balades", "villes": ["saint-cyr-au-mont-d-or"], "onglet": "lieux", "filtre": "balades", "quand": "2027-01-13T10:30"}]

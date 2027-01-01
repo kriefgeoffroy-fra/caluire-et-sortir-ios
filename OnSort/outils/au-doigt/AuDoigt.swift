@@ -67,8 +67,7 @@ final class AuDoigt: XCTestCase {
             photo("echec-villes")
             return XCTFail("le choix des villes ne s'ouvre pas au premier lancement")
         }
-        // une ville se dit par son nom entier ; « Caluire-et-Sortir », elle, peut s'y lire : c'est l'appli de ceux qui la cherchent
-        XCTAssertFalse(dansLaPage("Caluire-et-Cuire").exists, "Caluire est proposée : elle a son appli à elle")
+        XCTAssertFalse(dansLaPage("Caluire").exists, "Caluire est proposée : elle a son appli à elle")
         Thread.sleep(forTimeInterval: 2)
         ecully.tap()
         Thread.sleep(forTimeInterval: 1.5)

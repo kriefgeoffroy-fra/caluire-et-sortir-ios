@@ -61,7 +61,7 @@ def du_widget(e, noms):
         duree = datetime.timedelta(minutes=120 if 'sport' in e.get('themes', []) else 90)
         fin = (datetime.datetime.fromisoformat(e['debut'][:16]) + duree).strftime('%Y-%m-%dT%H:%M')
     lieu, chez, villes = (e.get('lieu') or '').split(',')[0].strip(), noms.get(e['v'], ''), [v for v in e.get('villes') or [e['v']] if v in noms]
-    if chez and chez != lieu and len(villes) > 1:
+    if len(villes) > 1 and chez not in lieu:   # « Ciné-Rillieux » dit déjà Rillieux
         lieu = f'{lieu}, {chez}'.lstrip(', ')
     return {'id': e['id'], 'titre': e['titre'], 'debut': e['debut'][:16], 'fin': fin, **({'lieu': lieu} if lieu else {}), **({'theme': e['themes'][0]} if e.get('themes') else {}),
             **({} if horaire else {'journee': True}), **({'annule': True} if e.get('annule') else {}), **({'retire': True} if e.get('retire') else {}), 'villes': villes}

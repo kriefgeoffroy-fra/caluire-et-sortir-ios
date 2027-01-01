@@ -12,9 +12,14 @@ PHOTOS=/tmp/on-sort-au-doigt
 mkdir -p "$SORTIE"
 rm -rf "$PHOTOS"
 UDID=$("$ICI/../iphone.sh")
+neuve() { xcrun simctl uninstall "$UDID" "$PAQUET" 2>/dev/null || true; xcrun simctl install "$UDID" "$FABRICATION/Build/Products/Debug-iphonesimulator/OnSort.app"; }
+# une ouverture pour rien : un iPhone simulé qui vient de démarrer met plusieurs minutes à montrer sa première page, plus que l'essai n'attend
+neuve
+xcrun simctl launch "$UDID" "$PAQUET" > /dev/null
+fin=$((SECONDS + 900))
+until xcrun simctl spawn "$UDID" log show --last 5m --style compact --predicate "subsystem == \"$PAQUET\"" 2>/dev/null | grep -qF "page :" || [ "$SECONDS" -ge "$fin" ]; do sleep 5; done
 # tout juste installée : ni villes, ni rien d'un essai d'avant
-xcrun simctl uninstall "$UDID" "$PAQUET" 2>/dev/null || true
-xcrun simctl install "$UDID" "$FABRICATION/Build/Products/Debug-iphonesimulator/OnSort.app"
+neuve
 code=0
 xcodebuild test-without-building -project OnSort.xcodeproj -scheme AuDoigt -destination "id=$UDID" -derivedDataPath "$FABRICATION" \
   -only-testing:AuDoigt/AuDoigt/testVilles -only-testing:AuDoigt/AuDoigt/testWidget \

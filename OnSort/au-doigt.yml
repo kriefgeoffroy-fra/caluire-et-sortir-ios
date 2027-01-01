@@ -1,0 +1,25 @@
+# Le projet de l'appli (project.yml), plus l'essai au doigt (outils/au-doigt), que l'outil d'essai d'Apple joue dans l'iPhone simulé. À part, pour
+# que la fabrication envoyée à Apple ne le connaisse pas : xcodegen generate --spec au-doigt.yml
+include:
+  - project.yml
+targets:
+  AuDoigt:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: outils/au-doigt/AuDoigt.swift
+    dependencies:
+      - target: OnSort
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.onsorta.audoigt
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  AuDoigt:
+    build:
+      targets:
+        OnSort: all
+        AuDoigt: [test]
+    test:
+      config: Debug
+      targets: [AuDoigt]

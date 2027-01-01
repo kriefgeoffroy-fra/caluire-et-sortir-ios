@@ -52,10 +52,13 @@ struct VueWidget: View {
                 let n = places.jour, r = places.rappels
                 ForEach(contenu.aujourdhui.prefix(n)) { l in lien(l) { LigneWidget(ligne: l) } }
                 if r > 0 {
-                    Link(destination: DonneesWidget.lienAppli("?onglet=rappels")) { section }
-                        .padding(.top, 8)
-                        .padding(.bottom, 2)
-                    ForEach(contenu.rappels.prefix(r)) { l in lien(l) { LigneWidget(ligne: l) } }
+                    // le moyen n'a pas la hauteur du titre « Vos rappels », qui poussait le sien hors du cadre : sa ligne porte la cloche
+                    if famille == .systemLarge {
+                        Link(destination: DonneesWidget.lienAppli("?onglet=rappels")) { section }
+                            .padding(.top, 8)
+                            .padding(.bottom, 2)
+                    }
+                    ForEach(contenu.rappels.prefix(r)) { l in lien(l) { LigneWidget(ligne: l, cloche: famille != .systemLarge) } }
                 }
             }
             Spacer(minLength: 0)
@@ -134,7 +137,10 @@ struct VueWidget: View {
 /// Un rendez-vous : la barre de son thème, l'heure (ou le jour), le titre et le lieu ; la cloche s'il a un rappel.
 struct LigneWidget: View {
     let ligne: DonneesWidget.Ligne
+    /// Le petit widget : sans le lieu, et le titre peut prendre deux lignes, dans une colonne où une seule n'en disait qu'un mot.
     var compacte = false
+    /// Un rappel que rien d'autre n'annonce : la cloche, même si la ligne ne la porte pas.
+    var cloche = false
 
     var body: some View {
         if ligne.genre == .message {
@@ -173,8 +179,9 @@ struct LigneWidget: View {
                             .strikethrough(ligne.barre)
                             .font(.system(size: compacte ? 13 : 14, weight: .semibold))
                             .foregroundStyle(CouleursWidget.texte)
-                            .lineLimit(1)
-                        if ligne.cloche {
+                            .multilineTextAlignment(.leading)
+                            .lineLimit(compacte ? 2 : 1)
+                        if ligne.cloche || cloche {
                             Image(systemName: "bell.fill")
                                 .font(.system(size: 10))
                                 .foregroundStyle(CouleursWidget.lampe)

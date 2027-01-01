@@ -100,10 +100,23 @@ enum DonneesWidget {
 
     // MARK: téléchargement
 
+    #if DEBUG
+    /// Images de l'App Store (outils/captures.py) : les rendez-vous d'un jour choisi, à la place de ceux du site, jusqu'à la réinstallation de
+    /// l'appli. Absent des versions envoyées à Apple.
+    static func figer(_ donnees: Data) {
+        partage.set(donnees, forKey: "public")
+        partage.set(false, forKey: "echec")
+        partage.set(true, forKey: "essai-fige")
+    }
+    #endif
+
     /// Redemande widget.json (« pas de changement » le plus souvent) et les rappels. Vrai si quelque chose a changé.
     @discardableResult
     static func telecharger() async -> Bool {
         let p = partage
+        #if DEBUG
+        if p.bool(forKey: "essai-fige") { return false }
+        #endif
         var change = false
         var demande = URLRequest(url: adresse.appendingPathComponent("widget.json"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         if let etag = p.string(forKey: "etag"), p.data(forKey: "public") != nil { demande.setValue(etag, forHTTPHeaderField: "If-None-Match") }

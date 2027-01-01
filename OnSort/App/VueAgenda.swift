@@ -47,6 +47,10 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         preparerVoile()
         preparerPanne()
         Navigation.vue = self
+        #if DEBUG
+        // images de l'App Store : le widget montre les rendez-vous du jour choisi (outils/captures.py)
+        if let donnees = Self.consigne("ESSAI_WIDGET")?.data(using: .utf8) { DonneesWidget.figer(donnees) }
+        #endif
         NotificationCenter.default.addObserver(self, selector: #selector(tailleTexteChangee),
                                                name: UIContentSizeCategory.didChangeNotification, object: nil)
         Notifications.partage.permission { [weak self] etat in self?.demarrer(permission: etat) }
@@ -138,10 +142,13 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         // (pas « villes » tout court : un argument passe avant tout réglage du même nom, et le widget range les siennes sous celui-là)
         if let villes = UserDefaults.standard.string(forKey: "essai-villes")?.split(separator: ":").map(String.init),
            let liste = try? JSONSerialization.data(withJSONObject: villes), let texte = String(data: liste, encoding: .utf8) {
-            contenu.addUserScript(WKUserScript(source: "if (!localStorage.getItem('essai-villes')) { localStorage.setItem('essai-villes', '1');"
-                                                + " localStorage.setItem('sortir-appli-villes', \(litteral(texte))); }"
+            contenu.addUserScript(WKUserScript(source: "if (localStorage.getItem('essai-villes') !== \(litteral(texte))) {"
+                                                + " for (const c of ['essai-villes', 'sortir-appli-villes']) localStorage.setItem(c, \(litteral(texte))); }"
                                                 + " sessionStorage.setItem('sortir-appli-ouverture', '1');",
                                                injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
+        }
+        if let avant = Self.consigne("ESSAI_AVANT") {
+            contenu.addUserScript(WKUserScript(source: avant, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
         }
         #endif
     }
@@ -354,7 +361,13 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
     }
 
     #if DEBUG
-    private var essaiFait = false
+    private var essaiFait = false, gesteFait = false
+
+    /// Ce que les essais demandent à la page, en JavaScript : avant qu'elle s'ouvre (ESSAI_AVANT), puis une fois prête (ESSAI_GESTE, le corps d'une
+    /// fonction asynchrone ; ce qu'elle rend va au journal). Par l'environnement : un argument de lancement se lirait comme une liste de réglages.
+    private static func consigne(_ nom: String) -> String? {
+        ProcessInfo.processInfo.environment[nom].flatMap { $0.isEmpty ? nil : $0 }
+    }
 
     /// Un rendez-vous au format de flux.php (ac_ics), pour l'essai de l'ajout à Calendrier sans le serveur.
     private static let icsEssai = [
@@ -425,12 +438,22 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
           villes: [...document.querySelectorAll('#bandes [data-bande]')].map(n => n.dataset.bande), pont: !!window.__onSortNatif,
           push: 'PushManager' in window, permission: window.Notification ? Notification.permission : null, installee: navigator.standalone === true,
           partage: typeof navigator.share, sw: 'serviceWorker' in navigator, controle: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+          affiches: document.querySelectorAll('#v-accueil .affiche').length, fiche: (document.querySelector('#fiche') || {}).open === true,
           texte: getComputedStyle(document.documentElement).fontSize });
         """
-        web.callAsyncJavaScript(code, arguments: [:], in: nil, in: .page) { resultat in
+        web.callAsyncJavaScript(code, arguments: [:], in: nil, in: .page) { [weak self, weak web] resultat in
             switch resultat {
             case .success(let valeur): Appli.journal.log("page : \(String(describing: valeur), privacy: .public)")
             case .failure(let erreur): Appli.journal.error("page illisible : \(String(describing: erreur), privacy: .public)")
+            }
+            if let self = self, let web = web, !self.gesteFait, let geste = Self.consigne("ESSAI_GESTE") {
+                self.gesteFait = true
+                web.callAsyncJavaScript(geste, arguments: [:], in: nil, in: .page) { resultat in
+                    switch resultat {
+                    case .success(let valeur): Appli.journal.log("geste : \(String(describing: valeur), privacy: .public)")
+                    case .failure(let erreur): Appli.journal.error("geste raté : \(String(describing: erreur), privacy: .public)")
+                    }
+                }
             }
         }
     }
@@ -477,6 +500,12 @@ final class VueAgenda: UIViewController, WKNavigationDelegate, WKUIDelegate, WKD
         if !pageAffichee {
             leverVoile()
             panne.isHidden = false
+            #if DEBUG
+            // -essai reessayer : « Réessayer » touché vingt secondes plus tard, le temps que l'essai rende le réseau
+            if UserDefaults.standard.string(forKey: "essai") == "reessayer" {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 20) { self.reessayer() }
+            }
+            #endif
         }
     }
 

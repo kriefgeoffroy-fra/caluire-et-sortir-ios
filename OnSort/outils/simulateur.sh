@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Essai de l'appli « On sort » dans le simulateur d'un iPhone 6,9 pouces (la taille des captures de l'App Store) : le premier
-# lancement et son choix des villes, une capture par onglet une fois les villes choisies, l'écran du widget, l'ajout d'un
-# rendez-vous à Calendrier, les boutons d'un rappel (« Agenda » et « Itinéraire »), la feuille de partage, les aperçus du widget de
-# l'écran d'accueil, la taille du texte de l'iPhone passée à la page, le mode sombre, puis le journal de l'appli.
+# Essai de l'appli « On sort » dans le simulateur d'un iPhone 6,9 pouces (iphone.sh, à côté) : le premier lancement et son choix des
+# villes, une capture par onglet une fois les villes choisies, l'écran du widget, l'ajout d'un rendez-vous à Calendrier, les
+# boutons d'un rappel (« Agenda » et « Itinéraire »), la feuille de partage, les aperçus du widget de l'écran d'accueil, la taille du
+# texte de l'iPhone passée à la page, le mode sombre, l'appli ouverte sans réseau, puis le journal de l'appli.
 # Il s'arrête en échec si l'appli propose Caluire, si la page ne trouve pas son pont, ou si elle croit avoir des notifications
 # alors que l'appli n'a pas sa clé chez Apple (NotificationsApple, dans App/Info.plist).
 # Chaque écran est une ouverture de l'appli avec ses arguments d'essai (-adresse, -essai, -essai-villes), compris par les versions
 # d'essai seulement : une adresse onsort:// lancée de l'extérieur ferait apparaître une confirmation d'iOS.
+# Ce qui se touche du doigt, le widget posé compris : au-doigt/lancer.sh. Change /etc/hosts le temps d'un essai : sur une machine
+# de GitHub, pas sur un Mac à soi.
 # Le modèle : outils/simulateur.sh de Caluire-et-Sortir, à côté dans ce dépôt.
 # Usage : outils/simulateur.sh <dossier de l'appli .app> <dossier des captures>
 set -euo pipefail
@@ -19,42 +21,7 @@ mkdir -p "$SORTIE"
 ECHECS=0
 echec() { echo "::error::$1"; ECHECS=$((ECHECS + 1)); }
 
-# le plus grand iPhone « Pro Max » du dernier iOS installé
-UDID=$(xcrun simctl list devices available -j | python3 -c '
-import json, re, sys
-appareils = json.load(sys.stdin)["devices"]
-def version(nom):
-    m = re.search(r"iOS-(\d+)-(\d+)", nom)
-    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
-choix = None
-for systeme in sorted(appareils, key=version):
-    for a in appareils[systeme]:
-        if "iOS" in systeme and "Pro Max" in a["name"]:
-            choix = a["udid"]
-print(choix or "")')
-if [ -z "$UDID" ]; then
-  echo "::error::Aucun iPhone Pro Max dans les simulateurs installés."
-  xcrun simctl list devices available
-  exit 1
-fi
-echo "Simulateur : $(xcrun simctl list devices | grep "$UDID" | head -1)"
-
-# l'iPhone en français (feuille de partage, fiche de Calendrier, dates), réglé avant son démarrage
-prefs="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Preferences/.GlobalPreferences.plist"
-xcrun simctl shutdown "$UDID" 2>/dev/null || true
-mkdir -p "$(dirname "$prefs")"
-[ -f "$prefs" ] || printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
-  '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
-  '<plist version="1.0"><dict/></plist>' > "$prefs"
-for cle in AppleLanguages AppleLocale; do plutil -remove "$cle" "$prefs" 2>/dev/null || true; done
-plutil -insert AppleLanguages -json '["fr-FR"]' "$prefs"
-plutil -insert AppleLocale -string fr_FR "$prefs"
-
-xcrun simctl boot "$UDID"
-xcrun simctl bootstatus "$UDID" -b
-# barre d'état propre pour les captures de l'App Store
-xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
-  --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+UDID=$("$(dirname "$0")/iphone.sh")
 xcrun simctl install "$UDID" "$APPLI"
 
 PID=0
@@ -135,7 +102,7 @@ except Exception:
     liste = []
 ids = [str(e["id"]) for e in liste if isinstance(e, dict) and e.get("id") and e.get("debut") and e.get("titre") and "ecully" in (e.get("villes") or [])]
 print(ids[0] if ids else "")') || ID=""
-# le serveur vu de cette machine : les pages PHP ne répondent pas à une machine de GitHub, les fichiers fixes si
+# le serveur vu de cette machine : il arrive que son pare-feu ferme les pages PHP aux machines de GitHub, pas les fichiers fixes
 {
   for u in evenements.json widget.json "api.php?quoi=cle" "flux.php?id=$ID"; do
     printf '%s : ' "$u"
@@ -148,7 +115,14 @@ if [ -n "$ID" ]; then
   capture "$n-fiche"
   n=$((n + 1))
   ouvrir "${VILLES[@]}" -essai "agenda:$ID"
-  attendre "réseau :" 90 2
+  attendre "réseau :" 90 8
+  if journal_a '"flux":"200'; then
+    journal_a "agenda : fiche d'ajout ouverte" || echec "« Agenda » : le rendez-vous lu sur le serveur n'a pas ouvert la fiche d'ajout"
+    capture "$n-agenda-du-serveur"
+    n=$((n + 1))
+  else
+    echo "::warning::le serveur ne répond pas à cette machine : « Agenda » n'est essayé que sans lui"
+  fi
 fi
 ouvrir "${VILLES[@]}" -essai agenda-local
 attendre "fiche d'ajout" 120 12
@@ -219,7 +193,30 @@ ouvrir "${VILLES[@]}"
 attendre "page :"
 capture "$n-accueil-sombre"
 
-xcrun simctl spawn "$UDID" log show --last 40m --style compact \
+# 9. Sans réseau : le nom du site ne mène plus nulle part, le temps de cet essai. L'appli déjà ouverte une fois montre son dernier agenda ;
+# celle qu'on vient d'installer le dit, et propose de réessayer
+sans_reseau() { echo "0.0.0.0 onsorta.fr" | sudo tee -a /etc/hosts > /dev/null; sudo dscacheutil -flushcache || true; sudo killall -HUP mDNSResponder || true; sleep 3; }
+avec_reseau() { sudo sed -i '' '/^0\.0\.0\.0 onsorta\.fr$/d' /etc/hosts; sudo dscacheutil -flushcache || true; sudo killall -HUP mDNSResponder || true; }
+xcrun simctl ui "$UDID" appearance light || true
+trap avec_reseau EXIT
+sans_reseau
+if curl -s -o /dev/null --max-time 10 "$SITE"; then echec "le site répond encore : l'essai sans réseau ne dirait rien"; fi
+ouvrir "${VILLES[@]}"
+attendre "page :" 120 6
+page "sans réseau, le dernier agenda s'ouvre" 'not p["choix"] and p["controle"] and p["affiches"] > 0 and p["choisies"] == ["ecully", "rillieux-la-pape", "sathonay-camp"]'
+capture sans-reseau
+xcrun simctl uninstall "$UDID" "$PAQUET"
+xcrun simctl install "$UDID" "$APPLI"
+ouvrir -essai reessayer
+attendre "page non chargée" 90 3
+journal_a "page non chargée" || echec "tout juste installée et sans réseau, l'appli ne dit pas qu'elle n'a rien pu ouvrir"
+capture sans-reseau-premiere-fois
+avec_reseau
+trap - EXIT
+attendre "page :" 90 6
+page "le réseau revenu, « Réessayer » ouvre le choix des villes" 'p["choix"] and len(p["villes"]) >= 9'
+
+xcrun simctl spawn "$UDID" log show --last 60m --style compact \
   --predicate "subsystem == \"$PAQUET\"" > "$SORTIE/journal.txt" || true
 echo "--- journal de l'appli ---"
 cat "$SORTIE/journal.txt"

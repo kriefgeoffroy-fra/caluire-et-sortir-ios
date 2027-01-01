@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Les écrans de l'appli iPhone « On sort » pour les images de sa fiche App Store, pris dans l'iPhone simulé (iphone.sh, à côté) : les scènes de
-scenes.json. De vrais écrans de l'appli, avec les rendez-vous en ligne ; seule l'heure se choisit (« quand »), pour montrer un vendredi soir ou des
-lieux ouverts. Ni affiche de film, qui est à son distributeur, ni photo d'artiste : une licence libre règle le droit du photographe, pas celui de
-la personne que l'on voit dans une publicité.
+scenes.json. « 2-affiche » est l'affiche à la une vue en entier, qui sort du téléphone dans l'image 2. De vrais écrans, avec les rendez-vous en
+ligne ; seule l'heure se choisit (« quand »), pour montrer un vendredi soir ou des lieux ouverts. Ni affiche de film, qui est à son distributeur,
+ni photo d'artiste : une licence libre règle le droit du photographe, pas celui de la personne que l'on voit dans une publicité.
 
 Une scène ouvre l'appli par ses arguments d'essai (VueAgenda.swift), joue ses gestes dans la page, et prend l'écran. Celle du widget (« onglet » :
 widget) le pose pour de bon sur l'écran d'accueil, comme avec un doigt (au-doigt/AuDoigt.swift, testImage) : il y montre les rendez-vous du jour
@@ -10,8 +10,8 @@ de la scène, tirés de l'agenda en ligne comme le serveur les tire (lib/widget.
 Sur une machine de GitHub, donc, pas sur un Mac à soi.
 
 Clés d'une scène : nom ; villes (aucune : le premier lancement, et son choix des villes) ; prendre, les villes à toucher avant la photo ; q, ajouté
-à l'adresse (« ?e=<identifiant> » ouvre une fiche) ; onglet ; theme, et sauf, pour « Tout sauf » lui ; jour ; filtre, dans les lieux ; une, un mot du titre d'une affiche à mettre
-devant ; haut, descendre d'autant de points ; quand (« 2027-01-15T17:30 »).
+à l'adresse (« ?e=<identifiant> » ouvre une fiche) ; onglet ; theme, et sauf, pour « Tout sauf » lui ; jour ; filtre, dans les lieux ; une, un mot
+du titre d'une affiche à mettre devant ; haut, descendre d'autant de points ; quand (« 2027-01-15T17:30 »).
 
 Usage : outils/captures.py FABRICATION SORTIE [NOM ...], depuis le dossier du projet, après xcodegen generate --spec au-doigt.yml et
 xcodebuild build-for-testing -scheme AuDoigt -derivedDataPath FABRICATION. NOM : ces scènes-là seulement.

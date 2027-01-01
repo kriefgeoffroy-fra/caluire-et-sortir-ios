@@ -1,0 +1,4 @@
+evenements.json : 200
+widget.json : 200
+api.php?quoi=cle : 200
+flux.php?id=v-ecully-v-caluire-ville-15950 : 200

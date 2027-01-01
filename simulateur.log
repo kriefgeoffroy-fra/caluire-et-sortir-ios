@@ -1,0 +1,144 @@
+Monitoring boot status for iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126).
+Device already booted, nothing to do.
+
+Simulateur :     iPhone 18 Pro Max (8032D466-0CD8-413E-84DF-4E303703E126) (Booted) 
+fr.onsorta.app: 4053
+OK    le choix des villes s'ouvre, sans Caluire
+OK    la page a son pont, pas de notifications, et l'appli compte pour installée
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/1-choix-des-villes.png
+fr.onsorta.app: 9286
+OK    les villes choisies restent, l'accueil s'ouvre
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/2-accueil.png
+fr.onsorta.app: 10322
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/3-agenda.png
+fr.onsorta.app: 11602
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/4-resultats.png
+fr.onsorta.app: 12344
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/5-lieux.png
+fr.onsorta.app: 13099
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/6-rappels.png
+fr.onsorta.app: 14002
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/7-reglages.png
+fr.onsorta.app: 14831
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/8-widget.png
+fr.onsorta.app: 15225
+OK    fermée puis rouverte, l'appli retrouve ses villes
+evenements.json : 200
+widget.json : 200
+api.php?quoi=cle : 200
+flux.php?id=v-ecully-v-caluire-ville-15950 : 200
+fr.onsorta.app: 16342
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/9-fiche.png
+fr.onsorta.app: 17058
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/10-agenda-du-serveur.png
+fr.onsorta.app: 18391
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/11-ajout-agenda.png
+fr.onsorta.app: 19747
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/bouton-agenda.png
+fr.onsorta.app: 21658
+fr.onsorta.app: 22572
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/bouton-itineraire.png
+fr.onsorta.app: 23841
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/12-partage.png
+fr.onsorta.app: 24801
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/13-autre-site.png
+fr.onsorta.app: 25707
+fr.onsorta.app: 26861
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/14-texte-extra-extra-extra-large.png
+OK    taille du texte « extra-extra-extra-large » : la page la suit
+fr.onsorta.app: 27434
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/15-texte-accessibility-extra-extra-extra-large.png
+OK    taille du texte « accessibility-extra-extra-extra-large » : la page la suit
+fr.onsorta.app: 28282
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/16-accueil-sombre.png
+fr.onsorta.app: 29362
+OK    sans réseau, le dernier agenda s'ouvre
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/sans-reseau.png
+fr.onsorta.app: 30401
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 3F636713-F3FA-4F61-BE82-CC326A2B0552 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/_temp/captures/sans-reseau-premiere-fois.png
+OK    le réseau revenu, « Réessayer » ouvre le choix des villes
+getpwuid_r did not find a match for uid 501
+--- journal de l'appli ---
+Timestamp               Ty Process[PID:TID]
+2027-01-01 11:44:31.856 Df OnSort[4053:46f7] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":true,"choisies":[],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":false,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:45:02.829 Df OnSort[9286:7c45] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:45:35.580 Df OnSort[10322:8677] [fr.onsorta.app:appli] page : {"titre":"Agenda, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:47:16.930 Df OnSort[11602:97d8] [fr.onsorta.app:appli] page : {"titre":"Résultats, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:47:42.028 Df OnSort[12344:9feb] [fr.onsorta.app:appli] page : {"titre":"Lieux, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:47:58.513 Df OnSort[13099:a757] [fr.onsorta.app:appli] page : {"titre":"Rappels, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:48:15.065 Df OnSort[14002:b029] [fr.onsorta.app:appli] page : {"titre":"Réglages, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:48:31.779 Df OnSort[14831:b85e] [fr.onsorta.app:appli] page : {"titre":"Widget, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"16px"}
+2027-01-01 11:48:45.846 Df OnSort[15225:bd18] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:49:13.684 Df OnSort[16342:c7fb] [fr.onsorta.app:appli] page : {"titre":"Exposition « De \134"Ctrl + Z\134" à l’obsession du trait », On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":true,"texte":"16px"}
+2027-01-01 11:49:34.137 Df OnSort[17058:cfa1] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:49:37.692 Df OnSort[17058:cfa1] [fr.onsorta.app:appli] agenda : fiche d'ajout ouverte
+2027-01-01 11:49:38.204 Df OnSort[17058:cfa1] [fr.onsorta.app:appli] réseau : {"json":"200 application/json","interets":"200 application/json; charset=utf-8","cle":"200 application/json; charset=utf-8","flux":"200 text/calendar; charset=utf-8","flux-simple":"200 text/calendar; charset=utf-8"}
+2027-01-01 11:50:15.476 Df OnSort[18391:dcd6] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:50:19.470 Df OnSort[18391:dcd6] [fr.onsorta.app:appli] agenda local : Rendez-vous d’essai de l’appli iPhone, avec un titre assez long pour être replié | 2026-12-20 17:30:00 +0000 -> 2026-12-20 19:00:00 +0000 | journée false | Lieu d’essai, Écully | Fiche d’essai : accents, virgules, points-virgules ; et une ligne assez longue pour que le serveur la replie en plusieurs morceaux.
+
+Plus d’informations : https://onsorta.fr/appli/
+Source : essai, relevé le 15/12/2026 à 10h00 | https://onsorta.fr/appli/
+2027-01-01 11:50:19.515 Df OnSort[18391:dcd6] [fr.onsorta.app:appli] agenda local : fiche d'ajout ouverte
+2027-01-01 11:50:57.922 Df OnSort[19747:eaaf] [fr.onsorta.app:appli] notification : bouton Agenda
+2027-01-01 11:51:00.184 Df OnSort[19747:eaaf] [fr.onsorta.app:appli] notification : agenda demandé
+2027-01-01 11:51:00.389 Df OnSort[19747:eaaf] [fr.onsorta.app:appli] page : {"titre":"Exposition « De \134"Ctrl + Z\134" à l’obsession du trait », On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":true,"texte":"16px"}
+2027-01-01 11:51:00.430 Df OnSort[19747:eaaf] [fr.onsorta.app:appli] agenda : fiche d'ajout ouverte
+2027-01-01 11:51:25.994 Df OnSort[21658:fc65] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:51:29.996 Df OnSort[21658:fc65] [fr.onsorta.app:appli] notification : bouton Agenda
+2027-01-01 11:51:31.050 Df OnSort[21658:fc65] [fr.onsorta.app:appli] notification : agenda demandé
+2027-01-01 11:51:31.205 Df OnSort[21658:fc65] [fr.onsorta.app:appli] page : {"titre":"Exposition « De \134"Ctrl + Z\134" à l’obsession du trait », On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":true,"texte":"16px"}
+2027-01-01 11:51:31.318 Df OnSort[21658:fc65] [fr.onsorta.app:appli] agenda : fiche d'ajout ouverte
+2027-01-01 11:51:49.293 Df OnSort[22572:10661] [fr.onsorta.app:appli] notification : bouton Itinéraire
+2027-01-01 11:51:50.099 Df OnSort[22572:10661] [fr.onsorta.app:appli] carte : ouverte
+2027-01-01 11:51:52.121 Df OnSort[22572:10661] [fr.onsorta.app:appli] page : {"titre":"Exposition « De \134"Ctrl + Z\134" à l’obsession du trait », On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":true,"texte":"16px"}
+2027-01-01 11:52:18.252 Df OnSort[23841:11348] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:52:22.675 Df OnSort[23841:11348] [fr.onsorta.app:appli] essai du partage : feuille demandée
+2027-01-01 11:52:59.054 Df OnSort[24801:11ed3] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:53:18.570 Df OnSort[25707:1279b] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:53:20.126 Df OnSort[25707:1279b] [fr.onsorta.app:appli] widget : aperçus écrits (6), 2 rendez-vous, données lues, rappels d’essai
+2027-01-01 11:54:13.203 Df OnSort[26861:1337e] [fr.onsorta.app:appli] page : {"titre":"Agenda, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"21.120001px"}
+2027-01-01 11:54:31.104 Df OnSort[27434:1398d] [fr.onsorta.app:appli] page : {"titre":"Agenda, On sort","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":0,"fiche":false,"texte":"32px"}
+2027-01-01 11:54:51.284 Df OnSort[28282:1421f] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:55:20.145 Df OnSort[29362:14c88] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":false,"choisies":["ecully","rillieux-la-pape","sathonay-camp"],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":true,"affiches":3,"fiche":false,"texte":"16px"}
+2027-01-01 11:55:57.583 E  OnSort[30401:1581f] [fr.onsorta.app:appli] page non chargée : NSURLErrorDomain -1004
+2027-01-01 11:56:20.082 Df OnSort[30401:1581f] [fr.onsorta.app:appli] page : {"titre":"On sort ! Toutes vos villes dans un seul agenda","choix":true,"choisies":[],"villes":["cailloux-sur-fontaines","champagne-au-mont-d-or","collonges-au-mont-d-or","ecully","fontaines-sur-saone","limonest","poleymieux-au-mont-d-or","rillieux-la-pape","saint-cyr-au-mont-d-or","saint-didier-au-mont-d-or","sathonay-camp","sathonay-village"],"pont":true,"push":false,"permission":null,"installee":true,"partage":"function","sw":true,"controle":false,"affiches":0,"fiche":false,"texte":"16px"}

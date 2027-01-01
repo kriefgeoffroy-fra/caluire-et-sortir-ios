@@ -91,10 +91,14 @@ final class AuDoigt: XCTestCase {
         agenda.tap()
         Thread.sleep(forTimeInterval: 3)
         photo("3-agenda")
-        // une ligne de l'agenda, touchée là où elle est : sa fiche monte, avec son bouton « Agenda »
-        appli.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.42)).tap()
+        // une ligne de l'agenda, touchée là où elle est : sa fiche monte. Selon le jour, un titre ou un vide se trouve sous le doigt : on touche
+        // un peu plus bas, comme une personne
         let fermer = dansLaPage("Fermer")
-        XCTAssertTrue(fermer.waitForExistence(timeout: 15), "la fiche d'un rendez-vous ne s'ouvre pas")
+        for hauteur in [0.56, 0.64, 0.5, 0.72] where !fermer.exists {
+            appli.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: hauteur)).tap()
+            _ = fermer.waitForExistence(timeout: 8)
+        }
+        XCTAssertTrue(fermer.exists, "la fiche d'un rendez-vous ne s'ouvre pas")
         Thread.sleep(forTimeInterval: 2)
         photo("4-fiche")
         fermer.tap()
@@ -149,9 +153,11 @@ final class AuDoigt: XCTestCase {
         mettre.tap()
         Thread.sleep(forTimeInterval: 4)
         for _ in 0..<3 {
-            guard let autre = accueil.icons.allElementsBoundByIndex.first(where: { ($0.value as? String)?.hasPrefix("Widget") == true && !$0.label.contains("On sort") }),
-                  autre.buttons["DeleteButton"].firstMatch.exists else { break }
-            autre.buttons["DeleteButton"].firstMatch.tap()
+            // cherché par son nom, et non dans la liste des icônes : elle change pendant qu'un widget s'en va
+            let autre = accueil.icons.matching(NSPredicate(format: "NOT (label CONTAINS 'On sort') AND value BEGINSWITH 'Widget'")).firstMatch
+            let moins = autre.buttons["DeleteButton"].firstMatch
+            guard autre.waitForExistence(timeout: 3), moins.waitForExistence(timeout: 3) else { break }
+            moins.tap()
             Thread.sleep(forTimeInterval: 1)
             guard let oui = premier(accueil.buttons, ["Supprimer", "Retirer", "Delete", "Remove"], attente: 6) else { break }
             oui.tap()

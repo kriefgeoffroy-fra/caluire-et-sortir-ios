@@ -15,6 +15,11 @@ on:
         type: choice
         options: [xcode-27, macos-latest, macos-15-intel, macos-15]
         default: xcode-27
+      partie:
+        description: "Tous les essais, ou une seule partie, pour aller plus vite"
+        type: choice
+        options: [tout, simulateur, au-doigt]
+        default: tout
 
 permissions:
   contents: write # la branche « captures-on-sort », rien d'autre
@@ -86,18 +91,22 @@ jobs:
           strings -a "$RUNNER_TEMP"/build/Build/Products/Debug-iphonesimulator/OnSort.app/OnSort* | grep -qF "$marque" || { echo "::error::ce contrôle ne voit plus les essais, même là où ils sont"; exit 1; }
           if strings -a "$appli/OnSort" "$appli"/PlugIns/*.appex/OnSortWidget | grep -F "$marque"; then echo "::error::un essai est resté dans la version d'Apple"; exit 1; fi
 
-      - name: Essai dans le simulateur, captures
+      # l'iPhone de test prend celle du Mac (fiche de Calendrier, dates de la page, jour du widget)
+      - name: L'heure de Paris
         run: |
-          set -o pipefail # sans lui, un essai raté passait pour réussi : « tee » rendait son propre code
-          # l'heure de Paris pour l'iPhone de test, qui prend celle du Mac (fiche de Calendrier, dates de la page)
           sudo systemsetup -settimezone Europe/Paris >/dev/null 2>&1 || sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime || true
           date
+
+      - name: Essai dans le simulateur, captures
+        if: ${{ inputs.partie != 'au-doigt' }}
+        run: |
+          set -o pipefail # sans lui, un essai raté passait pour réussi : « tee » rendait son propre code
           chmod +x outils/simulateur.sh
           outils/simulateur.sh "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/OnSort.app" \
             "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/simulateur.log"
 
       - name: Essai au doigt, et widget posé
-        if: ${{ !cancelled() && steps.simulateur.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.simulateur.outcome == 'success' && inputs.partie != 'simulateur' }}
         run: |
           set -o pipefail
           outils/au-doigt/lancer.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/doigt.log"

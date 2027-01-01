@@ -60,12 +60,6 @@ jobs:
             > "$RUNNER_TEMP/fabrication.log" 2>&1 || true
           grep -q 'TEST BUILD SUCCEEDED' "$RUNNER_TEMP/fabrication.log" || { tail -60 "$RUNNER_TEMP/fabrication.log"; exit 1; }
 
-      - name: Enquête sur les icônes des villes (provisoire)
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          outils/enquete-lieux.sh "$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/OnSort.app" "$RUNNER_TEMP/captures" 2>&1 | tee "$RUNNER_TEMP/enquete.log"
-
       - name: Les écrans
         env:
           SCENES: ${{ inputs.scenes }}
